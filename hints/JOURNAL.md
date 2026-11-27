@@ -807,6 +807,8 @@ Next:
    its next start ("A CPU cap on the 2,560 s finals").**
    **(27 Nov 18:21:12) CLS71 restarted as cls71o (the cap as --final-cpu) with the reclimb list fewest climbs first: by
    distance alone two goals had gone straight to a second 2,560 s final while 159 of 185 awaited a first.**
+   **(27 Nov 19:44:25) CLQ83 restarted for the same order: its 3rd finals since 26 Nov 16:08 proved 1 of 51 (43.4 h), its 2nd
+   9 of 39 (28.6 h), while 143 of ladder640.re's 185 unsolved goals had had only one.**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp94 (26 Nov 13:00): conditional goals as equations, an A/B.** The 134 unsolved conditional goals with a
    variable-side hypothesis, as their problem (O) and as the equivalent equation (E, condprove.py --equation), at
    plainlive's N (5 s) then H (60 s) settings, same trusted set ([notes](notes/2026-11-25-time-ladder.md),
