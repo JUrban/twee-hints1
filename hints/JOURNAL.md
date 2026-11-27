@@ -805,6 +805,8 @@ Next:
    **(27 Nov 17:51:48) the 2,560 s finals capped at 7,200 s CPU in place of 25,600: 6 of 24 proved, all within 3,692 s, the
    10 past 7,200 s none (15.3 of 50.1 h past it); abs/cls71reap.sh on the running cls71n, cls71o.sh (--final-cpu) for
    its next start ("A CPU cap on the 2,560 s finals").**
+   **(27 Nov 18:21:12) CLS71 restarted as cls71o (the cap as --final-cpu) with the reclimb list fewest climbs first: by
+   distance alone two goals had gone straight to a second 2,560 s final while 159 of 185 awaited a first.**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp94 (26 Nov 13:00): conditional goals as equations, an A/B.** The 134 unsolved conditional goals with a
    variable-side hypothesis, as their problem (O) and as the equivalent equation (E, condprove.py --equation), at
    plainlive's N (5 s) then H (60 s) settings, same trusted set ([notes](notes/2026-11-25-time-ladder.md),

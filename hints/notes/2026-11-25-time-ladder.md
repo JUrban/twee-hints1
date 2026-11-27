@@ -624,3 +624,16 @@ to climb.py, as a capped one would be. Not a restart: that would have killed a l
 final listened to it) and three finals with 1.2-1.9 h of CPU. The next CLS71 start is abs/cls71o.sh, cls71n plus
 `--final-cpu 7200` (climb.py's own option, exp67). The CLQ83 640 s finals keep 6,400 s: none ran past 7,200 s.
 **Watch:** the yield per final-run hour from here (0.12 before: 6 in 50.1 h), and whether any proof comes past 3,692 s.
+
+**Restart, fewest climbs first (27 Nov 18:21:12).** The cap's first two kills showed the next waste: nslm_to_aa1 1215 went
+straight into a new climb and a second 2,560 s final minutes after its first was stopped, and aK2_eq_aK3_b 547 (no
+sketch runs, so nearly the same input) into a second final right after its first failed. climb.py ordered the
+--reclimb list by distance alone, and with --reclimb-max 4 the 148 goals that had 2 finals in CLS71's record get two
+2,560 s finals each; at that point 26 of the 185 goals had had a first one. A goal's later finals paid less on the
+earlier rungs (CLS71 before row 45,275: 1st finals 247 of 2,651, 1.20 per hour; 2nd 118 of 1,625, 0.59; 3rd 0 of 37),
+and the heads path already sorted fewest climbs first (its re-climbs in an unchanged context: 0.45 per CPU h, new
+targets 2.1). climb.py's --reclimb list is now sorted (climbs, distance, name). CLS71 was restarted as cls71o.sh
+(climb.py 396351, 18:21:12; the cap as --final-cpu 7200, and climb.py's write_hints guard): its first four finals are all
+goals with 2 finals, with --max-cpu 7200. Lost in the restart: goal 1319's final at more than 6,111 s CPU (ps at 18:18:26; past every proof
+so far), 1232's at more than 1,014 s, and the two repeats; 1319 and 1232 are among the new first four finals. CLQ83 (--reclimb sets/ladder640.re) takes the new order at its
+next restart.

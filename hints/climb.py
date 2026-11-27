@@ -1105,9 +1105,12 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
         if c.list_only:   # (--list-only) only the list below
             res = []
         if RECL:   # (--reclimb) after the new targets
+            # (27 Nov) fewest climbs first, then the nearest (as the heads below): ordered by dist alone, a goal whose
+            # climb had just failed came straight back for its next final while 159 of CLS71's 185 goals waited for
+            # their first 2,560 s one (a goal's 2nd finals made 0.59 proofs per h, 1st 1.20, CLS71 before that rung)
             rs = set(res)
             res += sorted((n for n in RECL if n not in S and n not in skip and n not in busy and n not in rs
-                           and nclimb[n] < c.reclimb_max), key=lambda n: (dist(n), n))
+                           and nclimb[n] < c.reclimb_max), key=lambda n: (nclimb[n], dist(n), n))
         if not c.reclimb_heads:
             return res
         # (--reclimb-heads N) each original's first unsolved goal, climbed up to N times (the climbs are randomized

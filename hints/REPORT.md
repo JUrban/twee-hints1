@@ -184,8 +184,8 @@ proofs in 63 minutes.
 **The head climber: abs/clhl4.sh (exp68),** stopped 23 Nov 23:30 after 21:07-23:30: 21 heads finished, 0 real proofs in
 4.7 CPU h (clhl3.sh before it, 18:44-21:07: 0 in 4.1). Its targets were the heads exp67's arms and controls climb at the
 same time. Production also keeps the old climbs' hints as members sk@0 and sk@1:0.
-**The climber: abs/cls71n.sh (exp71; since 27 Nov 01:20 the ladder's 2,560 s rung, exp95),** **from 27 Nov 17:51:48 its finals capped at 7,200 s CPU by abs/cls71reap.sh (bash 391219) (the 10 finals past it had proved none; restart as abs/cls71o.sh, which has --final-cpu 7200),** climb.py --live into loops/UL, record loops/CLS71, **climb.py
-284582 since 27 Nov 02:18:48** (J=4; as climb.py 277506 from 01:20:53 with J=2) (cls71m with 2560 s finals, --reclimb-max 4, on sets/ladder2560.re: the 185 unsolved goals with a failed 640 s
+**The climber: abs/cls71o.sh (exp71; since 27 Nov 01:20 the ladder's 2,560 s rung, exp95), climb.py 396351 since 27 Nov 18:21:12** (J=4, RECLIMB=sets/ladder2560.re, EXCLUDE=sets/cls71f.excl; log line 4806 and climb.tsv row 45,482 on): cls71n plus `--final-cpu 7200` (the rung's 10 finals past 7,200 s CPU had proved none; abs/cls71reap.sh had capped cls71n's running finals from 17:51:48) and climb.py's reclimb list fewest climbs first (by distance alone, goals came back for a second 2,560 s final while 159 waited for a first). Before: abs/cls71n.sh, climb.py --live into loops/UL, record loops/CLS71, **climb.py
+284582 27 Nov 02:18:48-18:21:07** (J=4; as climb.py 277506 from 01:20:53 with J=2) (cls71m with 2560 s finals, --reclimb-max 4, on sets/ladder2560.re: the 185 unsolved goals with a failed 640 s
 final, 148 of CLQ83's and 37 of cls71m's; log line 4748, climb.tsv row 45,275 on). cls71m (climb.py 240359, 26 Nov 19:20:42-27 Nov 01:20; third 640 s
 finals, 0 of 37 proved) was cls71l plus `--list-only --reclimb-max 3`, 640 s finals, -j 5, EXCLUDE also sets/ladder640.re: a third
 final at 640 s for each of the 1,222 unsolved goals of sets/cls71all.re, all of which had two failed 160 s finals; production's new
