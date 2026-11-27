@@ -645,3 +645,7 @@ finals (6,114, 5,439, 4,936 and 596 s CPU; the 640 s cap is 6,400 s and the slow
 (nslm_to_aa1 1375, 1,792 s). Restarted (same abs/clq87g.sh, CPUS=23; climb.py 405793, 19:44:25): its first four runs are
 goals with one final. Not changed: --reclimb-max 3; with the new order a 3rd final comes only after every listed goal
 has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2,560 s (a later ladder2560 list).
+* **27 Nov 22:48, CLQ83's 2nd finals after the restart: 0 of 13.** All 52 2nd finals since row 4,898 are ladder640 goals
+  whose 1st final ran before 26 Nov 16:08: 9 of 39 proved before the restart, 0 of 13 after. Among goals with one final
+  the order is still by distance to the nearest proved goal, as before the restart, so the list has reached the farther
+  goals (the nearest went first and paid best), not a change made by the new order.
