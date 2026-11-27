@@ -640,7 +640,7 @@ next restart.
 
 **CLQ83 too (27 Nov 19:44:25).** CLQ83's finals since climb.tsv row 4,898 (26 Nov 16:08), by the goal's final number in
 its record: 1st 71 runs, 5 proved, 48.7 h; 2nd 39, 9, 28.6 h; 3rd 51, 1, 43.4 h. Of sets/ladder640.re's 561 goals, 185
-were unsolved: 143 with one CLQ83 final, 4 with two, 38 with three (done at --reclimb-max 3). Running at 19:18: four 3rd
+were unsolved: 143 with one CLQ83 final, 4 with two, 38 with three (done at --reclimb-max 3). Running just before the restart: four 3rd
 finals (6,114, 5,439, 4,936 and 596 s CPU; the 640 s cap is 6,400 s and the slowest 640 s proof 3,088 s) and one 2nd
 (nslm_to_aa1 1375, 1,792 s). Restarted (same abs/clq87g.sh, CPUS=23; climb.py 405793, 19:44:25): its first four runs are
 goals with one final. Not changed: --reclimb-max 3; with the new order a 3rd final comes only after every listed goal
