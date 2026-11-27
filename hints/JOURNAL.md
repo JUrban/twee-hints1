@@ -802,6 +802,9 @@ Next:
    "The 160 s rung done; CLS71 moves to 640 s").
    **(27 Nov 01:20) the third 640 s finals proved 0 of 37 (CLQ83's 640 s finals on new stalled goals 4 of 56): CLS71 moves to
    2,560 s finals (cls71n, -j 2) on the 185 unsolved goals with a failed 640 s final ("The 2,560 s rung").**
+   **(27 Nov 17:51:48) the 2,560 s finals capped at 7,200 s CPU in place of 25,600: 6 of 24 proved, all within 3,692 s, the
+   10 past 7,200 s none (15.3 of 50.1 h past it); abs/cls71reap.sh on the running cls71n, cls71o.sh (--final-cpu) for
+   its next start ("A CPU cap on the 2,560 s finals").**
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp94 (26 Nov 13:00): conditional goals as equations, an A/B.** The 134 unsolved conditional goals with a
    variable-side hypothesis, as their problem (O) and as the equivalent equation (E, condprove.py --equation), at
    plainlive's N (5 s) then H (60 s) settings, same trusted set ([notes](notes/2026-11-25-time-ladder.md),

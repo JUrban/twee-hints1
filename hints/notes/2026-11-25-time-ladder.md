@@ -598,3 +598,29 @@ from 21:18 to 10:56.
   from row 4,898: 139 finals, 11 proved, 106.0 h, 0.10 per hour; CLS71's third 640 s finals (rows 44,987-45,274): 37,
   0, 28.1 h. The two working rungs pay about the same per hour on their own count; what a proof opens is not in these
   numbers (Ka_eq_aK3 419 at 640 s, then 250 goals in 26 minutes). trust.py t1542: 51,140 solved, 0 untrusted.
+
+## A CPU cap on the 2,560 s finals (27 Nov 17:51:48)
+
+The climber's finals run at `--abstract-time 2000`, so `--max-time 2560` is 2,560 abstract seconds (inferences), and the
+real cap is `--max-cpu` at 10 x, 25,600 s. At the 17:48 check CLS71 had finished no final for an hour: three nslm_to_aa1
+finals had 72-111 minutes of CPU, all within their cap. The rung's rows (climb.tsv from row 45,275, the final rows'
+seconds column):
+
+| rung | finals | proved | slowest proof | hours | cap 3,600 s: runs over / h past / proofs lost | cap 7,200 s |
+|---|---|---|---|---|---|---|
+| CLS71 2,560 s | 24 | 6 | 3,692 s | 50.1 | 19 / 29.4 / 1 | 10 / 15.3 / 0 |
+| CLQ83 640 s | 154 | 15 | 3,088 s | 112.7 | 23 / 10.0 / 0 | 0 / 0 / 0 |
+
+The 24 finals took 32 s to 26,353 s (median 5,720 s). Under 7,200 s they proved 6 in 34.8 h; at that rate the 15.3 h
+past it would have made about 2.6, and made 0. The ten runs past 7,200 s come from six originals, and every original
+with one also has runs under 7,200 s, so a cap shuts no family out (R1dist_to_aa1: 5 over, 5 under, its one proof
+under). A cap at 4,000 s would also have lost nothing and saved 27.4 h, but it is fitted to the slowest proof; 7,200 s
+is about twice it.
+
+**Done:** abs/cls71reap.sh (bash 391219, from 17:51:48) kills a running CLS71 final once its CPU passes 7,200 s: a twee child of
+climb.py 284582 with `--max-time 2560.0 --no-proof` on tmp/<t>.l.p, unless t's last climb.tsv row is a proved final
+(that is its direct rerun) — listen reruns (tmp/<t>.l.<x>.p, proof printed) are never touched; a killed final is a NO row
+to climb.py, as a capped one would be. Not a restart: that would have killed a listen rerun for aK2_eq_aK3_b 580 (547's
+final listened to it) and three finals with 1.2-1.9 h of CPU. The next CLS71 start is abs/cls71o.sh, cls71n plus
+`--final-cpu 7200` (climb.py's own option, exp67). The CLQ83 640 s finals keep 6,400 s: none ran past 7,200 s.
+**Watch:** the yield per final-run hour from here (0.12 before: 6 in 50.1 h), and whether any proof comes past 3,692 s.
