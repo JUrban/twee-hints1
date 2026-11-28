@@ -669,3 +669,5 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   --max-cpu 7200.0) had 8,681 s CPU in 8,659 s wall. The 40 finals since 18:21 past 7,200 s: 7,244, 7,506, 7,969, 8,478,
   8,626 and 10,830 s, about 2.1 h past the cap in all (about 5% of the rung). Not changed: an RLIMIT_CPU hard stop in
   loop.py run_one (shared with production) would catch it; a check inside the long step in twee is the real fix.
+* **28 Nov 13:41:48, com_Ralt 355 recorded:** its direct run ended by itself before the waiter's 7,200 s ("direct NO
+  7032.29"); climb.py recorded the final's proof with its true lemmas (loops/UL/solved.tsv, hints file 219,102 bytes).
