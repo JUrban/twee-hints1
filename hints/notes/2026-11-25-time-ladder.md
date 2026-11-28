@@ -657,3 +657,7 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   last row final THM): the cap from 00:48 applied by hand, as the running climber still has the old 25,600 s for direct
   runs. climb.py wrote "direct NO 8981.51" and recorded the final's proof with its true lemmas (loops/UL/solved.tsv,
   hints file 29,896 bytes); no traceback.
+* **28 Nov 07:58:44, 1382's direct run stopped at 7,222 s CPU** (twee 471166, a waiter on that PID only, the same check as
+  for 479): nslm_to_aa1 1382's final proved it in 2,697 s with true lemmas; climb.py wrote "direct NO 7199.23" and
+  recorded the final's proof (loops/UL/solved.tsv, hints file 74,004 bytes); no traceback. Two of CLS71's six 2,560 s
+  proofs since 18:21 waited on a long direct run; the next CLS71 start caps them itself (c037ef9).
