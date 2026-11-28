@@ -681,3 +681,12 @@ originals), the climbers 115 (climb.tsv listen THM rows: CLS71 81, CLQ83 34; non
 runs before the credit at least 40 times each (median 96; 134.1 h by the seconds column of loops/UL/r*/results.tsv),
 so a credit is not an earlier copy of a proof production was about to find. Cost (exp90, the same 160 s final):
 8 listened goals +1.2% CPU, 120 +4.6%. Not measured: an A/B of solved counts with and without listening.
+
+## Originals with their last goal proved (28 Nov 17:25, loops/UL/solved.tsv; trust t0448 for the trusted check)
+
+Of the 129 published originals (sets/all, 51,784 goals), 120 have their last selected goal (highest N) proved, all
+in t0448's trusted set; 76 have every goal proved. Plain twee at 4 s (runs/ALL_plain_t4) proved the last goal of 7.
+The 11 originals wholly in sets/holdout: last goal proved 11, every goal 8. Open last goals: lraa2a 99/100,
+nil3_24 469/471, mbol_to_nil3 642/645, nsmr_to_aK1 618/626, ns_to_aa1_b 749/759, ns_to_aa1_c 403/425,
+com_Ralt 345/413, nsmr_to_aa1 855/920, nslm_to_aa1 1244/1421. (The last selected goal is a late step of the
+original Prover9 proof, the stripes ending 55 lines apart, not necessarily the main theorem.)
