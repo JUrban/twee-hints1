@@ -671,3 +671,13 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   loop.py run_one (shared with production) would catch it; a check inside the long step in twee is the real fix.
 * **28 Nov 13:41:48, com_Ralt 355 recorded:** its direct run ended by itself before the waiter's 7,200 s ("direct NO
   7032.29"); climb.py recorded the final's proof with its true lemmas (loops/UL/solved.tsv, hints file 219,102 bytes).
+
+## What listening has given (28 Nov 15:25, from the logs)
+
+Since listening began (trust t2118, 25 Nov 21:18: 49,828 solved) loops/UL went to 51,194. Goals credited by listening:
+production 366 distinct ("listen: X proved in a run of Y, recorded" in loops/UL87-UL90.log; 199 of them across
+originals), the climbers 115 (climb.tsv listen THM rows: CLS71 81, CLQ83 34; none also credited by production);
+481 in all, every one in loops/UL/solved.tsv, about 35% of the 1,366 gained. Production's 366 had failed their own
+runs before the credit at least 40 times each (median 96; 134.1 h by the seconds column of loops/UL/r*/results.tsv),
+so a credit is not an earlier copy of a proof production was about to find. Cost (exp90, the same 160 s final):
+8 listened goals +1.2% CPU, 120 +4.6%. Not measured: an A/B of solved counts with and without listening.
