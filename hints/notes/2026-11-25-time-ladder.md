@@ -661,3 +661,6 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   for 479): nslm_to_aa1 1382's final proved it in 2,697 s with true lemmas; climb.py wrote "direct NO 7199.23" and
   recorded the final's proof (loops/UL/solved.tsv, hints file 74,004 bytes); no traceback. Two of CLS71's six 2,560 s
   proofs since 18:21 waited on a long direct run; the next CLS71 start caps them itself (c037ef9).
+* **28 Nov 11:48, a 2,560 s proof past 3,692 s:** CLS71's com_Ralt 355, final THM in 4,156.23 s (with true lemmas; its
+  direct run started, a waiter stops it at 7,200 s CPU as for 479 and 1382). The 4,000 s cap considered on 27 Nov would
+  have lost it; 7,200 s kept it. CLS71 since the 18:21 restart: 7 proofs in 40 first finals.
