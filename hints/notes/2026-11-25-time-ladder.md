@@ -664,3 +664,8 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
 * **28 Nov 11:48, a 2,560 s proof past 3,692 s:** CLS71's com_Ralt 355, final THM in 4,156.23 s (with true lemmas; its
   direct run started, a waiter stops it at 7,200 s CPU as for 479 and 1382). The 4,000 s cap considered on 27 Nov would
   have lost it; 7,200 s kept it. CLS71 since the 18:21 restart: 7 proofs in 40 first finals.
+* **28 Nov 12:18, --max-cpu overshoots:** twee checks --max-cpu once per complete1 step (src/Twee.hs, the loop after
+  checkTimeout), and on these problems one step can last over 20 minutes: CLS71's com_Ralt 354 final (twee 493177,
+  --max-cpu 7200.0) had 8,681 s CPU in 8,659 s wall. The 40 finals since 18:21 past 7,200 s: 7,244, 7,506, 7,969, 8,478,
+  8,626 and 10,830 s, about 2.1 h past the cap in all (about 5% of the rung). Not changed: an RLIMIT_CPU hard stop in
+  loop.py run_one (shared with production) would catch it; a check inside the long step in twee is the real fix.
