@@ -521,7 +521,8 @@ def main():
             lp.listen_goals[t] = listen_lines(t)
         try:
             n, ok, dt, stats, res = lp.run_one(t, hints, 1, budget, False,
-                                               c.final_cpu if tag == 'final' and c.final_cpu else a_cpu(budget))
+                                               # (28 Nov) the direct rerun too: 461 of 485 succeeded, the slowest in 4,970 s
+                                               c.final_cpu if tag in ('final', 'direct') and c.final_cpu else a_cpu(budget))
         finally:
             lp.proof_name.pop(t, None)
             lp.listen_goals.pop(t, None)

@@ -649,3 +649,7 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   whose 1st final ran before 26 Nov 16:08: 9 of 39 proved before the restart, 0 of 13 after. Among goals with one final
   the order is still by distance to the nearest proved goal, as before the restart, so the list has reached the farther
   goals (the nearest went first and paid best), not a change made by the new order.
+* **28 Nov 00:49, --final-cpu also caps the direct rerun** (climb.py; each climber from its next restart). CLS71's
+  ns_to_aa1_e 479 (final THM in 1,334 s with true lemmas) waited on a direct run at 3,590 s CPU under the 25,600 s cap.
+  Direct runs in the two records: CLS71 357, 337 THM (slowest 4,970 s), 20 NO (2.7 h); CLQ83 128, 124 THM (slowest
+  2,515 s), 4 NO (3.7 h, longest 6,465 s). A failed direct run still records the final's proof with its true lemmas.
