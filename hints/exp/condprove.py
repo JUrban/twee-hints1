@@ -1,4 +1,4 @@
-"""condprove.py OUT [--set sets/all] [--trusted T.trusted] [-j 6] [--time 5] [--sibs 10] [--knn 30] [--only GOALS]
+"""condprove.py OUT [--set sets/all] [--lemmas-file F] [--hints-map F] [--trusted T.trusted] [-j 6] [--time 5] [--sibs 10] [--knn 30] [--only GOALS]
 
 (23 Nov) Conditional proofs of the unsolved goals: each unsolved goal of SET (not in TRUSTED) with its SIBS nearest
 earlier goals of its original as axioms (lemma_goal_J), proved or not (AIM60k's goals are steps of Prover9's proofs,
@@ -58,11 +58,26 @@ LISTEN = int(opt('--listen', '0'))
 # equation C[X := t] (lemmas.equation_problem, the one-point rule) in place of its conjecture line; other goals as
 # before. condimport.py reruns p/<goal>.p, so an imported proof is of that equation
 EQN = '--equation' in a
+# (28 Nov, the assumption trigger, exp/assumetrig.py) --lemmas-file F: lines GOAL<TAB>G1,G2,...: those goals as lemma
+# axioms of GOAL's problem as well (its own original's as lemma_goal_J, another original's as lemma_knn_<900+i>_<goal>
+# when that original's axioms are a subset of GOAL's, which condimport.py and trust.py resolve as any kNN lemma);
+# under --proved only goals in TRUSTED. --hints-map F: lines GOAL<TAB>FILE1,FILE2,...: their hint lines (not '#'
+# lines; a climber's DIR/sketches/<target>/<tag>) as GOAL's --hints-file OUT/h/<goal>.hints, which condimport.py
+# reruns with as well
+LEMF, HMAP = {}, {}
+for l_ in open(opt('--lemmas-file', '/dev/null')):
+    w_ = l_.rstrip('\n').split('\t')
+    if len(w_) == 2:
+        LEMF[w_[0]] = [x for x in w_[1].split(',') if x]
+for l_ in open(opt('--hints-map', '/dev/null')):
+    w_ = l_.rstrip('\n').split('\t')
+    if len(w_) == 2:
+        HMAP[w_[0]] = [x for x in w_[1].split(',') if x]
 if LISTEN:
     if TWEE == '/project/bin/twee-pg61':
         TWEE = '/project/bin/twee-e61m'   # (twee-pg61 adds $TWEE_PG_ARGS, unset in plainlive's runs)
     assert 'e61m' in TWEE, f'--listen needs twee-e61m, not {TWEE}'
-    assert not HCAP, '--listen with --hints-lemmas: the listened goal would need the run hints file'
+    assert not (HCAP or HMAP), '--listen with --hints-lemmas or --hints-map: the listened goal would need the run hints file'
 a = [x for x in a if x not in ('--all', '--proved', '--prev-ignore-knn', '--equation')]
 OUT = os.path.abspath(a[0])
 assert not OUT.startswith('/project/hintwork/loops'), 'OUT must be outside loops/'
@@ -166,6 +181,19 @@ def one(g):
             f_ = lemmas.lemma_form(f'{o}__goal_{j}') or (lemmas.HORN and lemmas.conjecture(f'{o}__goal_{j}'))  # (exp82) Horn
             if f_:
                 txt += f'fof(lemma_goal_{j},axiom,{f_}).\n'
+    for i_, x in enumerate(LEMF.get(g, ())):
+        if PROVED and x not in T:
+            continue
+        ox, kx = lemmas.split(x)
+        if ox == o:
+            nm = f'lemma_goal_{kx}'
+        elif lemmas.axiom_set(x) <= lemmas.axiom_set(g):
+            nm = f'lemma_knn_{900 + i_}_{x}'
+        else:
+            continue
+        f_ = lemmas.lemma_form(x) or (lemmas.HORN and lemmas.conjecture(x))
+        if f_ and f'fof({nm},' not in txt:
+            txt += f'fof({nm},axiom,{f_}).\n'
     if EQN:
         txt = lemmas.equation_problem(g, txt)
     p = f'{OUT}/p/{g}.p'
@@ -191,6 +219,18 @@ def one(g):
                 break
         os.makedirs(f'{OUT}/h', exist_ok=True)
         hp = f'{OUT}/h/{g}.hints'; open(hp, 'w').write(''.join(hs[:HCAP])); hx = ['--hints-file', hp]
+    if HMAP.get(g):
+        seen, hs = set(), []
+        for f_ in HMAP[g]:
+            try:
+                for l in open(f_):
+                    w = l.rstrip('\n').split('\t')
+                    if not l.startswith('#') and len(w) >= 2 and (w[0], w[1]) not in seen:
+                        seen.add((w[0], w[1])); hs.append(f'{w[0]}\t{w[1]}\n')
+            except OSError:
+                pass
+        os.makedirs(f'{OUT}/h', exist_ok=True)
+        hp = f'{OUT}/h/{g}.hints'; open(hp, 'w').write(''.join(hs)); hx += ['--hints-file', hp]
     lg = hintsel.listen_clauses(g, UNS.get(o, ()), LISTEN, 100000) if LISTEN else []
     rp = p
     if lg:

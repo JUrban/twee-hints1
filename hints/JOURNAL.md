@@ -796,6 +796,12 @@ ul75 5, XFL 1. REPORT's totals table
 has the history (user, 20 Nov: "update the total numbers in the report etc every now and then").
 
 Next:
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp96 (28 Nov): the assumption trigger** (the user: "yes, add the trigger",
+   [notes/2026-11-28-assume-trigger.md](notes/2026-11-28-assume-trigger.md)). A climber sketch proving its target
+   from goals that are proved now is rerun at once with exactly those goals as lemmas (exp/assumetrig.py,
+   condprove.py --lemmas-file/--hints-map, abs/assumetrig.sh every 300 s into loops/ATR and loops/UL). Replay test:
+   40 of 40 solved targets re-proved from their sketch premises, 40 imported. Live first cycle: 0 ready, 23 targets
+   waiting on 21 unproved goals.
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp95 (26 Nov 19:20): the ladder's next rung.** CLS71 had finished its 160 s pass (all 1,222 unsolved goals of
    its list had two failed finals) and ran nothing; climb.py --list-only, and CLS71 restarted as cls71m: a third final
    each, at 640 s, -j 5; production's new stalled goals go to CLQ83 (640 s) only ([notes](notes/2026-11-25-time-ladder.md),
