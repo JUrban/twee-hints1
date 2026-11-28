@@ -653,3 +653,7 @@ has had two, and the 3rd finals' 1 in 51 says that rung may be better spent at 2
   ns_to_aa1_e 479 (final THM in 1,334 s with true lemmas) waited on a direct run at 3,590 s CPU under the 25,600 s cap.
   Direct runs in the two records: CLS71 357, 337 THM (slowest 4,970 s), 20 NO (2.7 h); CLQ83 128, 124 THM (slowest
   2,515 s), 4 NO (3.7 h, longest 6,465 s). A failed direct run still records the final's proof with its true lemmas.
+* **28 Nov 02:18:36, 479's direct run stopped at 8,998 s CPU** (twee 430466, a child of CLS71's climb.py 396351, its goal's
+  last row final THM): the cap from 00:48 applied by hand, as the running climber still has the old 25,600 s for direct
+  runs. climb.py wrote "direct NO 8981.51" and recorded the final's proof with its true lemmas (loops/UL/solved.tsv,
+  hints file 29,896 bytes); no traceback.
