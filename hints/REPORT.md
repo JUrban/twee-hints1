@@ -163,7 +163,10 @@ proofs in 63 minutes.
   exp/prunecond.py (cond/PLNL problem files of failed runs, all but the newest 3 cycles of each sweep). Log
   loops/PRUNE.log. Before: abs/prune.sh (PID 683697, 17:26:20-22:28:55, loops/UL only). The one-off passes of 29 Nov:
   56,979 states (1,555 GB file size, about a fifth on disk under zstd) in loops/, 367,160 problem files (10.4 GB) in cond/PLNL.
-* **The time ladder's 2,560 s rung for CLQ83 (exp87):** abs/clq87h.sh with CPUS=23, climb.py 682226 since 29 Nov 17:13:15
+* **The time ladder's 2,560 s rung for CLQ83 (exp87):** abs/clq87i.sh with CPUS=23, climb.py 719052 since 29 Nov 23:06:12
+  (log line 2982 and climb.tsv row 11,479 on): clq87h plus the fill-lemma pool, `--true-pool 2000 --true-ab --refill` (exp97,
+  [notes](notes/2026-11-29-fill-pool.md); restarted with five finals at 1,378-2,850 CPU s, which go back on the list).
+  Before: abs/clq87h.sh, climb.py 682226 29 Nov 17:13:15-23:06:11 (0 of 15 finals proved)
   (log line 2959 and climb.tsv row 11,139 on; the user, 29 Nov: "yes, do all three"): clq87g's climb (20 sketch runs of 5 s,
   fills) and then a 2,560 abstract s final capped at 7,200 CPU s (`--final-cpu`, the direct rerun too), on
   sets/ladder2560q.re (135: the 128 goals of sets/ladder640.re still unsolved after their 640 s finals, and 7 goals the
