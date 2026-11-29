@@ -156,7 +156,15 @@ proofs in 63 minutes.
   (loops/CLS71, loops/CLQ83 used.tsv) whose assumptions are all proved goals now; each target runs with exactly those
   goals and the sketch's lemma goals as lemmas, the sketch's steps as hints, 60 s, then condimport.py into loops/ATR
   and merge.py into loops/UL. Log cond/ATR/log; cond/ATR/next.waiting: the targets waiting on unproved goals.
-* **The time ladder's 640 s rung, CLQ83 (exp87):** abs/clq87g.sh with CPUS=23, climb.py 405793 since 27 Nov 19:44:25 (restarted for climb.py's reclimb order, fewest climbs first: of its finals since 26 Nov 16:08 a goal's 3rd proved 1 of 51 in 43.4 h, its 2nd 9 of 39 in 28.6 h, while 143 of sets/ladder640.re's 185 unsolved goals waited for a 2nd; log line 2605 and climb.tsv row 7,429 on); as climb.py 215308 26 Nov 16:08:10-27 Nov 19:44:20 (clq87f.sh plus `TWEE_LEMMA_EQN=1`; log line 2378 on; restarted when nslm_to_aa1__goal_1254's final ended, NO after 14,675 s); clq87f.sh ran as climb.py 181853 from 12:03:00 (clq87e.sh plus `--listen-class 150` and hintsel.listen_equation; log line 2350 on; restarted when its 2 h 40 min final ended); clq87e.sh ran as climb.py 71407 from 25 Nov 22:39 (the listen premise check; 66157 from 22:26) (clq87c.sh plus
+* **The time ladder's 2,560 s rung for CLQ83 (exp87):** abs/clq87h.sh with CPUS=23, climb.py 682226 since 29 Nov 17:13:15
+  (log line 2959 and climb.tsv row 11,139 on; the user, 29 Nov: "yes, do all three"): clq87g's climb (20 sketch runs of 5 s,
+  fills) and then a 2,560 abstract s final capped at 7,200 CPU s (`--final-cpu`, the direct rerun too), on
+  sets/ladder2560q.re (135: the 128 goals of sets/ladder640.re still unsolved after their 640 s finals, and 7 goals the
+  assumption trigger waits on that neither list had), `--list-only`, one more final each (`--reclimb-more 1`), the 17
+  trigger goals without a 2,560 s final first (`--reclimb-first sets/trigger_first.txt`), -j 5.
+* **The time ladder's 640 s rung, CLQ83 (exp87):** abs/clq87g.sh with CPUS=23, climb.py 405793 27 Nov 19:44:25-29 Nov 17:13:07
+  (ran out of eligible targets: of sets/ladder640.re's 561 goals 433 solved, 128 not after their finals; since its 19:44
+  restart 19 of 249 finals proved and 23 goals listened; restarted for climb.py's reclimb order, fewest climbs first: of its finals since 26 Nov 16:08 a goal's 3rd proved 1 of 51 in 43.4 h, its 2nd 9 of 39 in 28.6 h, while 143 of sets/ladder640.re's 185 unsolved goals waited for a 2nd; log line 2605 and climb.tsv row 7,429 on); as climb.py 215308 26 Nov 16:08:10-27 Nov 19:44:20 (clq87f.sh plus `TWEE_LEMMA_EQN=1`; log line 2378 on; restarted when nslm_to_aa1__goal_1254's final ended, NO after 14,675 s); clq87f.sh ran as climb.py 181853 from 12:03:00 (clq87e.sh plus `--listen-class 150` and hintsel.listen_equation; log line 2350 on; restarted when its 2 h 40 min final ended); clq87e.sh ran as climb.py 71407 from 25 Nov 22:39 (the listen premise check; 66157 from 22:26) (clq87c.sh plus
   `--listen 300 --listen-dist 100000` with twee-pg61l (e61m), as CLS71; clq87d.sh (--listen 8) ran 20:51-22:26, climb.py 46658;
   clq87c.sh, climb.py 4160478, ran 15:29-20:51) (`--share loops/CLS71`:
   CLS71's sketch and fill hints too): a full climb (20 sketch

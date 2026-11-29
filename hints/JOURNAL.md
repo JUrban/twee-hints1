@@ -802,6 +802,9 @@ Next:
    condprove.py --lemmas-file/--hints-map, abs/assumetrig.sh every 300 s into loops/ATR and loops/UL). Replay test:
    40 of 40 solved targets re-proved from their sketch premises, 40 imported. Live first cycle: 0 ready, 23 targets
    waiting on 21 unproved goals.
+   **(29 Nov 17:13:15) CLQ83's 640 s list ran out (433 of 561 solved); CLQ83 restarted as clq87h.sh: 2,560 s finals
+   (7,200 CPU s cap) on its 128 unsolved goals and 7 more the trigger waits on, the 17 trigger goals first
+   (climb.py --reclimb-first, --reclimb-more 1). The user: "yes, do all three".**
 000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp95 (26 Nov 19:20): the ladder's next rung.** CLS71 had finished its 160 s pass (all 1,222 unsolved goals of
    its list had two failed finals) and ran nothing; climb.py --list-only, and CLS71 restarted as cls71m: a third final
    each, at 640 s, -j 5; production's new stalled goals go to CLQ83 (640 s) only ([notes](notes/2026-11-25-time-ladder.md),

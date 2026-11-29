@@ -299,6 +299,12 @@ def main():
     ap.add_argument('--reclimb', default='', help='--live: goals that may be climbed once more (fewer than 2 finals)')
     # (25 Nov) the time ladder: a rung re-runs goals that already had finals in this dir
     ap.add_argument('--reclimb-max', type=int, default=2, help='--reclimb: while fewer than N finals in DIR (default 2)')
+    # (29 Nov, the user: "yes, do all three") --reclimb-more K: a goal of the --reclimb list gets at most K more finals in
+    # this run than DIR had at the start (a rung of one final each, whatever the goal's earlier count);
+    # --reclimb-first FILE: the list's goals named in FILE first (the goals the assumption trigger, exp/assumetrig.py,
+    # waits on), then fewest climbs, nearest
+    ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
+    ap.add_argument('--reclimb-first', default='', help='--reclimb: goals of FILE first')
     ap.add_argument('--list-only', action='store_true',
                     help='--live: only the --reclimb list, not the live loop\'s new stalled goals (26 Nov: a second 640 s climber on\n'
                          'CLS71\'s goals with two failed 160 s finals, beside CLQ83 on the new ones)')
@@ -1074,6 +1080,8 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
     climbed = {l.split('\t')[0] for l in open(os.path.join(c.dir, 'climb.tsv'))}
     nclimb = collections.Counter(l.split('\t')[0] for l in open(os.path.join(c.dir, 'climb.tsv'))
                                  if l.split('\t')[1:2] == ['final'])
+    nclimb0 = collections.Counter(nclimb)   # (--reclimb-more) the finals at the start
+    FIRST = {l.split()[0] for l in open(c.reclimb_first) if l.strip()} if c.reclimb_first else set()
     at_climb = {}    # head -> its original's number of proven goals at its last climb (--reclimb-heads)
     RECL = [l.split()[0] for l in open(c.reclimb) if l.strip()] if c.reclimb else []   # (--reclimb)
     c.cprefix = {}   # target -> run tag prefix of a re-climb (r1, r2, ...), so its sketch logs stay apart
@@ -1111,7 +1119,9 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
             # their first 2,560 s one (a goal's 2nd finals made 0.59 proofs per h, 1st 1.20, CLS71 before that rung)
             rs = set(res)
             res += sorted((n for n in RECL if n not in S and n not in skip and n not in busy and n not in rs
-                           and nclimb[n] < c.reclimb_max), key=lambda n: (nclimb[n], dist(n), n))
+                           and nclimb[n] < c.reclimb_max
+                           and (not c.reclimb_more or nclimb[n] < nclimb0[n] + c.reclimb_more)),
+                          key=lambda n: (n not in FIRST, nclimb[n], dist(n), n))
         if not c.reclimb_heads:
             return res
         # (--reclimb-heads N) each original's first unsolved goal, climbed up to N times (the climbs are randomized
