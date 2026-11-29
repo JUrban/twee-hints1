@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""prunestates.py [--do] [--days 7] [--root /project/hintwork/loops]
+
+(29 Nov; the user, asked whether the 1.6 TB of saved twee search states in loops/*/states could be needed later:
+"yes, go ahead") Delete the saved states (DIR/states/<goal>.bin, written by loop.py --dump-state so that a goal's
+next run can continue the search) that nothing will read:
+  * in every loop dir that no running process names (/proc/*/cmdline, loops/NAME) and whose states/ was not
+    written for DAYS days: every state;
+  * in loops/UL (production): the states of goals in its solved.tsv.
+A state is kept when it is the only input its proof can be reproduced from: the dir proved the goal (DIR/solved.tsv)
+by a run that loaded a state (the kept output DIR/r*/out/<goal> or DIR/out/<goal> has a RESUMETIME line with
+load > 0) and the proof was not printed (no DIR/proofs/<goal>). Other dirs that running processes name are not
+touched. Only listed files are unlinked (no recursive removal); a proof job's hard link (DIR/proofq/<job>/) keeps
+its own copy.
+
+Without --do: the counts. With --do: every deleted path and its size to ROOT/STATES_PRUNED.<date>.tsv first,
+then os.unlink of each, with a progress line every 5,000 files."""
+import glob, os, re, sys, time
+a = sys.argv[1:]
+def opt(k, d):
+    global a
+    if k in a:
+        i = a.index(k); v = a[i + 1]; a = a[:i] + a[i + 2:]; return v
+    return d
+ROOT = opt('--root', '/project/hintwork/loops'); DAYS = float(opt('--days', '7')); DO = '--do' in a
+named = set()
+for p in os.listdir('/proc'):
+    if p.isdigit():
+        try:
+            c = open(f'/proc/{p}/cmdline', 'rb').read().decode(errors='replace')
+        except OSError:
+            continue
+        named |= set(re.findall(r'loops/([A-Za-z0-9_]+)', c))
+now = time.time()
+RT = re.compile(r'RESUMETIME load=([0-9.eE+-]+)')
+def resumed(d, g):
+    """the kept output of D's proof of G loaded a state"""
+    for f in glob.glob(os.path.join(d, 'r*', 'out', g)) + glob.glob(os.path.join(d, 'out', g)):
+        try:
+            m = RT.search(open(f, errors='replace').read())
+        except OSError:
+            continue
+        if m and float(m[1]) > 0:
+            return True
+    return False
+dele, keep, skip = [], [], []
+for sd in sorted(glob.glob(os.path.join(ROOT, '*', 'states'))):
+    d = os.path.dirname(sd); name = os.path.basename(d)
+    if name == 'UL':
+        mode = 'solved'
+    elif name in named:
+        skip.append(name); continue
+    elif (now - os.path.getmtime(sd)) / 86400 < DAYS:
+        skip.append(name); continue
+    else:
+        mode = 'all'
+    solved = set()
+    if os.path.exists(os.path.join(d, 'solved.tsv')):
+        solved = {l.split('\t')[0] for l in open(os.path.join(d, 'solved.tsv')) if l.strip()}
+    proofs = set(os.listdir(os.path.join(d, 'proofs'))) if os.path.isdir(os.path.join(d, 'proofs')) else set()
+    for f in os.listdir(sd):
+        p = os.path.join(sd, f)
+        if not os.path.isfile(p):
+            continue
+        g = f[:-4] if f.endswith('.bin') else f
+        if mode == 'solved' and g not in solved:
+            continue
+        if g in solved and g not in proofs and resumed(d, g):
+            keep.append(p); continue
+        dele.append((p, os.path.getsize(p)))
+gb = sum(s for _, s in dele) / 2**30
+print(f'prunestates: {len(dele)} states to delete ({gb:.0f} GB); kept {len(keep)} (the input of a resumed proof '
+      f'without a printed one); {len(skip)} state dirs not touched (named by a running process or written in the last '
+      f'{DAYS:g} days)', flush=True)
+for p in keep:
+    print('keep', p)
+if DO:
+    lst = os.path.join(ROOT, f'STATES_PRUNED.{time.strftime("%Y-%m-%d")}.tsv')
+    with open(lst, 'a') as f:
+        f.writelines(f'{p}\t{s}\n' for p, s in dele)
+    done = freed = 0
+    for p, s in dele:
+        try:
+            os.unlink(p); done += 1; freed += s
+        except FileNotFoundError:
+            pass
+        if done % 5000 == 0 and done:
+            print(f'prunestates: {done} deleted, {freed/2**30:.0f} GB, {time.strftime("%H:%M:%S")}', flush=True)
+    print(f'prunestates: done, {done} deleted, {freed/2**30:.0f} GB freed; list {lst} {time.strftime("%H:%M:%S")}', flush=True)

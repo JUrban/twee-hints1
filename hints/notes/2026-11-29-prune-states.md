@@ -1,0 +1,29 @@
+# Pruning the saved twee search states (29 Nov)
+
+**Question (the user, 29 Nov):** "there is 1.8T in hintwork/loops - any idea what it is?", then, asked whether the
+old states could be needed later, "yes, go ahead".
+
+**What it was.** loops/ was 1,800 GB in 818 dirs; 1,615 GB of it in 554 DIR/states/ dirs: twee's saved search
+states (loop.py --dump-state, DIR/states/<goal>.bin, up to about 110 MB each), so that a goal's next run continues
+its search (--load-state). Everything else in loops/ came to 185 GB, the largest CLS71 6.7, UL 5.5, CLQ83 4.1 GB.
+By group: dirs no live loop uses and not written for more than 7 days 476 dirs, 1,454 GB (53,785 files, of which
+52,698 or 1,420 GB for goals production has proved since); written 1-7 days ago 73 dirs, 31 GB; the live loops
+129 GB, all loops/UL: solved goals 3,008 files 96 GB, unsolved 512 files 32 GB.
+
+**Can they be needed?** A state is a cache: twee is deterministic, so a run can be redone from scratch. Production
+never reads another dir's states. The only state that is the sole record of something is the input of a proof
+found by a run that resumed from it, when that proof was not printed (DIR/proofs/<goal>; proofs are printed since
+20 Nov 15:03, exp/proofq.py, whose jobs hard-link a loaded state). In loops/UL, of the 3,008 solved goals with a
+state, 945 had a printed proof, 2,060 kept outputs had no RESUMETIME line (fresh runs), 3 had load > 0 (reading
+the first kept output of each goal).
+
+**What was done.** exp/prunestates.py: every state in dirs that no running process names (/proc cmdline) and whose
+states/ was not written for 7 days, and the solved goals' states in loops/UL; kept a state when the dir proved the
+goal, the proof was not printed and any kept output of the goal (DIR/r*/out/<goal>, DIR/out/<goal>) loaded a state
+(this counts outputs of earlier failed runs too, so it keeps more than the strict minimum). Dry count: 55,418
+states to delete (1,320 GB), 1,375 kept (UL 253, UA and UB 178 each, ABc-ABe 139 each, ...), 81 state dirs not
+touched (named by a running process, e.g. the --climb-hints dirs, or written in the last 7 days). The deleted
+paths and sizes: /project/hintwork/loops/STATES_PRUNED.2026-11-29.tsv; log loops/STATES_PRUNED.log.
+
+**Not done.** Production keeps writing states of goals it then proves; nothing removes a goal's state once it is
+solved (loop.py removes it only on some paths, e.g. a chain run).
