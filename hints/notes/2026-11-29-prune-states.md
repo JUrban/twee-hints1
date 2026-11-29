@@ -37,3 +37,15 @@ solved (loop.py removes it only on some paths, e.g. a chain run).
   next cycle's --prev reads only the previous one; condimport.py copied the THM rows' problems to loops/CI2/p). Dry run:
   367,160 files in 544 cycle dirs, 10.4 GB (sweeps H 181, L 16, N 196, W 163 dirs). A line per dir in cond/PLNL/pruned.tsv.
 * abs/prune.sh (exp/prod/side/prune.sh): both every hour, the first an hour after the start. Log loops/PRUNE.log.
+
+## Result and a correction
+
+The one-off pass deleted 55,418 states (1,320 GB; list loops/STATES_PRUNED.2026-11-29.tsv, done 17:32:16) and
+prunecond.py 367,160 problem files (10.4 GB; cond/PLNL 12.2 to 1.2 GB, done 17:27:01). Left in loops/UL/states: the 253
+kept states of solved goals (43 GB) and 512 of unsolved goals (35 GB).
+
+**Correction.** "3 had load > 0" above is wrong: it read each goal's first kept output, often an earlier round's
+failed run. Read in the proving round's output (r<round>/out/<goal>, the round in the goal's first solved.tsv row),
+250 of the 253 kept states were loaded by the proving run, whose proof was never printed: they are the only input
+those 250 proofs can be reproduced from exactly, so they stay. Printing them first would need each run's exact
+command, which runs before 20 Nov did not record.
