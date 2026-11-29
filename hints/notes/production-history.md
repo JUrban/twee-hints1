@@ -1,6 +1,6 @@
 # Production history
 
-Generated 29 Nov 2026 23:06 by [exp/prodhistory.py](../exp/prodhistory.py) from the scripts abs/ul3.sh … ul90.sh (copies in [exp/prod/](../exp/prod/)) and their logs; rerun it after every production restart. What runs now, with the side loops, is in REPORT.md "Production now"; the totals over time are REPORT's summary table.
+Generated 29 Nov 2026 23:30 by [exp/prodhistory.py](../exp/prodhistory.py) from the scripts abs/ul3.sh … ul90.sh (copies in [exp/prod/](../exp/prod/)) and their logs; rerun it after every production restart. What runs now, with the side loops, is in REPORT.md "Production now"; the totals over time are REPORT's summary table.
 
 * **Written** is the newest dated entry of the script's header: when the version was written or first started.
 * **Last run** is the span of loops/ULNN.log (first and last write). A script that ran twice keeps only its second log (ul74: written 20 Nov 04:14, its log is the run of 21 Nov 16:50 to 22 Nov 07:12); some versions ran for minutes before a fix.
@@ -97,7 +97,7 @@ Generated 29 Nov 2026 23:06 by [exp/prodhistory.py](../exp/prodhistory.py) from 
 | [ul87](../exp/prod/ul87.sh) | 25 Nov 22:39 | 25 Nov 22:39 – 26 Nov 00:46 | 2.1 | J= (default 17); ≥3 in flight | twee-pg61l + `--pg-threshold 0.25 --ground-joining-branch-limit 100` | 160 | (same options: a restart, or loop.py's code or the launch arguments changed) |
 | [ul88](../exp/prod/ul88.sh) | 26 Nov 00:49 | 26 Nov 00:49 – 26 Nov 11:09 | 10.3 | J= (default 17); ≥3 in flight | twee-pg61l + `--pg-threshold 0.25 --ground-joining-branch-limit 100` | 162 | +`--listen-class` `${LCLASS:-150}` |
 | [ul89](../exp/prod/ul89.sh) | 26 Nov 11:11 | 26 Nov 11:12 – 26 Nov 15:08 | 3.9 | J= (default 17); ≥3 in flight | twee-pg61l + `--pg-threshold 0.25 --ground-joining-branch-limit 100` | 6 | (same options: a restart, or loop.py's code or the launch arguments changed) |
-| [ul90](../exp/prod/ul90.sh) | 26 Nov 15:09 | 26 Nov 15:10 – 29 Nov 23:02 | 79.9 | 4 (the running process) | twee-pg61l + `--pg-threshold 0.25 --ground-joining-branch-limit 100` | 535 | (same options: a restart, or loop.py's code or the launch arguments changed) |
+| [ul90](../exp/prod/ul90.sh) | 26 Nov 15:09 | 26 Nov 15:10 – 29 Nov 23:25 | 80.3 | 4 (the running process) | twee-pg61l + `--pg-threshold 0.25 --ground-joining-branch-limit 100` | 535 | (same options: a restart, or loop.py's code or the launch arguments changed) |
 
 ## Why each version (the header's newest entry, verbatim)
 

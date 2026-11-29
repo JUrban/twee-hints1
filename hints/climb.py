@@ -295,6 +295,12 @@ def main():
     ap.add_argument('--refill', action='store_true',
                     help='at the start, re-prove the fill lemmas fillattempts.tsv shows proved but not kept (the cap), '
                          'with their own target\'s context, so they join the pool with a premise record')
+    # (29 Nov, exp97b) a gap is tried once per original at --fill seconds and never again; of 400 nslm_to_aa1 gaps
+    # never proved, 189 proved at 3 s with today's context (more proved siblings, the pool) and 268 at 30 s
+    ap.add_argument('--refill-failed', type=float, default=0, metavar='SECONDS',
+                    help='with --refill: also re-try every gap fillattempts.tsv never shows proved, of originals with '
+                         'unsolved goals, at SECONDS, in a background thread (--refill-j workers) beside the climbs')
+    ap.add_argument('--refill-j', type=int, default=2, help='workers of --refill-failed')
     ap.add_argument('-j', type=int, default=2)
     ap.add_argument('--goal-lines', default='/project/hintwork/abs/goal_lines.tsv')
     ap.add_argument('--live', metavar='LOOPDIR',
@@ -634,7 +640,7 @@ def main():
             fill(t, deps, tag)
         return ok, U, res, nt
 
-    def fill(t, deps, tag):
+    def fill(t, deps, tag, secs=None):
         """Veroff's gap filling: prove the sketch proof's assumption-dependent lemmas without the
         assumptions (with the true lemmas so far and the sketch hints); the proven ones become
         true lemmas of the original."""
@@ -683,7 +689,9 @@ def main():
             sub = {v: f'skd{i}_{v.lower()}' for v in vs}
             g = lambda x: re.sub(r'\b[A-Z][A-Za-z0-9_]*\b', lambda m: sub[m.group(0)], x)
             lines.append(f'cnf(dep_{i}, negated_conjecture, {g(l)} != {g(r)}).\n')
-        tmp = os.path.join(c.dir, 'tmp', f'{t}.fill.p')
+        # (29 Nov) a name of its own: two fills of one target can run at once (--refill-failed's chunks, or its thread
+        # beside the target's own climb), and with a shared name one twee read the other's problem
+        tmp = os.path.join(c.dir, 'tmp', f'{t}.{tag}.{threading.get_ident()}.fill.p')
         with open(tmp, 'w') as fh:
             fh.writelines(lines)
         hints = hs + [h for h in lp.hints_for(t, pools, None) if h not in seen[o]]
@@ -691,8 +699,9 @@ def main():
         with open(hp, 'w') as fh:
             for h in hints:
                 fh.write('\t'.join(h) + '\n')
-        cmd = [a.twee, tmp, '--max-time', str(c.fill), '--no-colour', '--quiet', '--no-proof', '--print-hints',
-               '--multi-goal', '--hints-file', hp, '--max-cpu', str(a_cpu(c.fill))] + a.args.split()
+        T_ = secs or c.fill   # (--refill-failed) a longer try
+        cmd = [a.twee, tmp, '--max-time', str(T_), '--no-colour', '--quiet', '--no-proof', '--print-hints',
+               '--multi-goal', '--hints-file', hp, '--max-cpu', str(a_cpu(T_))] + a.args.split()
         if lp.model:
             m, v, gdir = lp.model
             # (29 Nov) lp.goalfile writes the goal file at its first use: a --refill target has had no run in this
@@ -701,7 +710,7 @@ def main():
         t0 = time.time()
         try:
             o_ = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                timeout=c.fill * a.wall_factor + 30).stdout.decode('utf8', 'replace')
+                                timeout=T_ * a.wall_factor + 30).stdout.decode('utf8', 'replace')
         except subprocess.TimeoutExpired as e:
             o_ = (e.stdout or b'').decode('utf8', 'replace')
         dt = time.time() - t0
@@ -1102,11 +1111,15 @@ def main():
         # (29 Nov) the fill lemmas proved but dropped by the cap (fillattempts.tsv proved=1, not in the pool): each
         # re-proved once with its last target's context (the target's lemmas and fill lemmas now), --fill-max a run
         P_ = os.path.join(c.dir, 'fillattempts.tsv')
-        last_ = {}
+        last_ = {}; rtried_ = set()
         for l_ in (open(P_) if os.path.exists(P_) else ()):
             w_ = l_.rstrip('\n').split('\t')
             if len(w_) >= 4 and w_[2] == '1' and '__goal_' in w_[3] and w_[1] not in true[w_[0]]:
                 last_[(w_[0], w_[1])] = w_[3]
+            elif len(w_) >= 5 and w_[4].startswith('refill'):
+                rtried_.add((w_[0], w_[1]))   # (re-proved once by an earlier start and failed: not again)
+        for k_ in rtried_:
+            last_.pop(k_, None)
         by_ = collections.defaultdict(list)
         for (o_, f_), t_ in last_.items():
             g_ = re.sub(r'^\s*!\s*\[[^\]]*\]\s*:\s*', '', f_)
@@ -1121,6 +1134,38 @@ def main():
         with ThreadPoolExecutor(c.j) as ex_:
             list(ex_.map(lambda j_: fill(*j_), jobs_))
         print(f'--refill: {sum(len(v) for v in true.values()) - n0_} kept in {time.time() - t0_:.0f}s', flush=True)
+        if c.refill_failed:
+            # every gap never proved (no proved=1 row of its formula) nor re-tried, not in the pool, of an original with unsolved goals
+            # (of lp.names), with its last target; the largest unsolved originals first, later targets first
+            prv_ = set(); lastf_ = {}
+            for l_ in (open(P_) if os.path.exists(P_) else ()):
+                w_ = l_.rstrip('\n').split('\t')
+                if len(w_) >= 4 and '__goal_' in w_[3]:
+                    # (a gap an earlier start already re-tried, tag refailN, is not tried again)
+                    if w_[2] == '1' or (len(w_) >= 5 and w_[4].startswith('refail')):
+                        prv_.add((w_[0], w_[1]))
+                    lastf_[(w_[0], w_[1])] = w_[3]
+            # (live: the loop's solved.tsv itself; lp.solved lacks about 2,250 of its goals until the first refresh, and
+            # nearly every original looked unsolved: 11,256 gaps queued in place of 8,586)
+            sol_ = ({l_.split('\t')[0] for l_ in open(os.path.join(c.live, 'solved.tsv')) if l_.strip()} if c.live
+                    else set(lp.solved))
+            uns_ = collections.Counter(lemmas.split(n)[0] for n in lp.names if n not in sol_)
+            byf_ = collections.defaultdict(list)
+            for (o_, f_), t_ in lastf_.items():
+                g_ = re.sub(r'^\s*!\s*\[[^\]]*\]\s*:\s*', '', f_)
+                if (o_, f_) not in prv_ and f_ not in true[o_] and uns_[o_] and ' = ' in g_ and t_ in lp.names:
+                    l_, r_ = g_.split(' = ', 1); byf_[t_].append((None, (l_, r_)))
+            jf_ = [(t_, L_[i:i + c.fill_max], f'refail{i // c.fill_max}', c.refill_failed)
+                   for t_, L_ in sorted(byf_.items(), key=lambda x: (-uns_[lemmas.split(x[0])[0]], -lemmas.split(x[0])[1]))
+                   for i in range(0, len(L_), c.fill_max)]
+            print(f'--refill-failed: {sum(len(v) for v in byf_.values())} gaps never proved, {len(jf_)} fill runs at '
+                  f'{c.refill_failed:g} s, {c.refill_j} workers in the background', flush=True)
+            def bg_():
+                n1_ = sum(len(v) for v in true.values()); t1_ = time.time()
+                with ThreadPoolExecutor(c.refill_j) as ex2_:
+                    list(ex2_.map(lambda j_: fill(*j_), jf_))
+                print(f'--refill-failed: {sum(len(v) for v in true.values()) - n1_} kept in {time.time() - t1_:.0f}s', flush=True)
+            threading.Thread(target=bg_, daemon=True).start()
 
     if c.live:
         live(c, a, lp, gl, pools, ix, climb, out, lock)

@@ -802,6 +802,9 @@ Next:
    `--true-pool 2000 --true-ab --refill`: all kept (true_pool.tsv, past true.tsv's 60, which production reads), each
    run gets the 60 of its nearest goals' climbs (arm crc32("true:"+t) odd) or the first 60 (even), and the start
    re-proves the dropped ones. CLS71 restarted as cls71q.sh, climb.py 717117 ([notes](notes/2026-11-29-fill-pool.md)).
+   **(23:25) exp97b: of 400 nslm_to_aa1 gaps never proved at 3 s, 189 prove at 3 s with today's context and 268 at 30 s;
+   `--refill-failed 30` re-tries every never-proved gap of an unsolved original once in the background (CLS71 8,586,
+   CLQ83 1,428; cls71r.sh 722610, clq87j.sh 722630); 17 orphaned twee finals of the restarts killed.**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp96 (28 Nov): the assumption trigger** (the user: "yes, add the trigger",
    [notes/2026-11-28-assume-trigger.md](notes/2026-11-28-assume-trigger.md)). A climber sketch proving its target
    from goals that are proved now is rerun at once with exactly those goals as lemmas (exp/assumetrig.py,
