@@ -27,3 +27,13 @@ paths and sizes: /project/hintwork/loops/STATES_PRUNED.2026-11-29.tsv; log loops
 
 **Not done.** Production keeps writing states of goals it then proves; nothing removes a goal's state once it is
 solved (loop.py removes it only on some paths, e.g. a chain run).
+
+## The regrowth and cond/PLNL (the user, 29 Nov: "yes, do all three")
+
+* exp/prunestates.py --only-ul: loops/UL alone; dry run while the one-off pass was still in the earlier dirs: 2,755
+  states to delete (53 GB), 253 kept.
+* exp/prunecond.py: the plain live loop's problem files (cond/PLNL/c<k><S>/p/<goal>.p, about 30 KB each, written every
+  cycle for every run) of the rows that are not THM, in every cycle dir except the newest 3 of each sweep letter (the
+  next cycle's --prev reads only the previous one; condimport.py copied the THM rows' problems to loops/CI2/p). Dry run:
+  367,160 files in 544 cycle dirs, 10.4 GB (sweeps H 181, L 16, N 196, W 163 dirs). A line per dir in cond/PLNL/pruned.tsv.
+* abs/prune.sh (exp/prod/side/prune.sh): both every hour, the first an hour after the start. Log loops/PRUNE.log.

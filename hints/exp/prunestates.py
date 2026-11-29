@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""prunestates.py [--do] [--days 7] [--root /project/hintwork/loops]
+"""prunestates.py [--do] [--only-ul] [--days 7] [--root /project/hintwork/loops]
 
 (29 Nov; the user, asked whether the 1.6 TB of saved twee search states in loops/*/states could be needed later:
 "yes, go ahead") Delete the saved states (DIR/states/<goal>.bin, written by loop.py --dump-state so that a goal's
@@ -23,6 +23,9 @@ def opt(k, d):
         i = a.index(k); v = a[i + 1]; a = a[:i] + a[i + 2:]; return v
     return d
 ROOT = opt('--root', '/project/hintwork/loops'); DAYS = float(opt('--days', '7')); DO = '--do' in a
+# (29 Nov, the user: stop the regrowth) --only-ul: loops/UL alone (its solved goals' states), for the hourly
+# maintenance loop abs/prune.sh
+ONLY_UL = '--only-ul' in a
 named = set()
 for p in os.listdir('/proc'):
     if p.isdigit():
@@ -46,6 +49,8 @@ def resumed(d, g):
 dele, keep, skip = [], [], []
 for sd in sorted(glob.glob(os.path.join(ROOT, '*', 'states'))):
     d = os.path.dirname(sd); name = os.path.basename(d)
+    if ONLY_UL and name != 'UL':
+        continue
     if name == 'UL':
         mode = 'solved'
     elif name in named:
