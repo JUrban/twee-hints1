@@ -814,6 +814,9 @@ Next:
    **(27 Nov 17:51:48) the 2,560 s finals capped at 7,200 s CPU in place of 25,600: 6 of 24 proved, all within 3,692 s, the
    10 past 7,200 s none (15.3 of 50.1 h past it); abs/cls71reap.sh on the running cls71n, cls71o.sh (--final-cpu) for
    its next start ("A CPU cap on the 2,560 s finals").**
+   **(29 Nov 22:19:54) CLS71's 2,560 s list ran out (11 of 115 finals proved since 27 Nov 18:21; 60 of its 185 goals
+   unsolved): CLS71 moves to 640 s finals (cls71p, --reclimb-more 1) on the 313 unsolved goals in neither climber's
+   2,560 s list, none with a 640 s final before ("CLS71's 640 s rung for the rest").**
    **(27 Nov 18:21:12) CLS71 restarted as cls71o (the cap as --final-cpu) with the reclimb list fewest climbs first: by
    distance alone two goals had gone straight to a second 2,560 s final while 159 of 185 awaited a first.**
    **(27 Nov 19:44:25) CLQ83 restarted for the same order: its 3rd finals since 26 Nov 16:08 proved 1 of 51 (43.4 h), its 2nd

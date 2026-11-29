@@ -690,3 +690,14 @@ The 11 originals wholly in sets/holdout: last goal proved 11, every goal 8. Open
 nil3_24 469/471, mbol_to_nil3 642/645, nsmr_to_aK1 618/626, ns_to_aa1_b 749/759, ns_to_aa1_c 403/425,
 com_Ralt 345/413, nsmr_to_aa1 855/920, nslm_to_aa1 1244/1421. (The last selected goal is a late step of the
 original Prover9 proof, the stripes ending 55 lines apart, not necessarily the main theorem.)
+
+## CLS71's 640 s rung for the rest (29 Nov)
+
+At the 22:18 check CLS71 (climb.py 396351, cls71o.sh) had no twee running: all of sets/ladder2560.re's unsolved goals
+had their finals (row 45,482 to 46,523 of loops/CLS71/climb.tsv: final THM 11, final NO 104, listen THM 2; 60 of the
+185 goals still unsolved). Of the 507 unsolved goals of sets/all, 313 are in neither sets/ladder2560.re nor CLQ83's
+sets/ladder2560q.re (sets/ladder640b.re). Each had two CLS71 finals at 160 s and (305 of them) one quick CLQ83 final
+(median 40.39 s wall, the 40 CPU s cap of 25 Nov), none at 640 s. CLS71 restarted at 22:19:54 as abs/cls71p.sh
+(exp/prod/side/cls71p.sh; climb.py 710569; RECLIMB=sets/ladder640b.re EXCLUDE=sets/cls71f.excl J=4): cls71o.sh with
+`--reclimb-more 1 --reclimb-max 99` (one more final each), 640 s finals and `--final-cpu 6400`. Log line 4985 and
+climb.tsv row 46,524 on. The final-only arm (--final-only-ab) still holds its bit-2 targets to finals alone.
