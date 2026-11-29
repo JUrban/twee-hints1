@@ -283,6 +283,18 @@ def main():
                          '(the climb restarts from the top without them): laws that trivialise give no hints')
     ap.add_argument('--fill-max', type=int, default=40, help='dependent lemmas per --fill check')
     ap.add_argument('--true-max', type=int, default=60, help='true lemmas (from --fill) per original')
+    # (29 Nov, the user: "back to the climbers") the 60 cap had dropped most fill lemmas of the hardest originals:
+    # CLS71 proved 548 fills of nslm_to_aa1 and kept the first 60 (from climbs of goals 846-1101; its unsolved goals
+    # are 1079-1460). --true-pool N keeps up to N per original (labels from --true-max on go to DIR/true_pool.tsv,
+    # which production's --climb-hints does not read; true.tsv stays the first --true-max), and each run gets
+    # --true-max of them: those proved from climbs of the target's nearest goals (goal number; ties: newer).
+    ap.add_argument('--true-pool', type=int, default=0, help='fill lemmas kept per original (0: --true-max, as before)')
+    ap.add_argument('--true-ab', action='store_true',
+                    help='with --true-pool: targets with crc32("true:"+name) odd get the nearest --true-max fill lemmas, '
+                         'the others the first --true-max (labels true_0..), as before (A/B test)')
+    ap.add_argument('--refill', action='store_true',
+                    help='at the start, re-prove the fill lemmas fillattempts.tsv shows proved but not kept (the cap), '
+                         'with their own target\'s context, so they join the pool with a premise record')
     ap.add_argument('-j', type=int, default=2)
     ap.add_argument('--goal-lines', default='/project/hintwork/abs/goal_lines.tsv')
     ap.add_argument('--live', metavar='LOOPDIR',
@@ -358,6 +370,8 @@ def main():
     sketch = collections.defaultdict(list)   # original -> sketch hints (canonical pairs), oldest first
     true = collections.defaultdict(dict)     # original -> {TPTP formula: label} of lemmas --fill proved
     tkey = {}                                # (original, label) -> the true lemma as a canonical hint pair
+    tsrc = {}                                # (original, label) -> goal number of the target whose fill proved it
+    tnext = collections.defaultdict(int)     # original -> the next free true_N number
     checked = collections.defaultdict(set)   # original -> dependent lemmas --fill tried
     fo = open(os.path.join(c.dir, 'fill.tsv'), 'a')
     seen = collections.defaultdict(set)
@@ -383,10 +397,18 @@ def main():
     fpr = open(os.path.join(c.dir, 'fillprem.tsv'), 'a')
     csrc = {}   # (target, label) -> the goal an assumption states
     nre = [0, 0]
-    for l_ in (open(os.path.join(c.dir, 'true.tsv')) if os.path.getsize(os.path.join(c.dir, 'true.tsv')) else ()):
-        w_ = l_.rstrip('\n').split('\t')
-        if len(w_) >= 5 and w_[2] not in true[w_[0]]:
-            true[w_[0]][w_[2]] = w_[1]; tkey[(w_[0], w_[1])] = (w_[3], w_[4]); checked[w_[0]].add(w_[2]); nre[0] += 1
+    ftp = open(os.path.join(c.dir, 'true_pool.tsv'), 'a') if c.true_pool else None
+    for p_ in ('true.tsv', 'true_pool.tsv'):
+        p_ = os.path.join(c.dir, p_)
+        for l_ in (open(p_) if os.path.exists(p_) and os.path.getsize(p_) else ()):
+            w_ = l_.rstrip('\n').split('\t')
+            if len(w_) >= 5 and w_[2] not in true[w_[0]]:
+                true[w_[0]][w_[2]] = w_[1]; tkey[(w_[0], w_[1])] = (w_[3], w_[4]); checked[w_[0]].add(w_[2]); nre[0] += 1
+                if len(w_) >= 6 and '__goal_' in w_[5]:
+                    tsrc[(w_[0], w_[1])] = lemmas.split(w_[5])[1]
+            m_ = re.fullmatch(r'true_(\d+)', w_[1]) if len(w_) >= 2 else None
+            if m_:
+                tnext[w_[0]] = max(tnext[w_[0]], int(m_[1]) + 1)
     # (25 Nov, --share DIRS) also other climbers' sketch and fill hints (hints only: their true lemmas stay theirs)
     for sub_, dd_ in [(x, y) for x in ('fillhints', 'sketches') for y in [c.dir] + [z for z in c.share.split(',') if z]]:   # (real hints first, as online)
         d0_ = os.path.join(dd_, sub_)
@@ -498,6 +520,27 @@ def main():
                 i += 1
         return res
 
+    def true_near(t):
+        """--true-ab: the target's arm (True: the nearest fill lemmas; without --true-ab every target)"""
+        import zlib
+        return not c.true_ab or zlib.crc32(('true:' + t).encode()) % 2 == 1
+
+    def select_true(t):
+        """the fill lemmas (label, formula) a run of T gets: all of them up to --true-max; past that (--true-pool),
+        --true-max of them, those proved from climbs of T's nearest goals of the original (ties: newer), or the
+        first --true-max (true_0..) in the --true-ab control arm; in label order"""
+        o, k = lemmas.split(t)
+        with lock:
+            items = [(lab, f) for f, lab in true[o].items()]
+        if len(items) > c.true_max:
+            num = lambda x: int(x[0][5:]) if re.fullmatch(r'true_\d+', x[0]) else 10 ** 9
+            if true_near(t):
+                items = sorted(items, key=lambda x: (abs(tsrc.get((o, x[0]), -10 ** 6) - k), -num(x)))[:c.true_max]
+            else:
+                items = sorted(items, key=num)[:c.true_max]
+            items.sort(key=num)
+        return items
+
     def run(t, S, budget, tag, with_true=True, goal=None):
         o, _ = lemmas.split(t)
         cand = cands[t]
@@ -505,8 +548,7 @@ def main():
             if not hasattr(lp, 'goal_override'):
                 lp.goal_override = {}
             lp.goal_override[t] = goal
-        with lock:
-            tl = [(lab, f) for f, lab in true[o].items()] if with_true else []
+        tl = select_true(t) if with_true else []
         lp.extra_axioms[t] = tl + [(x, cand[x]) for x in sorted(S)]
         with lock:
             hs = list(sketch[o])
@@ -608,10 +650,10 @@ def main():
             else:
                 txt, _ = lemmas.lemma_problem(t, lp.lemma_src, a.lemmas, a.lemma_after)
             lines += [x + '\n' for x in txt.splitlines() if x.startswith('fof(lemma_')]
+        tl = select_true(t)
         with lock:
-            tl = list(true[o].items())
             hs = list(sketch[o])
-        lines += [f'fof({lab}, axiom, {f}).\n' for f, lab in tl]
+        lines += [f'fof({lab}, axiom, {f}).\n' for lab, f in tl]
         known = set()
         for x in lines:
             known.update(CONST.findall(x))
@@ -653,7 +695,9 @@ def main():
                '--multi-goal', '--hints-file', hp, '--max-cpu', str(a_cpu(c.fill))] + a.args.split()
         if lp.model:
             m, v, gdir = lp.model
-            cmd += ['--rule-model', m, '--rule-vocab', v, '--rule-goal', os.path.join(gdir, t)] + a.model_args.split()
+            # (29 Nov) lp.goalfile writes the goal file at its first use: a --refill target has had no run in this
+            # process (twee stopped at once: openFile: does not exist)
+            cmd += ['--rule-model', m, '--rule-vocab', v, '--rule-goal', lp.goalfile(t)] + a.model_args.split()
         t0 = time.time()
         try:
             o_ = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -673,11 +717,13 @@ def main():
                 ffa.write(f'{o}\t{f}\t{int(f"dep_{i}" in got)}\t{t}\t{tag}\n')
             ffa.flush()
             for i, (l, r, vs, f) in enumerate(todo):
-                if f'dep_{i}' in got and f not in true[o] and len(true[o]) < c.true_max:
-                    true[o][f] = f'true_{len(true[o])}'; new.append(f)
-                    tkey[(o, true[o][f])] = loop.canon_key(l, r, sig)
-                    ft.write(f'{o}\t{true[o][f]}\t{f}\t{tkey[(o, true[o][f])][0]}\t{tkey[(o, true[o][f])][1]}\t{t}\t{tag}\n')
-                    ft.flush()
+                if f'dep_{i}' in got and f not in true[o] and len(true[o]) < max(c.true_max, c.true_pool):
+                    # (29 Nov) the next free number (a reload that skipped a duplicate formula left len() short)
+                    true[o][f] = f'true_{tnext[o]}'; tnext[o] += 1; new.append(f)
+                    tkey[(o, true[o][f])] = loop.canon_key(l, r, sig); tsrc[(o, true[o][f])] = lemmas.split(t)[1]
+                    f_out = ft if int(true[o][f][5:]) < c.true_max or ftp is None else ftp
+                    f_out.write(f'{o}\t{true[o][f]}\t{f}\t{tkey[(o, true[o][f])][0]}\t{tkey[(o, true[o][f])][1]}\t{t}\t{tag}\n')
+                    f_out.flush()
                     fpr.write(f'{o}\t{true[o][f]}\t{f}\t{t}\t{tag}\t{prem}\n'); fpr.flush()
             if got and 'HINTS-END' in o_:
                 L, G = hintlib.extract_hints(o_)
@@ -1051,6 +1097,30 @@ def main():
 
     if c.updown:
         climb = climb2
+
+    if c.refill and c.fill:
+        # (29 Nov) the fill lemmas proved but dropped by the cap (fillattempts.tsv proved=1, not in the pool): each
+        # re-proved once with its last target's context (the target's lemmas and fill lemmas now), --fill-max a run
+        P_ = os.path.join(c.dir, 'fillattempts.tsv')
+        last_ = {}
+        for l_ in (open(P_) if os.path.exists(P_) else ()):
+            w_ = l_.rstrip('\n').split('\t')
+            if len(w_) >= 4 and w_[2] == '1' and '__goal_' in w_[3] and w_[1] not in true[w_[0]]:
+                last_[(w_[0], w_[1])] = w_[3]
+        by_ = collections.defaultdict(list)
+        for (o_, f_), t_ in last_.items():
+            g_ = re.sub(r'^\s*!\s*\[[^\]]*\]\s*:\s*', '', f_)
+            if ' = ' in g_ and t_ in lp.names:
+                l_, r_ = g_.split(' = ', 1); by_[t_].append((None, (l_, r_)))
+        jobs_ = [(t_, L_[i:i + c.fill_max], f'refill{i // c.fill_max}') for t_, L_ in sorted(by_.items())
+                 for i in range(0, len(L_), c.fill_max)]
+        n0_ = sum(len(v) for v in true.values()); t0_ = time.time()
+        print(f'--refill: {len(last_)} proved fill lemmas not kept, {len(jobs_)} fill runs', flush=True)
+        for t_ in by_:
+            cands.setdefault(t_, {})
+        with ThreadPoolExecutor(c.j) as ex_:
+            list(ex_.map(lambda j_: fill(*j_), jobs_))
+        print(f'--refill: {sum(len(v) for v in true.values()) - n0_} kept in {time.time() - t0_:.0f}s', flush=True)
 
     if c.live:
         live(c, a, lp, gl, pools, ix, climb, out, lock)

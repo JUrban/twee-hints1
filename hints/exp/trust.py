@@ -187,7 +187,9 @@ def main():
     forms = collections.defaultdict(set)        # FORM node -> its FILL nodes
     norec = {}                                  # FILL node without a premise record -> its FORM node
     nfp = 0
-    for p in glob.glob(os.path.join(L, '*', 'true.tsv')):
+    # (29 Nov) also true_pool.tsv: climb.py --true-pool keeps the fill lemmas past --true-max there (same columns,
+    # labels true_N with N >= --true-max, premise records in the same fillprem.tsv)
+    for p in glob.glob(os.path.join(L, '*', 'true.tsv')) + glob.glob(os.path.join(L, '*', 'true_pool.tsv')):
         d = p.split('/')[-2]
         prem = {}
         pp = os.path.join(L, d, 'fillprem.tsv')

@@ -796,6 +796,12 @@ ul75 5, XFL 1. REPORT's totals table
 has the history (user, 20 Nov: "update the total numbers in the report etc every now and then").
 
 Next:
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp97 (29 Nov 22:56): the fill-lemma pool** (the user: "back to the climbers"). climb.py kept at most 60 fill
+   lemmas (gap fills proved in the real theory) per original; the hardest originals hit the cap long ago (nslm_to_aa1:
+   60 kept, from climbs of goals 846-1101, its unsolved goals 1079-1460; 1,549 proved fills of 28 originals dropped).
+   `--true-pool 2000 --true-ab --refill`: all kept (true_pool.tsv, past true.tsv's 60, which production reads), each
+   run gets the 60 of its nearest goals' climbs (arm crc32("true:"+t) odd) or the first 60 (even), and the start
+   re-proves the dropped ones. CLS71 restarted as cls71q.sh, climb.py 717117 ([notes](notes/2026-11-29-fill-pool.md)).
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp96 (28 Nov): the assumption trigger** (the user: "yes, add the trigger",
    [notes/2026-11-28-assume-trigger.md](notes/2026-11-28-assume-trigger.md)). A climber sketch proving its target
    from goals that are proved now is rerun at once with exactly those goals as lemmas (exp/assumetrig.py,
