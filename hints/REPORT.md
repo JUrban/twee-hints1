@@ -156,11 +156,13 @@ proofs in 63 minutes.
   (loops/CLS71, loops/CLQ83 used.tsv) whose assumptions are all proved goals now; each target runs with exactly those
   goals and the sketch's lemma goals as lemmas, the sketch's steps as hints, 60 s, then condimport.py into loops/ATR
   and merge.py into loops/UL. Log cond/ATR/log; cond/ATR/next.waiting: the targets waiting on unproved goals.
-* **Pruning:** abs/prune.sh, PID 683697, since 29 Nov 17:26:20 (the user: "yes, do all three";
-  [notes/2026-11-29-prune-states.md](notes/2026-11-29-prune-states.md)): hourly, exp/prunestates.py --only-ul (the saved
-  twee states of goals production has solved) and exp/prunecond.py (cond/PLNL problem files of failed runs, all but
-  the newest 3 cycles of each sweep). Log loops/PRUNE.log. The one-off pass of 29 Nov: 55,418 states (1,320 GB) in
-  loops/, 367,160 problem files (10.4 GB) in cond/PLNL.
+* **Pruning:** abs/prune2.sh, PID 711756, since 29 Nov 22:28:55 (the user: "yes, delete them and widen the hourly loop";
+  [notes/2026-11-29-prune-states.md](notes/2026-11-29-prune-states.md)): hourly, exp/prunestates.py over every loop dir (a
+  dir no running process names and with no state file written for 7 days loses its states; loops/UL its solved goals'
+  states), keeping a state only as the input of a resumed proof when no dir printed a proof of the goal; and
+  exp/prunecond.py (cond/PLNL problem files of failed runs, all but the newest 3 cycles of each sweep). Log
+  loops/PRUNE.log. Before: abs/prune.sh (PID 683697, 17:26:20-22:28:55, loops/UL only). The one-off passes of 29 Nov:
+  56,979 states (1,555 GB) in loops/, 367,160 problem files (10.4 GB) in cond/PLNL.
 * **The time ladder's 2,560 s rung for CLQ83 (exp87):** abs/clq87h.sh with CPUS=23, climb.py 682226 since 29 Nov 17:13:15
   (log line 2959 and climb.tsv row 11,139 on; the user, 29 Nov: "yes, do all three"): clq87g's climb (20 sketch runs of 5 s,
   fills) and then a 2,560 abstract s final capped at 7,200 CPU s (`--final-cpu`, the direct rerun too), on

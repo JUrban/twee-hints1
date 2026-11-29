@@ -49,3 +49,20 @@ failed run. Read in the proving round's output (r<round>/out/<goal>, the round i
 250 of the 253 kept states were loaded by the proving run, whose proof was never printed: they are the only input
 those 250 proofs can be reproduced from exactly, so they stay. Printing them first would need each run's exact
 command, which runs before 20 Nov did not record.
+
+## Second pass and the widened hourly loop (the user, 29 Nov: "yes, delete them and widen the hourly loop")
+
+Asked why loops/*/states still held a lot: 309 GB were left in 2,897 states. By reason: 1,375 states kept as the input
+of a resumed proof with no proof printed in their own dir (230 GB: 1,122 in old dirs, 253 in loops/UL); 509 states
+of production's unsolved goals (47 GB); 1,014 in dirs last written 6-7 days before (31 GB). Of the 1,375, 1,350
+(228 GB) were of goals with a printed proof in another loop dir (mostly Z6 and P2H); 25 (2.7 GB, 18 goals) had none.
+
+exp/prunestates.py now:
+* keeps a state only when no loop dir printed a proof of the goal: a loops/*/proofs/<goal> with "RESULT: Theorem"
+  and no "assume_" (CLA67 keeps sketch proofs, with assume_goal_* assumptions, under the bare goal name);
+* takes a dir's age from its newest state file (states/'s own mtime was reset by the first pass's deletions, so the
+  old dirs looked 0.2 days old).
+
+The pass at 22:27:10 deleted 1,561 states (234 GB: the 1,350 and 211 in dirs now past 7 days); kept 25. Both passes:
+56,979 states, 1,555 GB (the rows of loops/STATES_PRUNED.2026-11-29.tsv). abs/prune2.sh (exp/prod/side/prune2.sh,
+PID 711756 from 22:28:55) runs prunestates.py over every dir each hour, in place of prune.sh (loops/UL only).

@@ -9,7 +9,11 @@ next run can continue the search) that nothing will read:
   * in loops/UL (production): the states of goals in its solved.tsv.
 A state is kept when it is the only input its proof can be reproduced from: the dir proved the goal (DIR/solved.tsv)
 by a run that loaded a state (the kept output DIR/r*/out/<goal> or DIR/out/<goal> has a RESUMETIME line with
-load > 0) and the proof was not printed (no DIR/proofs/<goal>). Other dirs that running processes name are not
+load > 0) and no dir printed a proof of the goal (loops/*/proofs/<goal> with "RESULT: Theorem" and no climber
+assumption, assume_*: a climber's sketch proof is not one). (29 Nov, the user: "yes, delete them and widen the
+hourly loop") Before, only DIR's own proofs/ counted, which kept 1,350 states (228 GB) of goals with a printed
+proof in another dir. A dir's age is its newest state file's mtime (states/'s own mtime changes when a state is
+deleted). Other dirs that running processes name are not
 touched. Only listed files are unlinked (no recursive removal); a proof job's hard link (DIR/proofq/<job>/) keeps
 its own copy.
 
@@ -35,6 +39,31 @@ for p in os.listdir('/proc'):
             continue
         named |= set(re.findall(r'loops/([A-Za-z0-9_]+)', c))
 now = time.time()
+PROOFS = {}   # goal -> its printed proofs in every loop dir
+for pd in glob.glob(os.path.join(ROOT, '*', 'proofs')):
+    try:
+        names = os.listdir(pd)
+    except OSError:
+        continue
+    for g_ in names:
+        PROOFS.setdefault(g_, []).append(os.path.join(pd, g_))
+def printed(g):
+    """some loop dir printed a complete proof of G without a climber's assumptions"""
+    for p in PROOFS.get(g, ()):
+        try:
+            t = open(p, errors='replace').read()
+        except OSError:
+            continue
+        if 'RESULT: Theorem' in t and 'assume_' not in t:
+            return True
+    return False
+def newest(sd):
+    """the newest state file's mtime (0 when there is none)"""
+    m = 0
+    for e in os.scandir(sd):
+        if e.is_file(follow_symlinks=False):
+            m = max(m, e.stat(follow_symlinks=False).st_mtime)
+    return m
 RT = re.compile(r'RESUMETIME load=([0-9.eE+-]+)')
 def resumed(d, g):
     """the kept output of D's proof of G loaded a state"""
@@ -55,14 +84,13 @@ for sd in sorted(glob.glob(os.path.join(ROOT, '*', 'states'))):
         mode = 'solved'
     elif name in named:
         skip.append(name); continue
-    elif (now - os.path.getmtime(sd)) / 86400 < DAYS:
+    elif (now - newest(sd)) / 86400 < DAYS:
         skip.append(name); continue
     else:
         mode = 'all'
     solved = set()
     if os.path.exists(os.path.join(d, 'solved.tsv')):
         solved = {l.split('\t')[0] for l in open(os.path.join(d, 'solved.tsv')) if l.strip()}
-    proofs = set(os.listdir(os.path.join(d, 'proofs'))) if os.path.isdir(os.path.join(d, 'proofs')) else set()
     for f in os.listdir(sd):
         p = os.path.join(sd, f)
         if not os.path.isfile(p):
@@ -70,7 +98,7 @@ for sd in sorted(glob.glob(os.path.join(ROOT, '*', 'states'))):
         g = f[:-4] if f.endswith('.bin') else f
         if mode == 'solved' and g not in solved:
             continue
-        if g in solved and g not in proofs and resumed(d, g):
+        if g in solved and resumed(d, g) and not printed(g):
             keep.append(p); continue
         dele.append((p, os.path.getsize(p)))
 gb = sum(s for _, s in dele) / 2**30
