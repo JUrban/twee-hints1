@@ -66,3 +66,13 @@ exp/prunestates.py now:
 The pass at 22:27:10 deleted 1,561 states (234 GB: the 1,350 and 211 in dirs now past 7 days); kept 25. Both passes:
 56,979 states, 1,555 GB (the rows of loops/STATES_PRUNED.2026-11-29.tsv). abs/prune2.sh (exp/prod/side/prune2.sh,
 PID 711756 from 22:28:55) runs prunestates.py over every dir each hour, in place of prune.sh (loops/UL only).
+
+## File sizes, not disk space (asked whether btrfs snapshots kept the deleted files)
+
+The GB figures above are file sizes (ls/du; du on btrfs reports uncompressed size). /project is btrfs with
+compress=zstd:2, and the states compress about 5x at zstd level 2 (whole-file zstd -2 on three of loops/UL's states:
+ratios 5.0, 5.0, 4.0), so the 1,555 GB deleted took roughly 300 GB on disk. df: 1.9T free (72%) at 17:14, 2.1T (69%)
+at 17:32 (0.1 TiB rounding; production kept writing). Snapshots cannot be listed from this sandbox (btrfs subvolume
+list: Operation not permitted; no snapper or btrbk config, no snapshot cron job visible). A snapshot holding all of
+them would have left df unchanged; one holding part of them cannot be ruled out without root (sudo btrfs subvolume
+list -s on the host's mount, sudo compsize on loops/). loops/UL/proofq held no state links.
