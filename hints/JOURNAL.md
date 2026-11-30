@@ -805,6 +805,9 @@ Next:
    **(23:25) exp97b: of 400 nslm_to_aa1 gaps never proved at 3 s, 189 prove at 3 s with today's context and 268 at 30 s;
    `--refill-failed 30` re-tries every never-proved gap of an unsolved original once in the background (CLS71 8,586,
    CLQ83 1,428; cls71r.sh 722610, clq87j.sh 722630); 17 orphaned twee finals of the restarts killed.**
+   **(30 Nov 07:50) Retries done (CLS71 5,395 of 8,533 gaps kept, CLQ83 668 of 1,440); CLS71 proved 3 targets in 55
+   finals since 23:25 (aK2_eq_aK3_i 381 with 6 retried-gap pool lemmas, nslm_to_aa1 1244, nsmr_to_aa1 886; arms even).
+   CLQ83's 2,560 s rung stopped at 0 of 47 finals (73.1 h); its slots to CLS71, J=10 (climb.py 773918).**
 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp96 (28 Nov): the assumption trigger** (the user: "yes, add the trigger",
    [notes/2026-11-28-assume-trigger.md](notes/2026-11-28-assume-trigger.md)). A climber sketch proving its target
    from goals that are proved now is rerun at once with exactly those goals as lemmas (exp/assumetrig.py,
