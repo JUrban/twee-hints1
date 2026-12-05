@@ -796,6 +796,7 @@ ul75 5, XFL 1. REPORT's totals table
 has the history (user, 20 Nov: "update the total numbers in the report etc every now and then").
 
 Next:
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp98 (5 Dec 14:46): re-climb only when the context changed** (the user: "ok, do whats best"; [notes](notes/2026-12-05-reclimb-changed.md)). CLS71's third 640 s pool finals proved 1 of 157, and 151 of those goals had no new proof in their original since their previous final; round two, after the com_Ralt and nslm_to_aa1 proofs, 26 of 456. climb.py `--reclimb-changed 30` (cc55517): a list goal gets another final only when its 30 nearest proven siblings changed since its last one, `--reclimb-more 0` (no per-run cap). abs/cls71s.sh, climb.py 1451037, J=10, 83 of 396 unsolved goals eligible at the start (73 nslm_to_aa1).
 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000. **exp97 (29 Nov 22:56): the fill-lemma pool** (the user: "back to the climbers"). climb.py kept at most 60 fill
    lemmas (gap fills proved in the real theory) per original; the hardest originals hit the cap long ago (nslm_to_aa1:
    60 kept, from climbs of goals 846-1101, its unsolved goals 1079-1460; 1,549 proved fills of 28 originals dropped).
