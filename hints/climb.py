@@ -323,6 +323,13 @@ def main():
     # waits on), then fewest climbs, nearest
     ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
     ap.add_argument('--reclimb-first', default='', help='--reclimb: goals of FILE first')
+    # (5 Dec, the user: "ok, do whats best") --reclimb-changed K: a goal of the --reclimb list that already had a final
+    # gets another only when the set of its K nearest proven siblings (by proof line, as its lemma axioms are chosen)
+    # differs from the set at its last final; for a final before this run, the set of the siblings whose proof
+    # (D/hints/<goal> mtime) is older than the goal's last run (DIR/tmp/<goal>.* mtime). Third 640 s pool finals in
+    # unchanged contexts proved 1 of 157 (CLS71 5 Dec), second ones after their siblings' proofs 26 of 456
+    ap.add_argument('--reclimb-changed', type=int, default=0,
+                    help='--reclimb: another final only when the K nearest proven siblings changed since the last one (0: off)')
     ap.add_argument('--list-only', action='store_true',
                     help='--live: only the --reclimb list, not the live loop\'s new stalled goals (26 Nov: a second 640 s climber on\n'
                          'CLS71\'s goals with two failed 160 s finals, beside CLQ83 on the new ones)')
@@ -1199,6 +1206,34 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
     FIRST = {l.split()[0] for l in open(c.reclimb_first) if l.strip()} if c.reclimb_first else set()
     at_climb = {}    # head -> its original's number of proven goals at its last climb (--reclimb-heads)
     RECL = [l.split()[0] for l in open(c.reclimb) if l.strip()] if c.reclimb else []   # (--reclimb)
+    hmt = {}        # (--reclimb-changed) proven goal -> its D/hints file's mtime (when it was proved)
+    at_ctx = {}     # (--reclimb-changed) target -> its K nearest proven siblings at its last final (None: unknown)
+    ctx_start = {}  # (--reclimb-changed) running target -> the set at its final's start
+    def hmtime(g):
+        if g not in hmt:
+            try:
+                hmt[g] = os.path.getmtime(os.path.join(D, 'hints', g))
+            except OSError:
+                hmt[g] = 0.0
+        return hmt[g]
+    def near_set(n, by, before=None):
+        """(--reclimb-changed) the K nearest proven siblings of N (proved before BEFORE, when given)"""
+        o, k = lemmas.split(n)
+        if n not in gl:
+            return frozenset()
+        js = [j for j in by.get(o, ()) if j != k and f'{o}__goal_{j}' in gl
+              and (before is None or hmtime(f'{o}__goal_{j}') <= before)]
+        js.sort(key=lambda j: (abs(gl[f'{o}__goal_{j}'] - gl[n]), j))
+        return frozenset(js[:c.reclimb_changed])
+    def changed(n, by):
+        """(--reclimb-changed) N had no final yet, or its nearest proven siblings changed since its last one"""
+        if not c.reclimb_changed or nclimb[n] == 0:
+            return True
+        if n not in at_ctx:
+            ts = [os.path.getmtime(p) for p in glob.glob(os.path.join(c.dir, 'tmp', glob.escape(n) + '.*'))
+                  if not p.endswith('.w.p')]
+            at_ctx[n] = near_set(n, by, max(ts)) if ts else None
+        return at_ctx[n] is None or near_set(n, by) != at_ctx[n]
     c.cprefix = {}   # target -> run tag prefix of a re-climb (r1, r2, ...), so its sketch logs stay apart
     def dst():
         S, R = set(), 0
@@ -1235,7 +1270,8 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
             rs = set(res)
             res += sorted((n for n in RECL if n not in S and n not in skip and n not in busy and n not in rs
                            and nclimb[n] < c.reclimb_max
-                           and (not c.reclimb_more or nclimb[n] < nclimb0[n] + c.reclimb_more)),
+                           and (not c.reclimb_more or nclimb[n] < nclimb0[n] + c.reclimb_more)
+                           and changed(n, by)),
                           key=lambda n: (n not in FIRST, nclimb[n], dist(n), n))
         if not c.reclimb_heads:
             return res
@@ -1313,6 +1349,8 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
                 t = todo.pop(0)
                 if nclimb[t]:
                     c.cprefix[t] = f'r{nclimb[t]}'
+                if c.reclimb_changed:
+                    ctx_start[t] = near_set(t, lemmas.by_original(S))
                 running[ex.submit(climb, t)] = t
             if not running:
                 time.sleep(60); continue
@@ -1327,6 +1365,8 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
                     climbed.add(t)
                     continue
                 climbed.add(t); nclimb[t] += 1
+                if t in ctx_start:   # (--reclimb-changed) the context its final ran with
+                    at_ctx[t] = ctx_start.pop(t)
                 S, R = dst()
                 at_climb[t] = len(lemmas.by_original(S).get(lemmas.split(t)[0], ()))
                 if ok and t not in S:
