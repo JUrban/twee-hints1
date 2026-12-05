@@ -26,3 +26,14 @@ climber idles until a proof changes some goal's context; the health check's idle
 
 **Measure.** Proofs per final and per final-hour against round three's 1 of 157 (same 640 s finals, same J);
 proofs in originals other than nslm_to_aa1.
+
+**Result (stopped 5 Dec 18:33:04).** 56 finals under the rule (climb.tsv rows 56,469-57,244), 0 proved; with round
+three's 1 of 157, the 640 s finals on these goals are spent, changed context or not (the nslm_to_aa1 contexts gained
+only the two proofs of 2 Dec). The rule stays in climb.py (off by default) for when new proofs arrive in bulk.
+
+**Next: the 2,560 s rung for every unsolved goal.** sets/ladder2560r.re: the 396 unsolved goals of ladder640g. abs/cls71s.sh
+with `RECLIMB=sets/ladder2560r.re EXCLUDE=sets/cls71f.excl J=8 FINAL=2560 FINAL_CPU=7200 MORE=1 CHANGED=0`: one
+2,560 abstract s final each (CPU cap 7,200 s), the pool A/B arms unchanged. CLS71's earlier 2,560 s rung (27-29 Nov,
+before the pool) proved 11 of 115 goals that had failed at 640 s; abs/memwatch.py killed only 1-2 runs a day then, so
+such finals mostly stay under its 7 GB. J=8 for its 45 GB total. climb.py 1477229 from 5 Dec 18:33:07, log line 6271,
+climb.tsv row 57,245 on (10 running finals killed, no orphans).
