@@ -299,6 +299,13 @@ def main():
     ap.add_argument('--true-class', type=int, default=0,
                     help="each run (and fill check) also gets up to K fill lemmas of the other originals with the same "
                          "axioms, those used most in DIR/used.tsv first (0: off)")
+    # (6 Dec 23:30, exp101) and of every original whose axiom formulas are a subset of T's: a theorem of fewer axioms
+    # holds with more. 329 of the ~400 unsolved goals have such originals (nslm_to_aa1's 163 among them: the 13
+    # originals of 17 axioms, 1,541 fill lemmas, are a subset of its 19). The problems keep a conditional goal's
+    # hypotheses inside the conjecture (no hypothesis axioms) and fill checks leave the conjecture out, so a fill
+    # lemma rests on its original's axioms and lemmas only.
+    ap.add_argument('--true-class-subset', action='store_true',
+                    help='--true-class: also originals whose axiom formulas are a proper subset of the target\'s')
     ap.add_argument('--refill', action='store_true',
                     help='at the start, re-prove the fill lemmas fillattempts.tsv shows proved but not kept (the cap), '
                          'with their own target\'s context, so they join the pool with a premise record')
@@ -574,6 +581,18 @@ def main():
         return items
 
     ckey = {}   # original -> lemmas.axiom_key of its first goal
+    afs = {}    # original -> its first goal's axiom formulas ('cnf:'/'fof:' + the formula without spaces; names dropped)
+    def axiom_formulas(o):
+        if o not in afs:
+            S_ = set()
+            for l_ in open(os.path.join(lemmas.PROB, f'{o}__goal_{min(allgoals[o])}.p')):
+                l_ = l_.strip()
+                if l_.startswith(('cnf(', 'fof(')) and 'conjecture' not in l_:
+                    m_ = re.match(r'(cnf|fof)\(\s*[^,]+,\s*\w+\s*,\s*(.*)\)\.\s*$', l_)
+                    S_.add(m_.group(1) + ':' + re.sub(r'\s+', '', m_.group(2)) if m_ else l_)
+            afs[o] = frozenset(S_)
+        return afs[o]
+
     def class_true(t, have):
         """(--true-class K) up to K fill lemmas (xtrue_<k>_<original>, formula) of the other originals with T's axiom
         lines, most used in DIR/used.tsv first (ties: lower k), none with a canonical key in HAVE or picked before"""
@@ -586,7 +605,7 @@ def main():
                     continue
                 if o2 not in ckey:
                     ckey[o2] = lemmas.axiom_key(f'{o2}__goal_{min(allgoals[o2])}')
-                if ckey[o2] != key:
+                if ckey[o2] != key and not (c.true_class_subset and axiom_formulas(o2) < axiom_formulas(o)):
                     continue
                 cand_ += [(-tuse[(o2, lab)], int(lab[5:]), o2, lab, f) for f, lab in true[o2].items()
                           if re.fullmatch(r'true_\d+', lab)]
