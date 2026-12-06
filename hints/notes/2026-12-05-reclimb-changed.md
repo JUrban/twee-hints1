@@ -73,3 +73,9 @@ lemmas) with them on: abs/cls71u.sh, RECLIMB=sets/ladder2560u.re (346: ladder256
 2,560 s final in climb.tsv rows 57,245-57,770, 48 had one; nsmr_to_aa1 922, killed at 06:47, is back), J=8,
 FINAL=2560, FINAL_CPU=7200, MORE=1, CHANGED=0, TCLASS=40: climb.py 1601180 from 13:47:28, log line 6479 and climb.tsv
 row 58,993 on.
+
+**6 Dec 21:18.** The rung since 13:47 (climb.py 1601180): 0 of 28 finals with class lemmas on (all its goals so far
+nslm_to_aa1, R1dist_to_aa1 and others without same-axiom originals). Counting the rung from 5 Dec 18:33: 1 of 76.
+Stopped for exp100 ([120 class lemmas](2026-12-06-class-fills-120.md)) with 8 finals running (R1dist_to_aa1 676
+after 2 h 40 min: twee's --max-cpu 7200 is not exact; finals of this rung ran 8,392 to 9,375 s). Resumes from
+sets/ladder2560v.re (316).
