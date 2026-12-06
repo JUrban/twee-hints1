@@ -36,7 +36,17 @@ At 07:03:02 restarted at J=12 (climb.py 1560555, log line 6354 on; the 8 finals 
 using one is the class lemmas' credit. Baseline: round three, 640 s, 1 of 157 (no class lemmas). No placebo arm: the
 set is small and the yield low; attribution is by the used names. Then trust.py on the new proofs (--exposed).
 
-**Result.** (pending; first proof below)
+**Result.** 113 finals (113 goals; the run was stopped at 13:47:26 with 6 finals running, ns_to_aa1_c 416 and 419,
+nsmr_to_aa1 896, 939 and 940, nil3_15to7 490, to resume the 2,560 s rung), **3 goals proved, all with class lemmas**:
+1 by its final (aK2_eq_aK3_gen 697) and 2 by listening (nil3_26 518 and aK2_eq_aK3_l 560, the two goals whose
+listened proofs had been refused before 223e2e0). Round three (640 s, no class lemmas, 157 finals): 1. Class lemmas in
+the records: 125 used.tsv rows of 29 goals (122 sketch proofs, 2 listened, 1 final) and 11 new fill lemmas with xtrue
+premises (nsmr_to_aa1 6, aK2_eq_aK3_1243b 5). All 3 goals are outside the exposed originals and not holdout. The
+largest groups, nsmr_to_aa1 (56, with nsmr_to_aK1's lemmas) and ns_to_aa1_c (20), proved nothing.
+
+Kept: the 2,560 s rung resumes with --true-class 40 (abs/cls71u.sh, sets/ladder2560u.re).
+
+Details:
 
 * aK2_eq_aK3_gen__goal_697 (not holdout), final 57 of the run, 229 s (climb.tsv: final THM, 1,926 hints, 16 own fill
   lemmas): its used.tsv row has 7 class lemmas, xtrue_0/3/6/9/14/16/20_nil3_1K_b (fill lemmas proved from climbs of
@@ -57,5 +67,8 @@ set is small and the yield low; attribution is by the used names. Then trust.py 
   class lemmas: xtrue_14/41/45_nil3_25, xtrue_20_nil3_29, xtrue_22/34_nil3_30, xtrue_5/6/7/23/29_nil3_24,
   xtrue_6_aK2_eq_aK3_l. It had been proved 9 times by listening and refused before (nil3_31 573's 2,560 s final at
   04:38-06:30 proved nothing).
+* aK2_eq_aK3_l__goal_560, listened in the 640 s final of nil3_31__goal_555 and credited (rerun 363 s): 9 of nil3_31's
+  fill lemmas, 62 lemma_* names and 14 class lemmas (nil3_24, nil3_25, nil3_27, nil3_29, nil3_30). Proved 6 times by
+  listening and refused before.
 * Fix (climb.py 7d1a59f, next restart): a proof's fill-lemma total counted only true_*, so a proof using only xtrue
   lemmas would have skipped the 'direct' rerun and been called direct.

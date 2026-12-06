@@ -67,3 +67,9 @@ while CLS71's 8 2,560 s finals held 4-5 GB each. nil3_31 555's final (7,252 s) p
 time; 573's ended likewise. Restart at J=6: sets/ladder2560t.re (346: ladder2560s without the goals with a 2,560 s
 final, 47 by then, or running for more than an hour), climb.py 1556663 from 06:47:09. Stopped at 06:58 for exp99
 ([class fills](2026-12-06-class-fills.md)); the rung resumes from ladder2560t.re afterwards.
+
+**6 Dec 13:47.** The rung resumed after exp99 ([class fills](2026-12-06-class-fills.md): 3 of 113, all with class
+lemmas) with them on: abs/cls71u.sh, RECLIMB=sets/ladder2560u.re (346: ladder2560s's unsolved goals without a
+2,560 s final in climb.tsv rows 57,245-57,770, 48 had one; nsmr_to_aa1 922, killed at 06:47, is back), J=8,
+FINAL=2560, FINAL_CPU=7200, MORE=1, CHANGED=0, TCLASS=40: climb.py 1601180 from 13:47:28, log line 6479 and climb.tsv
+row 58,993 on.
