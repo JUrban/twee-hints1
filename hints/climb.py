@@ -292,6 +292,13 @@ def main():
     ap.add_argument('--true-ab', action='store_true',
                     help='with --true-pool: targets with crc32("true:"+name) odd get the nearest --true-max fill lemmas, '
                          'the others the first --true-max (labels true_0..), as before (A/B test)')
+    # (6 Dec, exp99) a fill lemma is a theorem of its original's axioms, so of every original with the same axiom lines
+    # (lemmas.axiom_key): CLS71's listening proved nil3_26__goal_518 and aK2_eq_aK3_l__goal_560 only with nil3_31's
+    # fill lemmas, and 119 of the 403 unsolved goals have originals of the same axioms with fill lemmas. Labels
+    # xtrue_<k>_<original> (that original's true_k in this dir); trust.py resolves them to its fill node.
+    ap.add_argument('--true-class', type=int, default=0,
+                    help="each run (and fill check) also gets up to K fill lemmas of the other originals with the same "
+                         "axioms, those used most in DIR/used.tsv first (0: off)")
     ap.add_argument('--refill', action='store_true',
                     help='at the start, re-prove the fill lemmas fillattempts.tsv shows proved but not kept (the cap), '
                          'with their own target\'s context, so they join the pool with a premise record')
@@ -399,6 +406,16 @@ def main():
     #                      true_*): a conditional proof's full premises, so it can be replayed once they are proven;
     #                      (24 Nov) then label=source goal for each assume_*, and 1 if the proof was of a weakened goal
     ft = open(os.path.join(c.dir, 'true.tsv'), 'a'); fa = open(os.path.join(c.dir, 'assume.tsv'), 'a')
+    tuse = collections.Counter()   # (--true-class) (original, true_k) -> rows of DIR/used.tsv (at the start) using it
+    if c.true_class and os.path.exists(os.path.join(c.dir, 'used.tsv')):
+        for l_ in open(os.path.join(c.dir, 'used.tsv')):
+            w_ = l_.rstrip('\n').split('\t')
+            if len(w_) >= 3:
+                # (a listen:T row's true_k are T's original's)
+                o_ = lemmas.split(w_[1][7:])[0] if w_[1].startswith('listen:') and '__goal_' in w_[1] else lemmas.split(w_[0])[0]
+                for x_ in w_[2].split(','):
+                    if re.fullmatch(r'true_\d+', x_):
+                        tuse[(o_, x_)] += 1
     fu = open(os.path.join(c.dir, 'used.tsv'), 'a')
     #   fillattempts.tsv   original, formula, proved (0/1), target, tag: every gap --fill tried (which are fillable)
     ffa = open(os.path.join(c.dir, 'fillattempts.tsv'), 'a')
@@ -552,7 +569,40 @@ def main():
             else:
                 items = sorted(items, key=num)[:c.true_max]
             items.sort(key=num)
+        if c.true_class:
+            items = items + class_true(t, {tkey.get((o, lab)) for lab, _ in items})
         return items
+
+    ckey = {}   # original -> lemmas.axiom_key of its first goal
+    def class_true(t, have):
+        """(--true-class K) up to K fill lemmas (xtrue_<k>_<original>, formula) of the other originals with T's axiom
+        lines, most used in DIR/used.tsv first (ties: lower k), none with a canonical key in HAVE or picked before"""
+        o = lemmas.split(t)[0]
+        key = lemmas.axiom_key(t)
+        cand_ = []
+        with lock:
+            for o2 in list(true):
+                if o2 == o or not allgoals.get(o2):
+                    continue
+                if o2 not in ckey:
+                    ckey[o2] = lemmas.axiom_key(f'{o2}__goal_{min(allgoals[o2])}')
+                if ckey[o2] != key:
+                    continue
+                cand_ += [(-tuse[(o2, lab)], int(lab[5:]), o2, lab, f) for f, lab in true[o2].items()
+                          if re.fullmatch(r'true_\d+', lab)]
+            keys = {(o2, lab): tkey.get((o2, lab)) for _, _, o2, lab, _ in cand_}
+        cand_.sort()
+        res, seen_ = [], {x for x in have if x}
+        for _, k, o2, lab, f in cand_:
+            kk = keys[(o2, lab)]
+            if kk in seen_:
+                continue
+            if kk:
+                seen_.add(kk)
+            res.append((f'xtrue_{k}_{o2}', f))
+            if len(res) >= c.true_class:
+                break
+        return res
 
     def run(t, S, budget, tag, with_true=True, goal=None):
         o, _ = lemmas.split(t)
@@ -724,8 +774,8 @@ def main():
         got = {line.split()[1] for line in o_.splitlines() if line.startswith('SOLVEDGOAL ')}
         ua = next((line.split()[1:] for line in o_.splitlines() if line.startswith('USEDAXIOMS')), None)
         if ua is None:
-            ua = [m_.group(1) for m_ in (re.match(r'fof\(((?:lemma|true)_[^,]*),', x) for x in lines) if m_]
-        prem = ','.join(sorted(x for x in ua if x.startswith(('lemma_', 'true_'))))
+            ua = [m_.group(1) for m_ in (re.match(r'fof\(((?:lemma|x?true)_[^,]*),', x) for x in lines) if m_]
+        prem = ','.join(sorted(x for x in ua if x.startswith(('lemma_', 'true_', 'xtrue_'))))
         new = []
         sig = lp.signature(t)
         with lock:
@@ -815,7 +865,7 @@ def main():
             print(f'{x} listened in the final of {t}: no usable record (USEDAXIOMS {ua is not None}, '
                   f'{len(hs_)} hints)', flush=True)
             return
-        used_ = sorted(u for u in ua if u.startswith(('lemma_', 'true_')))
+        used_ = sorted(u for u in ua if u.startswith(('lemma_', 'true_', 'xtrue_')))
         live_sv['t'] = 0   # (a fresh read: X may have been proved there during this final)
         LS = live_solved()
         with lock:

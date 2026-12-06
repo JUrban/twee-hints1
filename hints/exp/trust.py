@@ -108,7 +108,8 @@ def main():
                             knn_at[d][w[0]] = w[1].split(',')
             lst = knn_at[d].get(g); i = int(m.group(1))
             return lst[i] if lst and i < len(lst) else None
-        if x.startswith(('lemma', 'assume', 'srclem', 'skax', 'hint_axiom', 'p9lemma', 'true', 'fill', 'gen', 'cut')):
+        # (6 Dec) xtrue_<k>_<original> (climb.py --true-class): resolved to its fill node by the callers that know the dir
+        if x.startswith(('lemma', 'assume', 'srclem', 'skax', 'hint_axiom', 'p9lemma', 'true', 'xtrue', 'fill', 'gen', 'cut')):
             return None
         return ''
     def add(g, d, names):
@@ -215,6 +216,9 @@ def main():
             for x in names:
                 if re.fullmatch(r'true_\d+', x):
                     deps.add(f'FILL:{d}:{w[0]}:{x}'); continue
+                m_ = re.fullmatch(r'xtrue_(\d+)_(.+)', x)
+                if m_:
+                    deps.add(f'FILL:{d}:{m_[2]}:true_{m_[1]}'); continue
                 r = resolve(t, d, x)
                 if r is None:
                     deps = None; break
@@ -268,6 +272,9 @@ def main():
             for x in (x for x in w[2].split(',') if x):
                 if re.fullmatch(r'true_\d+', x):
                     deps.add(f'FILL:{d}:{fo}:{x}'); continue
+                m_ = re.fullmatch(r'xtrue_(\d+)_(.+)', x)
+                if m_:
+                    deps.add(f'FILL:{d}:{m_[2]}:true_{m_[1]}'); continue
                 r = resolve(g, d, x)
                 if r is None:
                     deps = None; break

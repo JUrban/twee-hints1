@@ -1,0 +1,37 @@
+# exp99: fill lemmas of other originals with the same axioms (climb.py --true-class)
+
+**Question.** A climber fill lemma (true_k: a gap of a sketch proof, proved from the original's axioms, with a premise
+record in fillprem.tsv) is a theorem of every original with the same axiom lines (lemmas.axiom_key). Until now each
+original saw only its own (climb.py --share: "their true lemmas stay theirs"). Do another original's fill lemmas let the
+climber's finals prove goals that its own do not?
+
+**Why now.** CLS71's listening proved nil3_26__goal_518 (9 times) and aK2_eq_aK3_l__goal_560 (6 times) in finals of
+nil3_31 and nil3_24 goals, with those originals' fill lemmas (refused until loop.py 223e2e0, see
+[notes](2026-12-05-reclimb-changed.md)); both goals' own finals had failed. Then a direct run of nil3_26 518 with all
+112 of nil3_31's fill lemmas as axioms and no hints gave up at 300 s, so the lemmas alone are not enough: the test is
+the climber's finals (hints, sketches, listening) with the class's lemmas added.
+
+**Set.** sets/classfill99.re: the 119 goals unsolved in loops/UL/solved.tsv (sets/all, outside sets/cls71f.excl)
+whose original has another original with the same axioms holding fill lemmas in loops/CLS71 (true.tsv, true_pool.tsv):
+nsmr_to_aa1 56 (with nsmr_to_aK1's), ns_to_aa1_c 20 (ns_to_aa1_e's), aK2_eq_aK3_gen 6, nsmr_to_aK1 6, aK2_eq_aK3_l 3,
+mbol_to_nil3 3, nil3_31 3, nil3_15to7 2, nil3_1K_e 2, nil3_24 2 and 16 originals with 1. Every one has had 640 s finals
+before (rounds 1-3 of [the fill pool](2026-11-29-fill-pool.md)) and many a 2,560 s one, all without a proof.
+
+**Method.** climb.py `--true-class K` (commit below): each run and fill check of target T also gets up to K fill lemmas
+of the other originals with T's axiom key, those used in the most DIR/used.tsv rows at the climber's start first (a
+listen:X row's true_k counted for X's original; ties: lower k), skipping a canonical key that T's own fill lemmas or an
+earlier pick has. Label xtrue_<k>_<original>: that original's true_k in this dir. Records: used.tsv and fillprem.tsv
+carry the xtrue names; exp/trust.py resolves xtrue_<k>_<o> to FILL:<dir>:<o>:true_<k> (and resolve() no longer takes
+an unknown xtrue name as a problem axiom); loop.py listen_bad_premises allows xtrue names (both branches).
+
+**Run.** abs/cls71u.sh (cls71t plus `--true-class "${TCLASS:-0}"`), the settings of round three at J=8:
+`RECLIMB=sets/classfill99.re EXCLUDE=sets/cls71f.excl J=8 FINAL=640 MORE=1 CHANGED=0 TCLASS=40 bash abs/cls71u.sh`
+(final-cpu 6400 by default, listening 300 + class 150): climb.py 1558663 from 6 Dec 06:58:03, log line 6347 and
+climb.tsv row 57,771 on. The first 8 finals had 40 class lemmas each for nsmr_to_aa1/nsmr_to_aK1, 24 for ns_to_aa1_c,
+8 for mbol_to_nil3 (after the key dedup).
+
+**Readout.** Proofs of the 119 (finals and listened), and for each the xtrue names its used.tsv row has: a proof
+using one is the class lemmas' credit. Baseline: round three, 640 s, 1 of 157 (no class lemmas). No placebo arm: the
+set is small and the yield low; attribution is by the used names. Then trust.py on the new proofs (--exposed).
+
+**Result.** (pending)

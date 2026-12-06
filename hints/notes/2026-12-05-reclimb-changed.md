@@ -61,3 +61,9 @@ start.
 2 first, then ladder2560r's unsolved goals without a 2,560 s final since row 57,245, so the restart's reset of
 --reclimb-more gives none a second one), J=8, FINAL=2560, FINAL_CPU=7200, MORE=1, CHANGED=0: climb.py 1542684 from
 6 Dec 04:38:22, log line 6325, climb.tsv row 57,632 on (8 running finals killed, no orphans).
+
+**6 Dec 06:14-06:47.** memwatch killed 4 of production's runs (R1dist_to_aa1 567, 532, 523, 606; all twee over 45 GB)
+while CLS71's 8 2,560 s finals held 4-5 GB each. nil3_31 555's final (7,252 s) proved nothing and listened nothing this
+time; 573's ended likewise. Restart at J=6: sets/ladder2560t.re (346: ladder2560s without the goals with a 2,560 s
+final, 47 by then, or running for more than an hour), climb.py 1556663 from 06:47:09. Stopped at 06:58 for exp99
+([class fills](2026-12-06-class-fills.md)); the rung resumes from ladder2560t.re afterwards.

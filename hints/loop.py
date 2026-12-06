@@ -149,9 +149,10 @@ class Loop:
             # (6 Dec) and the run's fill lemmas true_N: theorems of the run's original's axioms, which are X's (the same
             # axiom lines); trust.py takes a listen:T row's true_N as T's original's. nil3_26__goal_518 and
             # aK2_eq_aK3_l__goal_560 were proved 9 and 6 times so in CLS71's finals and never credited
-            return [u for u in ua if not (u in ax or re.fullmatch(r'lemma_goal_\d+', u) or re.fullmatch(r'true_\d+', u)
+            # (6 Dec, climb.py --true-class) xtrue_<k>_<original>: true_k of a named original with the same axioms
+            return [u for u in ua if not (u in ax or re.fullmatch(r'lemma_goal_\d+', u) or re.fullmatch(r'x?true_\d+(?:_.+)?', u)
                                           or re.fullmatch(r'(?:lemma_knn_\d+|srclem_\d+|skax_\d+)_.+__goal_\d+', u))]
-        return [u for u in ua if not (u in ax or (u.startswith(('lemma_', 'true_')) and not re.fullmatch(r'lemma_knn_\d+', u))
+        return [u for u in ua if not (u in ax or (u.startswith(('lemma_', 'true_', 'xtrue_')) and not re.fullmatch(r'lemma_knn_\d+', u))
                                       or re.match(r'(?:srclem|skax)_\d+_.+__goal_\d+$', u))]
 
     def listen_credit(self, name, path, cmd, env_, T, out):
