@@ -30,6 +30,8 @@ an unknown xtrue name as a problem axiom); loop.py listen_bad_premises allows xt
 climb.tsv row 57,771 on. The first 8 finals had 40 class lemmas each for nsmr_to_aa1/nsmr_to_aK1, 24 for ns_to_aa1_c,
 8 for mbol_to_nil3 (after the key dedup).
 
+At 07:03:02 restarted at J=12 (climb.py 1560555, log line 6354 on; the 8 finals were 5 minutes old): production's cascade had run out again (0 twee of its own), so CLS71's 8 were the only twee running.
+
 **Readout.** Proofs of the 119 (finals and listened), and for each the xtrue names its used.tsv row has: a proof
 using one is the class lemmas' credit. Baseline: round three, 640 s, 1 of 157 (no class lemmas). No placebo arm: the
 set is small and the yield low; attribution is by the used names. Then trust.py on the new proofs (--exposed).
