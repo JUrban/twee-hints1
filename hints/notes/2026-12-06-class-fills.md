@@ -51,5 +51,11 @@ set is small and the yield low; attribution is by the used names. Then trust.py 
   A strict trust run (loops/TRUSTNOW/t1042strict, no --exposed, 10:42-12:08) leaves 697 untrusted like 7,249 other
   later proofs (7,250 untrusted against t0944strict's 7,173 of 51,305): its missing deps are 103 kNN lemma goals of
   other originals that the strict mode does not trust; no xtrue name occurs in its .untrusted, .missing or .roots.
+* nil3_26__goal_518 (not holdout, not exposed), 13:45: listened in the 640 s final of nil3_31__goal_573 (final 112 of
+  the run) and credited, rerun with its proof in 90 s: the first credit of the 6 Dec listen fix (loop.py 223e2e0).
+  Its used.tsv row (tag listen:nil3_31__goal_573) has 13 of nil3_31's fill lemmas (true_N), 58 lemma_* names and 12
+  class lemmas: xtrue_14/41/45_nil3_25, xtrue_20_nil3_29, xtrue_22/34_nil3_30, xtrue_5/6/7/23/29_nil3_24,
+  xtrue_6_aK2_eq_aK3_l. It had been proved 9 times by listening and refused before (nil3_31 573's 2,560 s final at
+  04:38-06:30 proved nothing).
 * Fix (climb.py 7d1a59f, next restart): a proof's fill-lemma total counted only true_*, so a proof using only xtrue
   lemmas would have skipped the 'direct' rerun and been called direct.
