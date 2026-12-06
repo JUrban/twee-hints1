@@ -36,4 +36,13 @@ At 07:03:02 restarted at J=12 (climb.py 1560555, log line 6354 on; the 8 finals 
 using one is the class lemmas' credit. Baseline: round three, 640 s, 1 of 157 (no class lemmas). No placebo arm: the
 set is small and the yield low; attribution is by the used names. Then trust.py on the new proofs (--exposed).
 
-**Result.** (pending)
+**Result.** (pending; first proof below)
+
+* aK2_eq_aK3_gen__goal_697 (not holdout), final 57 of the run, 229 s (climb.tsv: final THM, 1,926 hints, 16 own fill
+  lemmas): its used.tsv row has 7 class lemmas, xtrue_0/3/6/9/14/16/20_nil3_1K_b (fill lemmas proved from climbs of
+  nil3_1K_b 376, 403, 418 and 419, each with a fillprem record), beside true_0..58 of its own (16) and 173 lemma_*
+  names. Its five earlier finals (246 to 1,316 s) had failed. Recorded in CLS71 and UL solved.tsv by 10:42:51.
+  aK2_eq_aK3_gen is not an exposed original, so --exposed trust takes it on trust; a strict trust run (no --exposed)
+  tests the xtrue resolution of its record.
+* Fix (climb.py 7d1a59f, next restart): a proof's fill-lemma total counted only true_*, so a proof using only xtrue
+  lemmas would have skipped the 'direct' rerun and been called direct.
