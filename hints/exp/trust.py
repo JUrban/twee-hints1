@@ -262,9 +262,12 @@ def main():
                 last[w[0]] = w
         for g, w in last.items():
             deps = set()
+            # (6 Dec) a listened goal (tag listen:T) of another original with the same axioms: its true_k are the fill
+            # lemmas of T's original (loop.py listen_bad_premises lets them through since 6 Dec)
+            fo = orig(w[1][len('listen:'):]) if w[1].startswith('listen:') and '__goal_' in w[1] else orig(g)
             for x in (x for x in w[2].split(',') if x):
                 if re.fullmatch(r'true_\d+', x):
-                    deps.add(f'FILL:{d}:{orig(g)}:{x}'); continue
+                    deps.add(f'FILL:{d}:{fo}:{x}'); continue
                 r = resolve(g, d, x)
                 if r is None:
                     deps = None; break
