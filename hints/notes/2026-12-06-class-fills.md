@@ -48,5 +48,8 @@ set is small and the yield low; attribution is by the used names. Then trust.py 
   record (trust.py takes a goal's last used.tsv row): the class lemmas found the first proof, whose hints replay
   without them. The xtrue names in the records (94 used.tsv rows, 8 fillprem rows: nsmr_to_aa1 true_680/684/685,
   aK2_eq_aK3_1243b true_382..386) all name a fill lemma of this dir that has a premise record.
+  A strict trust run (loops/TRUSTNOW/t1042strict, no --exposed, 10:42-12:08) leaves 697 untrusted like 7,249 other
+  later proofs (7,250 untrusted against t0944strict's 7,173 of 51,305): its missing deps are 103 kNN lemma goals of
+  other originals that the strict mode does not trust; no xtrue name occurs in its .untrusted, .missing or .roots.
 * Fix (climb.py 7d1a59f, next restart): a proof's fill-lemma total counted only true_*, so a proof using only xtrue
   lemmas would have skipped the 'direct' rerun and been called direct.
