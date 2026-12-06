@@ -37,3 +37,27 @@ with `RECLIMB=sets/ladder2560r.re EXCLUDE=sets/cls71f.excl J=8 FINAL=2560 FINAL_
 before the pool) proved 11 of 115 goals that had failed at 640 s; abs/memwatch.py killed only 1-2 runs a day then, so
 such finals mostly stay under its 7 GB. J=8 for its 45 GB total. climb.py 1477229 from 5 Dec 18:33:07, log line 6271,
 climb.tsv row 57,245 on (10 running finals killed, no orphans).
+
+## The 2,560 s rung's first day; fill lemmas in listened proofs (6 Dec 04:38)
+
+**Rung.** From climb.tsv row 57,245: 42 finals by 04:36, 1 proved, R1dist_to_aa1 609 (the watcher's alert; earlier the
+same rung on 27-29 Nov proved 11 of 115). Meanwhile the XFL transfer loop proved aK2_eq_aK3_gen 683 (04:16; production
+then ran 50 runs and went idle again).
+
+**Listened proofs refused for fill lemmas.** CLS71.log has 64 "not credited" listen lines; the goals they proved were
+all solved some other way later except two, nil3_26__goal_518 (proved 9 times) and aK2_eq_aK3_l__goal_560 (6 times),
+in the finals of nil3_31 555, 566, 573 and nil3_24 477. Every refusal named only true_N premises: the run's fill lemmas,
+which loop.py's listen_bad_premises refused for a goal of another original. Listening across originals pairs only
+originals with the same axiom lines (lemmas.axiom_key; the same for nil3_31, nil3_26, aK2_eq_aK3_l and nil3_24), and a
+fill lemma is a theorem of its original's axioms (proved from them and recorded premises in fillprem.tsv), so such a
+proof is a proof of the listened goal. Fixed in loop.py and exp/trust.py (commit 223e2e0): listen_bad_premises lets
+true_N through in the cross-original branch (still refusing a bare lemma_knn_N and the target's hypotheses: tested on
+the nil3_26 518 case), and trust.py takes a used.tsv row tagged listen:T to name T's original's fill lemmas
+(FILL:<dir>:<orig(T)>:true_N). Production's loop.py (ul90, running) and the live climbers load the code at their next
+start.
+
+**Restart.** abs/cls71t.sh (cls71s plus `${FIRST:+--reclimb-first "$FIRST"}`) with FIRST=sets/listenfirst.re (nil3_31
+555 and 573, whose finals listened both goals; 566 and nil3_24 477 are solved), RECLIMB=sets/ladder2560s.re (354: the
+2 first, then ladder2560r's unsolved goals without a 2,560 s final since row 57,245, so the restart's reset of
+--reclimb-more gives none a second one), J=8, FINAL=2560, FINAL_CPU=7200, MORE=1, CHANGED=0: climb.py 1542684 from
+6 Dec 04:38:22, log line 6325, climb.tsv row 57,632 on (8 running finals killed, no orphans).
