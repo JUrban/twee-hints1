@@ -44,5 +44,9 @@ set is small and the yield low; attribution is by the used names. Then trust.py 
   names. Its five earlier finals (246 to 1,316 s) had failed. Recorded in CLS71 and UL solved.tsv by 10:42:51.
   aK2_eq_aK3_gen is not an exposed original, so --exposed trust takes it on trust; a strict trust run (no --exposed)
   tests the xtrue resolution of its record.
+  Then its 'direct' rerun (no fill lemmas, with the final's proof as hints) proved it in 94 s, and that row is its
+  record (trust.py takes a goal's last used.tsv row): the class lemmas found the first proof, whose hints replay
+  without them. The xtrue names in the records (94 used.tsv rows, 8 fillprem rows: nsmr_to_aa1 true_680/684/685,
+  aK2_eq_aK3_1243b true_382..386) all name a fill lemma of this dir that has a premise record.
 * Fix (climb.py 7d1a59f, next restart): a proof's fill-lemma total counted only true_*, so a proof using only xtrue
   lemmas would have skipped the 'direct' rerun and been called direct.
