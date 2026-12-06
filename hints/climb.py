@@ -668,9 +668,12 @@ def main():
         deps = lp.assumed.pop(t, [])
         U = {x for x in used if x.startswith('assume_')}
         ut = sorted(x for x in used if x.startswith('true_'))
-        nt = len(ut)
+        # (6 Dec, --true-class) and the other originals' fill lemmas it used (xtrue_<k>_<original>): a proof with only
+        # those is no direct proof either (the 'direct' rerun without fill lemmas, the 'chain' row, their hints)
+        xt = [(m_[2], f'true_{m_[1]}') for m_ in (re.fullmatch(r'xtrue_(\d+)_(.+)', x) for x in sorted(used)) if m_]
+        nt = len(ut) + len(xt)
         if ok and goal is None:
-            last_true[t] = [tkey[(o, x)] for x in ut if (o, x) in tkey]
+            last_true[t] = [tkey[(o, x)] for x in ut if (o, x) in tkey] + [tkey[k] for k in xt if k in tkey]
         if ok and res:
             with lock:
                 for h in res:
