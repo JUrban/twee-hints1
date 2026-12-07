@@ -79,3 +79,5 @@ nslm_to_aa1, R1dist_to_aa1 and others without same-axiom originals). Counting th
 Stopped for exp100 ([120 class lemmas](2026-12-06-class-fills-120.md)) with 8 finals running (R1dist_to_aa1 676
 after 2 h 40 min: twee's --max-cpu 7200 is not exact; finals of this rung ran 8,392 to 9,375 s). Resumes from
 sets/ladder2560v.re (316).
+
+**6 Dec 22:52 - 7 Dec 07:40.** The rung resumed from sets/ladder2560v.re (climb.py 1654251 from 22:52:36, TCLASS=40), was stopped at 23:04 for exp101 ([subset fills](2026-12-06-subset-fills.md), 0 of 108) with no final done, and resumed at 05:33:09 with subset class lemmas on as well (abs/cls71v.sh, TSUB=1, climb.py 1695503, climb.tsv row 60,858 on). R1dist_to_aa1 579 proved by its final at 06:54 (4,607 s wall, 48 of its own fill lemmas, no class lemmas: no original with a subset of its axioms has fills), and its direct rerun without fill lemmas proved it too (2,787 s), credited 07:40 (loops/UL/solved.tsv, solved 51,385). Counting the rung from 5 Dec 18:33: 2 proved, both R1dist_to_aa1 (609, 579).
