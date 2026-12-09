@@ -91,3 +91,5 @@ sets/ladder2560v.re (316).
 **8 Dec 03:43.** nslm_to_aa1 1278 listened in the 2,560 s final of nslm_to_aa1 1311 (its proof reprinted in a 3,981 s rerun; 35 own fill lemmas and 25 subset class lemmas: aK2_eq_aK3_1243b 19, Ka_eq_aK3 6), credited 03:43 (solved 51,393). Of the rung's 6 proofs since 7 Dec 05:33 (90 finals), 5 used subset class lemmas.
 
 **8 Dec 17:12.** nslm_to_aa1 1174 proved by its final (1,682 s wall; 60 fill lemmas, 32 of them subset class lemmas: aK2_eq_aK3_1243b 21, Ka_eq_aK3 7, aK2rev 2, aKperms_1 1, aK1_eq_aK3 1); its direct rerun without them proved it too (1,279 s), credited 17:34 (solved 51,394). Of the rung's 7 proofs since 7 Dec 05:33 (149 finals), 6 used subset class lemmas.
+
+**9 Dec 00:17.** nslm_to_aa1 1279 (1278's neighbour) proved by its final (3,814 s wall; 53 fill lemmas, 24 subset class lemmas: aK2_eq_aK3_1243b 17, Ka_eq_aK3 6, aKperms_1 1); its direct rerun failed (5,633 s), a chain proof credited 01:50 (solved 51,395). Trust run loops/TRUSTNOW/t0138 (started 01:38, before that credit): 51,394 solved, 0 untrusted. Of the rung's 8 proofs since 7 Dec 05:33 (180 finals), 7 used subset class lemmas.
