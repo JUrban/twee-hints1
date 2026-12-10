@@ -101,3 +101,7 @@ sets/ladder2560v.re (316).
 **10 Dec 00:09.** nsmr_to_aa1 914 proved by listening in the final of nsmr_to_aa1 896 (which failed, 8,061 s wall); 914's rerun printed its proof (4,786 s); credited (solved 51,398). Its proof used 5 fill lemmas and 18 subset or same-axiom class lemmas (aK2_eq_aK3_1243b 12, Ka_eq_aK3 4, nsmr_to_aK1 1, aK2rev 1). Of the rung's 11 proofs since 7 Dec 05:33 (279 finals), 10 used subset class lemmas.
 
 **10 Dec 00:35.** nslm_to_aa1 1400 (between production's 1396 and 1401) proved by listening in the final of nslm_to_aa1 1269; its rerun printed its proof (1,611 s); credited (solved 51,399). Its proof used 22 fill lemmas and 24 subset class lemmas (aK2_eq_aK3_1243b 16, Ka_eq_aK3 5, aK1_eq_aK3 2, aK2rev 1). Of the rung's 12 proofs since 7 Dec 05:33 (282 finals), 11 used subset class lemmas.
+
+**10 Dec 01:02.** Production's cascade proved nslm_to_aa1 1345 (solved 51,400).
+
+**10 Dec 02:26.** aK2_eq_aK3_gen 688 proved by its final (1,370 s wall; 18 fill lemmas used: 7 same-class, 11 subset class lemmas: aK2_eq_aK3_1243b 7, nil3_15to7 3, Ka_eq_aK3 1); its direct rerun proved it without them in 10 s, so a direct credit (solved 51,401). Of the rung's 13 proofs since 7 Dec 05:33 (291 finals), 12 used subset class lemmas.
