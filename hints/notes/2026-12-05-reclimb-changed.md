@@ -105,3 +105,5 @@ sets/ladder2560v.re (316).
 **10 Dec 01:02.** Production's cascade proved nslm_to_aa1 1345 (solved 51,400).
 
 **10 Dec 02:26.** aK2_eq_aK3_gen 688 proved by its final (1,370 s wall; 18 fill lemmas used: 7 same-class, 11 subset class lemmas: aK2_eq_aK3_1243b 7, nil3_15to7 3, Ka_eq_aK3 1); its direct rerun proved it without them in 10 s, so a direct credit (solved 51,401). Of the rung's 13 proofs since 7 Dec 05:33 (291 finals), 12 used subset class lemmas.
+
+**10 Dec 04:13-04:45.** The rung's first nil3 proofs, two minutes apart, both by their finals with subset class lemmas and both direct credits: nil3_29 510 (final 2,791 s wall; 49 fill lemmas, 26 subset class lemmas: aK2_eq_aK3_1243b 18, Ka_eq_aK3 2, nil3_24/26/27/30 6; direct rerun 185 s; solved 51,402) and nil3_1K_e 539 (final 3,964 s; 37 fill lemmas, 21 subset class lemmas: aK2_eq_aK3_1243b 16, Ka_eq_aK3 4, aK2_eq_aK3_j 1; direct rerun 1,738 s; solved 51,403). Of the rung's 15 proofs since 7 Dec 05:33 (301 finals), 14 used subset class lemmas.
