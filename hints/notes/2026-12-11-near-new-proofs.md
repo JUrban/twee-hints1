@@ -22,3 +22,5 @@ CLS71.log line 7089 and climb.tsv row 64,467 on. The ladder2560x climber (212441
 by PID at 00:33; nil3_24 478 and 480 (about 5,800 s and 5,500 s in) are not listed again.
 
 **Results.**
+
+*Retrospective (11 Dec 04:33, exp/nearretro.py, run from /project/hintwork).* The subset-era rung's 394 finals (CLS71.log line 6679 on; 16 proved by the final itself) by goal-number distance to the nearest sibling solved before the final started (loops/UL/hints mtime; a rewritten hints file looks newer than its proof): ≤1 10/221, ≤3 5/99, ≤10 1/47, ≤30 0/22, ≤998 0/5. To the nearest sibling solved in the 48 h before: ≤1 2/7, ≤3 1/15, ≤10 2/36, ≤30 2/81, ≤998 2/103, none 7/152. Being near a proved sibling matters (nothing proved beyond 10), and a sibling proved within 48 h at distance ≤3 is the best signal seen, on few finals. climb.py's --reclimb-changed K is the live form of this: a goal gets another final when its K nearest proven siblings change.
