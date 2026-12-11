@@ -6887,7 +6887,8 @@ are run in `/project/hintwork`, with `venv` holding lightgbm.
    The live climber (`climb.py --live`, 2ab) was stopped at 05:10.
    For a new round, use `--cascade-start -1`, so that every goal gets a
    fresh run in the new context first (2ab). Watch memory with
-   `abs/memwatch.py 7 45`; twee itself stops at 6 GB (`-M6g`).
+   `abs/memwatch.py 7 45` (13 45 since 11 Dec 18:33, for the climber's 10,240 s finals with
+   GHCRTS=-M12g); twee itself stops at 6 GB (`-M6g`) unless GHCRTS sets -M.
    A/B arms (reflink copies of UL) go back with `abs/merge_ab.sh`.
    `merge.py UL DIR...` adds proofs from probe dirs.
 6. **Hint generator** (2ah, CPU torch in `venv`):
