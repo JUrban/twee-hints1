@@ -123,3 +123,5 @@ sets/ladder2560v.re (316).
 **10 Dec 23:23.** aK2_eq_aK3_gen 681 (near 688, proved 10 Dec 02:26), ladder2560x's 68th final: 3,745 s wall, 32 fill lemmas, 18 subset class lemmas (aK2_eq_aK3_1243b 11, Ka_eq_aK3 4, nil3_15to7 3); its direct rerun failed (4,163 s), a chain credit (solved 51,410).
 
 **11 Dec 00:33.** ladder2560x stopped with 4 proofs in 73 finals and 5 finals running (nil3_24 478 and 480 at about 5,800 s and 5,500 s, not listed again; nil3_31 573 and 555 and aK2_eq_aK3_q 278 listed again). The rung goes on as exp102 on goals near new proofs ([notes](2026-12-11-near-new-proofs.md), climb.py 2231725).
+
+**11 Dec 14:48.** nil3_31 555, exp102's 60th final (listed again after the 00:33 cut-off): 3,687 s, 41 fill lemmas, 25 same- or subset-axiom class lemmas (aK2_eq_aK3_1243b 17, Ka_eq_aK3 3, nil3_30, nil3_26, nil3_24, aK2rev, aK2_eq_aK3_l 1 each); its direct rerun failed (4,545 s), a chain credit (16:03, solved 51,411). exp102 ended 1 of 62; the rung goes up to 10,240 s as exp103 ([notes](2026-12-11-rung-10240.md), climb.py 2321106 from 16:04:44).
