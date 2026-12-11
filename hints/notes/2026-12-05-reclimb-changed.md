@@ -117,3 +117,9 @@ sets/ladder2560v.re (316).
 **10 Dec 19:25.** nslm_to_aa1 1266 (near the 1278-1280 cluster), ladder2560x's 52nd final: 4,516 s wall, 68 fill lemmas, 33 subset class lemmas (aK2_eq_aK3_1243b 21, Ka_eq_aK3 8, aK1_eq_aK3 2, aKperms_1 1, aK2rev 1); its direct rerun proved it without them (3,109 s), a direct credit (20:17, solved 51,406).
 
 **10 Dec 21:22.** nsmr_to_aa1 880, ladder2560x's 60th final: 3,523 s wall, 61 fill lemmas, 30 subset or same-axiom class lemmas (aK2_eq_aK3_1243b 20, Ka_eq_aK3 5, nsmr_to_aK1 4, aK2rev 1); its direct rerun proved it without them (1,316 s), a direct credit (21:44, solved 51,407). ladder2560x: 3 proofs in 60 finals.
+
+**10 Dec 21:47 and 22:26.** Production's cascade proved nsmr_to_aa1 879 and 909 after 880's hints came in.
+
+**10 Dec 23:23.** aK2_eq_aK3_gen 681 (near 688, proved 10 Dec 02:26), ladder2560x's 68th final: 3,745 s wall, 32 fill lemmas, 18 subset class lemmas (aK2_eq_aK3_1243b 11, Ka_eq_aK3 4, nil3_15to7 3); its direct rerun failed (4,163 s), a chain credit (solved 51,410).
+
+**11 Dec 00:33.** ladder2560x stopped with 4 proofs in 73 finals and 5 finals running (nil3_24 478 and 480 at about 5,800 s and 5,500 s, not listed again; nil3_31 573 and 555 and aK2_eq_aK3_q 278 listed again). The rung goes on as exp102 on goals near new proofs ([notes](2026-12-11-near-new-proofs.md), climb.py 2231725).
