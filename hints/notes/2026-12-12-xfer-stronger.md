@@ -35,3 +35,9 @@ R1dist_to_aa1's axioms at 5 s (1 extra axiom: 1197 of 2417; 2 extra: 1952 of 862
 on the 60 highest-numbered solved R1dist_to_aa1 goals (569-680; the goal itself is never a lemma: LemmaIndex skips it and the
 pool holds no statement of R1dist_to_aa1's proved goals), condprove --all: do the lemmas prove more of them, or with fewer
 critical pairs? (xfer105.py lemmas ... --goals FILE)
+
+**Replay result (ended 20:35:54): A 35 of 60, B 36 of 60;** both 35, only A 0, only B 1: R1dist_to_aa1__goal_597 (A NO at 84.82 s, B 24.08 s) . B's proof of it uses
+the re-proved lemmas aa3_15__goal_210 nil3_1K_e__goal_319 (printed proof, rpB/proofs/). On the 35 both proved, A was faster on 25 and B on 10 (seconds
+column; B's problems are larger). A weak positive: a portfolio member for the goals of originals with no subset or class lemmas,
+not a lever by itself. Next: whether the climber's 2,560 s finals for R1dist_to_aa1 should carry them (code in climb.py), weighed
+against exp106's first results. The nslm_to_aa1 and nsmr_to_aa1 validations continue (4 cores) for the pool sizes.
