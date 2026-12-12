@@ -22,3 +22,16 @@ on 8 cores.
 kNN lemmas, B = A plus the validated lemmas nearest each goal (--lemmas-file) and their proof steps (--hints-map).
 
 **Results.**
+
+**Validation (12 Dec, ended by 19:45).** All candidates with at most 2 extra axioms: 3149 of 11043 re-proved under
+R1dist_to_aa1's axioms at 5 s (1 extra axiom: 1197 of 2417; 2 extra: 1952 of 8626). OUT ~/.config/fc1dev/scratch/xfer105/R1dist_k2_all.
+
+**A/B on the 61 unsolved goals (A ended 19:15, B 20:13:09, C 20:14:35): A 0 of 61, B 0 of 61, C 0 of 61.** exp/condprove.py --proved
+--trusted loops/TRUSTNOW/t0134.trusted --knn 30 --sibs 10 --time 60 -j 4 --twee /project/bin/twee-e61v --args "--max-term-vars 16
+--ground-joining-branch-limit 100 --conditional-encoding fresh"; B adds the 30 re-proved lemmas nearest each goal
+(xfer105.py lemmas, Jaccard of goal features; 27 in the first problem after condprove's dedup) with --lemmas-file --lemmas-xfer
+(condprove.py's new option); C adds their proof steps as hints (--hints-map). Nothing at 60 s, but these goals have failed
+2,560 s climber finals with class lemmas, so a 60 s test is not sensitive. **Replay (started 20:19:57):** the same arms A and B
+on the 60 highest-numbered solved R1dist_to_aa1 goals (569-680; the goal itself is never a lemma: LemmaIndex skips it and the
+pool holds no statement of R1dist_to_aa1's proved goals), condprove --all: do the lemmas prove more of them, or with fewer
+critical pairs? (xfer105.py lemmas ... --goals FILE)

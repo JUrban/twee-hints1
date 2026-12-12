@@ -100,7 +100,7 @@ def main():
         n = sum(t for _, t, _ in res)
         print(f'{T} K={K}: {len(c)} candidates; pilot {len(pick)} at {time_} s: {n} re-proved')
     elif a[0] == 'lemmas':
-        # lemmas T POOLDIR K TRUSTED OUTPREFIX: for each unsolved goal of T (not in TRUSTED), the K re-proved goals of
+        # lemmas T POOLDIR K TRUSTED OUTPREFIX [--goals FILE]: for each unsolved goal (or each goal of FILE) of T (not in TRUSTED), the K re-proved goals of
         # POOLDIR/pilot.tsv nearest to it (Jaccard of hintsel.goal_features, as lemmas.LemmaIndex) ->
         # OUTPREFIX.only (the goals), OUTPREFIX.lemmas (goal<TAB>lemma goals, for condprove.py --lemmas-file
         # --lemmas-xfer), OUTPREFIX.hints (goal<TAB>their proof-step files, for --hints-map)
@@ -110,6 +110,9 @@ def main():
         trusted = {l.split()[0] for l in open(tr) if l.strip()}
         goals = [g for g in open(os.path.join(HW, 'sets/all')).read().split()
                  if g.split('__goal_')[0] == T and g not in trusted]
+        if '--goals' in a:
+            # (replay test) these goals instead, solved or not: the pool never holds a statement of T's proved goals
+            goals = [l.strip() for l in open(a[a.index('--goals') + 1]) if l.strip()]
         ok = [l.split('\t')[0] for l in open(os.path.join(pool, 'pilot.tsv')) if l.split('\t')[1] == 'THM']
         F = {m: frozenset(hintsel.goal_features(m, 3)) for m in ok + goals}
         with open(pre + '.only', 'w') as fo, open(pre + '.lemmas', 'w') as fl, open(pre + '.hints', 'w') as fh:
