@@ -50,12 +50,32 @@ def main_data():
     for n in ('chain_records.tsv', 'chain_records2.tsv', 'chain_records_xfer.tsv'):
         gz(os.path.join(HW, n), os.path.join(R, 'chains', n + '.gz'))
     commit(['chains'], 'chains: proof-dependency records (goal -> proven goals its proof used), gzipped')
-    # 5. run logs of the production loop, one commit per round
+    # 5. run logs of the production loop, one commit per round; (12 Dec) a round whose log has more than PART_ROWS
+    # rows goes in fixed row ranges, runs/UL_r<k>_results_NN.tsv.gz (rows (NN-1)*PART_ROWS+1 ..), so that a file
+    # stays under the user's 10 MB and an update changes only the last part (round 5's log: 18 MB gzipped on 12 Dec)
+    PART_ROWS = 100_000
     for r in range(1, 6):
         p = os.path.join(UL, 'r%d/results.tsv' % r)
-        if os.path.exists(p):
+        if not os.path.exists(p):
+            continue
+        what = 'runs: UL round %d results (every twee run: goal, THM/NO, CPU s, hint stats, level, context)' % r
+        with open(p, 'rb') as f:
+            rows = f.readlines()
+        if rows and not rows[-1].endswith(b'\n'):
+            rows.pop()   # a row being written
+        if len(rows) <= PART_ROWS:
             gz(p, os.path.join(R, 'runs/UL_r%d_results.tsv.gz' % r))
-            commit(['runs/UL_r%d_results.tsv.gz' % r], 'runs: UL round %d results (every twee run: goal, THM/NO, CPU s, hint stats, level, context)' % r)
+            commit(['runs/UL_r%d_results.tsv.gz' % r], what)
+            continue
+        one = os.path.join(R, 'runs/UL_r%d_results.tsv.gz' % r)
+        if os.path.exists(one):
+            git('rm', '-q', '--', os.path.relpath(one, R))
+            git('commit', '-q', '-m', 'runs: UL round %d results move to row-range parts of %d rows' % (r, PART_ROWS) + TRAILER)
+        for i in range(0, len(rows), PART_ROWS):
+            dst = os.path.join(R, 'runs/UL_r%d_results_%02d.tsv.gz' % (r, i // PART_ROWS + 1))
+            with gzip.GzipFile(dst, 'wb', compresslevel=9, mtime=0) as g:
+                g.writelines(rows[i:i + PART_ROWS])
+            commit([os.path.relpath(dst, R)], what + ', rows %d-%d' % (i + 1, min(i + PART_ROWS, len(rows))))
     # 6. models (the small ones; dp2.pt, 67 MB, is left out)
     md = os.path.join(R, 'models')
     os.makedirs(md, exist_ok=True)
