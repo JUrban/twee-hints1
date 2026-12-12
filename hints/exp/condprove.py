@@ -58,6 +58,10 @@ LISTEN = int(opt('--listen', '0'))
 # equation C[X := t] (lemmas.equation_problem, the one-point rule) in place of its conjecture line; other goals as
 # before. condimport.py reruns p/<goal>.p, so an imported proof is of that equation
 EQN = '--equation' in a
+# (12 Dec, exp105) --lemmas-xfer: --lemmas-file goals of an original whose axioms are NOT a subset of GOAL's are
+# taken too, as lemma_xfer_<i>_<goal>: the caller has re-proved each under GOAL's axioms (exp/xfer105.py), so
+# they are theorems of GOAL's original. For experiments: condimport.py and trust.py do not resolve such names
+XFER = '--lemmas-xfer' in a
 # (28 Nov, the assumption trigger, exp/assumetrig.py) --lemmas-file F: lines GOAL<TAB>G1,G2,...: those goals as lemma
 # axioms of GOAL's problem as well (its own original's as lemma_goal_J, another original's as lemma_knn_<900+i>_<goal>
 # when that original's axioms are a subset of GOAL's, which condimport.py and trust.py resolve as any kNN lemma);
@@ -78,7 +82,7 @@ if LISTEN:
         TWEE = '/project/bin/twee-e61m'   # (twee-pg61 adds $TWEE_PG_ARGS, unset in plainlive's runs)
     assert 'e61m' in TWEE, f'--listen needs twee-e61m, not {TWEE}'
     assert not (HCAP or HMAP), '--listen with --hints-lemmas or --hints-map: the listened goal would need the run hints file'
-a = [x for x in a if x not in ('--all', '--proved', '--prev-ignore-knn', '--equation')]
+a = [x for x in a if x not in ('--all', '--proved', '--prev-ignore-knn', '--equation', '--lemmas-xfer')]
 OUT = os.path.abspath(a[0])
 assert not OUT.startswith('/project/hintwork/loops'), 'OUT must be outside loops/'
 os.makedirs(f'{OUT}/p', exist_ok=True); os.makedirs(f'{OUT}/proofs', exist_ok=True)
@@ -189,6 +193,8 @@ def one(g):
             nm = f'lemma_goal_{kx}'
         elif lemmas.axiom_set(x) <= lemmas.axiom_set(g):
             nm = f'lemma_knn_{900 + i_}_{x}'
+        elif XFER:
+            nm = f'lemma_xfer_{i_}_{x}'
         else:
             continue
         f_ = lemmas.lemma_form(x) or (lemmas.HORN and lemmas.conjecture(x))

@@ -99,6 +99,27 @@ def main():
                 f.write(f'{g}\t{"THM" if thm else "NO"}\t{cps}\t{len(ax[g.split("__goal_")[0]] - ax[T])}\n')
         n = sum(t for _, t, _ in res)
         print(f'{T} K={K}: {len(c)} candidates; pilot {len(pick)} at {time_} s: {n} re-proved')
+    elif a[0] == 'lemmas':
+        # lemmas T POOLDIR K TRUSTED OUTPREFIX: for each unsolved goal of T (not in TRUSTED), the K re-proved goals of
+        # POOLDIR/pilot.tsv nearest to it (Jaccard of hintsel.goal_features, as lemmas.LemmaIndex) ->
+        # OUTPREFIX.only (the goals), OUTPREFIX.lemmas (goal<TAB>lemma goals, for condprove.py --lemmas-file
+        # --lemmas-xfer), OUTPREFIX.hints (goal<TAB>their proof-step files, for --hints-map)
+        T, pool, K, tr, pre = a[1], a[2], int(a[3]), a[4], a[5]
+        sys.path.insert(0, '/project/twee/hints')
+        import hintsel
+        trusted = {l.split()[0] for l in open(tr) if l.strip()}
+        goals = [g for g in open(os.path.join(HW, 'sets/all')).read().split()
+                 if g.split('__goal_')[0] == T and g not in trusted]
+        ok = [l.split('\t')[0] for l in open(os.path.join(pool, 'pilot.tsv')) if l.split('\t')[1] == 'THM']
+        F = {m: frozenset(hintsel.goal_features(m, 3)) for m in ok + goals}
+        with open(pre + '.only', 'w') as fo, open(pre + '.lemmas', 'w') as fl, open(pre + '.hints', 'w') as fh:
+            for g in goals:
+                sc = sorted(((len(F[g] & F[m]) / max(1, len(F[g] | F[m])), m) for m in ok), key=lambda x: (-x[0], x[1]))
+                top = [m for _, m in sc[:K]]
+                fo.write(g + '\n')
+                fl.write(g + '\t' + ','.join(top) + '\n')
+                fh.write(g + '\t' + ','.join(os.path.join(HW, 'loops/UL/hints', m) for m in top) + '\n')
+        print(f'{T}: {len(goals)} unsolved goals, {len(ok)} re-proved lemmas, top {K} each -> {pre}.*')
 
 
 if __name__ == '__main__':
