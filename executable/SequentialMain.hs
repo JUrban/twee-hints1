@@ -8,6 +8,7 @@ import Data.Either
 import Twee hiding (message)
 import Twee.Enigma
 import Twee.Base hiding (char, lookup, vars, ground)
+import qualified Twee.Base as TB (vars)
 --import qualified Twee.Base as Twee
 import Twee.Rule(lhs, rhs, unorient)
 import Twee.Equation
@@ -323,9 +324,21 @@ parseMainFlags = do
 parseConfig :: OptionParser (Config Constant)
 parseConfig = do
   cfg_accept_term <-
-    let checkSize n t = KBO.size (t :: Term Constant) <= n in
-    inGroup "Resource limits" $
-    flag "max-term-size" ["Discard rewrite rules whose left-hand side is bigger than this limit (unlimited by default)."] Nothing (Just <$> checkSize <$> argNum)
+    let checkSize n t = KBO.size (t :: Term Constant) <= n
+        -- (e61v) a divergence that adds k(X, t(t(...t(c, Y)..., Z))) -> a(X, X, X)
+        -- with one more nesting and one more variable each time stalls the run
+        -- (nsmr_to_aa1 908: 61k critical pairs, then about 1 a second); proof
+        -- steps of the AIM benchmark have at most 10 distinct variables
+        checkVars n t = length (usort (TB.vars (t :: Term Constant))) <= n
+        both a b =
+          case catMaybes [a, b] of
+            [] -> Nothing
+            ps -> Just (\t -> all ($ t) ps)
+    in both <$>
+       inGroup "Resource limits"
+         (flag "max-term-size" ["Discard rewrite rules whose left-hand side is bigger than this limit (unlimited by default)."] Nothing (Just <$> checkSize <$> argNum)) <*>
+       inGroup "Resource limits"
+         (flag "max-term-vars" ["Discard critical pairs with a side that has more than this many distinct variables (unlimited by default)."] Nothing (Just <$> checkVars <$> argNum))
   cfg_max_critical_pairs <-
     inGroup "Resource limits" $
     flag "max-cps" ["Give up after considering this many critical pairs (unlimited by default)."] maxBound argNum
