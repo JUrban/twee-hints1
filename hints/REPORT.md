@@ -75,6 +75,8 @@ added) is [notes/production-history.md](notes/production-history.md), generated 
 Everything below writes proofs into **loops/UL**, production's solved list. The totals above count only what
 exp/trust.py trusts.
 
+**twee binary (12 Dec 09:59:39, exp104):** /project/bin/twee-pg61l, the wrapper production and the CLS71 climber run (`--twee /project/bin/twee-pg61l`), execs **twee-e61v with `--max-term-vars 16`** (e61m plus a guard that drops critical pairs with a side of more than 16 distinct variables; without the flag byte-identical to e61m; three normal finals byte-identical with it at 150k critical pairs). It stops divergences like the one that stalled nsmr_to_aa1 908's final at 61k critical pairs ([notes/2026-12-12-term-vars.md](notes/2026-12-12-term-vars.md)). No restart: each run reads the wrapper afresh. Before: twee-e61m (25 Nov 21:41 - 12 Dec 09:59).
+
 **1. The main loop: abs/ul90.sh.** loop.py, PID 207594, since 26 Nov 15:10:15 (results.tsv row 377,827 on): ul89 plus
 `TWEE_LEMMA_EQN=1`: a conditional goal whose hypothesis has a variable side runs as its equivalent equation
 (lemmas.equation_problem in lemma_problem; exp94: at 60 s the equation proved 2 of 134, the original 0). ul89 (PID 175279,
