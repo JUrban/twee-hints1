@@ -23,10 +23,10 @@ kNN lemmas, B = A plus the validated lemmas nearest each goal (--lemmas-file) an
 
 **Results.**
 
-**Validation (12 Dec, ended by 19:45).** All candidates with at most 2 extra axioms: 3149 of 11043 re-proved under
+**Validation (12 Dec, ended 19:37:49).** All candidates with at most 2 extra axioms: 3149 of 11043 re-proved under
 R1dist_to_aa1's axioms at 5 s (1 extra axiom: 1197 of 2417; 2 extra: 1952 of 8626). OUT ~/.config/fc1dev/scratch/xfer105/R1dist_k2_all.
 
-**A/B on the 61 unsolved goals (A ended 19:15, B 20:13:09, C 20:14:35): A 0 of 61, B 0 of 61, C 0 of 61.** exp/condprove.py --proved
+**A/B on the 61 unsolved goals (A ended 18:54:44, B 20:13:09, C 20:14:35): A 0 of 61, B 0 of 61, C 0 of 61.** exp/condprove.py --proved
 --trusted loops/TRUSTNOW/t0134.trusted --knn 30 --sibs 10 --time 60 -j 4 --twee /project/bin/twee-e61v --args "--max-term-vars 16
 --ground-joining-branch-limit 100 --conditional-encoding fresh"; B adds the 30 re-proved lemmas nearest each goal
 (xfer105.py lemmas, Jaccard of goal features; 27 in the first problem after condprove's dedup) with --lemmas-file --lemmas-xfer
