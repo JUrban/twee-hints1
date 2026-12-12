@@ -7,7 +7,7 @@ hintdata_build.py [--given | --climbs | --realproofs]   (--realproofs: realproof
                                given logs, one .tar.xz commit per original; --climbs: the climb.py directories; all skip
                                what is already committed)
 """
-import gzip, os, shutil, subprocess, sys, tarfile
+import gzip, os, re, shutil, subprocess, sys, tarfile
 
 HW = '/project/hintwork'
 R = os.path.join(HW, 'hintdata')
@@ -120,12 +120,28 @@ def tarxz(srcdir, names, dst):
     else:
         os.replace(tmp, dst)
 
+def unstage_stale(outdir, base, keep):
+    """(12 Dec) BASE.tar.xz or BASE_NN.tar.xz of an earlier run that this run did not write (an original that grew past
+    the cap and was split, or needs fewer parts now): deleted and its removal staged, so the next commit drops it
+    (14 such single tarballs were left deleted but tracked by the 12 Dec update). Safe because no original is another
+    original's name plus _NN (checked 12 Dec over the 129 originals of sets/all)"""
+    keep = {os.path.abspath(x) for x in keep}
+    for n in os.listdir(outdir):
+        x = os.path.abspath(os.path.join(outdir, n))
+        if x not in keep and (n == base + '.tar.xz' or re.fullmatch(re.escape(base) + r'_\d\d\.tar\.xz', n)):
+            os.unlink(x)
+    for x in git('ls-files', '--', outdir).split('\n'):
+        if x and not os.path.exists(os.path.join(R, x)) and (os.path.basename(x) == base + '.tar.xz' or
+                re.fullmatch(re.escape(base) + r'_\d\d\.tar\.xz', os.path.basename(x))):
+            git('rm', '-q', '--cached', '--', x)
+
 def tarxz_split(srcdir, names, outdir, base, cap=9_900_000):
     """(25 Nov; the user: tarballs at most 10 MB) OUTDIR/BASE.tar.xz of SRCDIR/NAMES, or, when that is over CAP bytes,
     BASE_01.tar.xz, BASE_02.tar.xz, ... (the sorted names in equal runs, more parts until each fits); returns the paths"""
     one = os.path.join(outdir, base + '.tar.xz')
     tarxz(srcdir, names, one)
     if os.path.getsize(one) <= cap:
+        unstage_stale(outdir, base, [one])
         return [one]
     names = sorted(names); k = -(-os.path.getsize(one) // (cap * 9 // 10))
     os.unlink(one)
@@ -135,6 +151,7 @@ def tarxz_split(srcdir, names, outdir, base, cap=9_900_000):
         for i, dst in enumerate(parts):
             tarxz(srcdir, names[i * step:(i + 1) * step], dst)
         if all(os.path.getsize(x) <= cap for x in parts) or step == 1:
+            unstage_stale(outdir, base, parts)
             return parts
         for x in parts:
             os.unlink(x)
