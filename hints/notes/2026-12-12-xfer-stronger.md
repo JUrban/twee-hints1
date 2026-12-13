@@ -126,3 +126,7 @@ climb.tsv row 65,666 on; memstage 2761414.
 9.5 at the 15:22 check). For a later restart, if the climber's finals with re-proved lemmas show any gain by then.
 
 **ns_to_aa1_b's pool (ended 13 Dec 19:41:14):** 2070 of 9882 re-proved (1 extra axiom: 1591 of 7328).
+
+**lra2aa's pool (ended 13 Dec 20:45:24):** 2864 of 12253 re-proved (1 extra axiom: 2234 of 9113).
+**nsmr_to_aK1's pool (ended 13 Dec 20:51:43):** 2293 of 11667 re-proved (1 extra axiom: 1592 of 8034).
+nsmr_to_aK1 has nsmr_to_aa1's axiom set (lemmas.axiom_set of goal 1 equal): its candidates and verdicts are row for row nsmr_to_aa1's (sorted pilot.tsv columns 1, 2, 4 identical), so the 5 s abstract-time runs are deterministic.
