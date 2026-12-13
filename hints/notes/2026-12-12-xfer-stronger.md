@@ -48,3 +48,10 @@ against exp106's first results. The nslm_to_aa1 and nsmr_to_aa1 validations cont
 **Hard replay at 300 s (13 Dec 03:52:45).** The 24 replay goals both arms failed at 60 s (rpA, rpB; xfer105/R1hard24.txt), arms A and
 B as before at --time 300 (600,000 critical pairs), -j 1 each, GHCRTS=-M1536m (the climber's R1dist finals hold most of
 memwatch's 45 GB; a run that hits the heap ends in both arms alike). OUT xfer105/hpA, hpB. Does B prove more of the hard ones?
+
+**Hard replay result (ended 13 Dec 07:13:58): A 5 of 24, B 6 of 24;** both 5, only A 0, only B 1: R1dist_to_aa1__goal_660 (A NO at 589.51 s, B 416.86 s), whose proof uses
+14 re-proved lemmas among its 42 lemma axioms. On the 5 both proved, A was faster on 3, B on 2. **Both replays together:
+B proved 2 goals A did not (597, 660), A none that B did not;** each extra proof leans on the re-proved lemmas. Small (2 of
+84 goal runs) but one-sided, and it is the only new lemma source for R1dist_to_aa1, whose 2,560 s finals in exp106 have all
+failed. Next: give the climber's finals of the three originals these lemmas, with a trust record for each (its re-proof from
+the target's axioms).
