@@ -68,3 +68,11 @@ first problems hold all 22 and 16 of theirs. Launch (abs/cls71x.sh = cls71w plus
 (exp/xferlist105.py: sets/xfer106.re = exp106's 341 goals without a final, then R1dist's 28 with one; FIRST = R1dist's 61,
 the 33 without an exp106 final first by climb.py's fewest-finals order). Comparison: exp106 gave R1dist 0 of 28 at the same
 rung; the 28 again are a same-goal pair. Log line 7239 and climb.tsv row 65,580 on.
+
+**Replay for nslm_to_aa1 and nsmr_to_aa1 (13 Dec 09:53:09).** Before any climber gets their pools: the same 60 s replay
+as R1dist_to_aa1's on the 60 highest-numbered solved goals of each (nslm 1259-1425, nsmr 824-938; xfer105/NSreplay.txt),
+arm B with the 30 nearest re-proved lemmas (xfer105.py lemmas T T_k2_all 30 loops/TRUSTNOW/t2213.trusted --goals;
+NSreplay30.lemmas; goal 1262's problem: 23 lemma_xfer of 63 lemma axioms in B, 40 in A). COMMON: --only NSreplay.txt --all
+--proved --trusted t2213 --knn 30 --sibs 10 --time 60 -j 2 --twee twee-e61v, --args "--max-term-vars 16
+--ground-joining-branch-limit 100 --conditional-encoding fresh", GHCRTS=-M1g (the climber's 5 R1dist finals hold about
+36 GB; abs/memstage.py pauses one at 41 GB), nice 5. OUT xfer105/nsA, nsB. B proves more, or none fewer?
