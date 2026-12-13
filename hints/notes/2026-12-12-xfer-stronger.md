@@ -86,3 +86,18 @@ not a lever: the climber gets nslm_to_aa1's and nsmr_to_aa1's re-proved lemmas t
 three (R1dist 56, nslm 153, nsmr 51 at the 12:25 restart; then aK2_eq_aK3_m 23, ns_to_aa1_c 20, the rest at most 7 each):
 xfer105.py pilot T 2 100000 OUT --time 5 -j 3 each (nice 5; spare cores beside the climber's 5 finals, load 11).
 OUT xfer105/<T>_k2_all. Into the climber at a later restart, as nslm's and nsmr's.
+
+**exp105b so far (to 12:26:26): 0 proved in 9 R1dist finals with re-proved lemmas** (goals 647 632 608 628 623 637 658 651 662; 8 at the 7,200 s
+CPU cap, 647 at its abstract-time budget; exp106 at the same rung without them: 0 of 28). Memory as exp106's: about 7.3 GB
+each at the cap; memstage never paused one.
+
+**exp105c: nslm_to_aa1's and nsmr_to_aa1's re-proved lemmas too (climb.py 2725379 from 12:26:28).** exp/prod/side/restart107.sh
+waited for the batch (ended 12:26:25), stopped memstage and the climber, staged and installed nslm (1,482 lemma goals: 558 not
+unit equations, 7 already in the pool; 917 rows true_1110..true_2026, 141 source targets) and nsmr (901: 325, 8; 568 rows
+true_717..true_1284), map sets/xfer105.map = R1dist's 61 + nslm's 153 + nsmr's 51 targets (the climber's log: "--xfer:
+265 targets, 4038 extra pool lemmas"; per target median 14 for nslm, 17 for nsmr). abs/cls71y.sh is cls71x with
+--true-pool "${TPOOL:-2000}", TPOOL=4000: nslm's pool would reach 2,027 labels, past the 2,000 at which climb.py keeps no
+new fill lemma. Lists: exp/xferlist105.py sets/xfer106.re 65580 NONE sets/xfer107.re (360: the goals without an exp105b
+final), FIRST sets/xfer107first.re (R1dist's 52). R1dist 669's final ended at 12:26:25 but the climber was stopped 1 s later,
+before it wrote the row: the result is lost and 669 reran (the restart waited for the PIDs, not the rows). Log line 7258 and
+climb.tsv row 65,637 on; memstage 2725382.
