@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""(13 Dec) memstage.py PARENT STOP_GB RESUME_GB [LOG]: keep a climber's twee children under abs/memwatch.py's 45 GB total by
+pausing, not killing. Every 30 s: with all my twee processes at STOP_GB or more and 2+ of PARENT's twee children running,
+SIGSTOP the running child that has used over 1,800 s CPU with the smallest RSS (frozen small; the others go on growing),
+else the largest running one; with the total at RESUME_GB or less, SIGCONT the stopped child with the most CPU (the closest
+to its cap). A stopped twee keeps its RSS but not its growth, and twee's CPU cap does not count the pause (climb.tsv's
+elapsed column does). Ends when PARENT ends, after resuming every stopped child. Log: LOG (default loops/memstage.log).
+Before stopping PARENT by hand, stop this first (a stopped child of a killed climber would wait forever)."""
+import os, signal, subprocess, sys, time
+
+par, stop_gb, res_gb = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
+logp = sys.argv[4] if len(sys.argv) > 4 else 'loops/memstage.log'
+assert res_gb < stop_gb
+
+
+def log(m):
+    with open(logp, 'a') as f:
+        f.write(time.strftime('%d %H:%M:%S ') + m + '\n')
+
+
+def procs():
+    out = subprocess.run(['ps', '-u', str(os.getuid()), '-o', 'pid=,ppid=,stat=,times=,rss=,comm=,args='],
+                         capture_output=True, text=True).stdout
+    r = []
+    for l in out.splitlines():
+        w = l.split(None, 6)
+        if len(w) >= 6 and 'twee' in w[5]:
+            name = next((os.path.basename(x) for x in (w[6].split() if len(w) > 6 else []) if x.endswith('.p')), '?')
+            r.append(dict(pid=int(w[0]), ppid=int(w[1]), stat=w[2], cpu=int(w[3]), rss=int(w[4]) / 1048576, name=name))
+    return r
+
+
+def alive(p):
+    try:
+        os.kill(p, 0)
+        return True
+    except OSError:
+        return False
+
+
+log(f'start: parent {par}, stop at {stop_gb} GB, resume at {res_gb} GB')
+mine = set()   # the children this paused
+while alive(par):
+    ps = procs()
+    tot = sum(p['rss'] for p in ps)
+    kids = [p for p in ps if p['ppid'] == par]
+    run = [p for p in kids if not p['stat'].startswith('T')]
+    stp = [p for p in kids if p['stat'].startswith('T') and p['pid'] in mine]
+    if tot >= stop_gb and len(run) >= 2:
+        old = [p for p in run if p['cpu'] >= 1800]
+        v = min(old, key=lambda p: p['rss']) if old else max(run, key=lambda p: p['rss'])
+        os.kill(v['pid'], signal.SIGSTOP); mine.add(v['pid'])
+        log(f'twee {tot:.1f} GB: stopped {v["pid"]} {v["name"]} ({v["rss"]:.1f} GB, {v["cpu"]} s CPU); running {len(run) - 1}')
+        time.sleep(60)
+        continue
+    if tot <= res_gb and stp:
+        v = max(stp, key=lambda p: p['cpu'])
+        os.kill(v['pid'], signal.SIGCONT); mine.discard(v['pid'])
+        log(f'twee {tot:.1f} GB: resumed {v["pid"]} {v["name"]} ({v["rss"]:.1f} GB, {v["cpu"]} s CPU)')
+        time.sleep(60)
+        continue
+    time.sleep(30)
+for p in sorted(mine):
+    if alive(p):
+        os.kill(p, signal.SIGCONT)
+        log(f'parent ended: resumed {p}')
+log('end')
