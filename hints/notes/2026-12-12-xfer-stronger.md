@@ -132,3 +132,8 @@ climb.tsv row 65,666 on; memstage 2761414.
 nsmr_to_aK1 has nsmr_to_aa1's axiom set (lemmas.axiom_set of goal 1 equal): its candidates and verdicts are row for row nsmr_to_aa1's (sorted pilot.tsv columns 1, 2, 4 identical), so the 5 s abstract-time runs are deterministic.
 
 **aK2_eq_aK3_a's pool (ended 13 Dec 20:53:35):** 1746 of 11148 re-proved (1 extra axiom: 1161 of 7102).
+
+**exp105d ended at 0 of 15 finals (to 21:24:24); the climber restarted for exp107** (notes/2026-12-13-final-cap.md) with
+the four new pools too: ns_to_aa1_b 90 rows (true_159..true_248), lra2aa 108 (true_84..true_191), nsmr_to_aK1 78
+(true_331..true_408), aK2_eq_aK3_a 77 (true_360..true_436); sets/xfer109.map, 332 targets ("--xfer: 332 targets, 5160 extra pool
+lemmas"). Finals with re-proved lemmas so far: 0 of 29 (R1dist 14, exp105d 15); exp106 without them, same rung: 1 of 32.
