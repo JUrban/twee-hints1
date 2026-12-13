@@ -81,3 +81,8 @@ NSreplay30.lemmas; goal 1262's problem: 23 lemma_xfer of 63 lemma axioms in B, 4
 B's proofs of them use 6 and 15 re-proved lemmas. On the 45 both proved, A was faster on 29, B on 15.
 **Three replays together: B alone 4 (R1dist 597, 660; nslm 1272; nsmr 917), A alone 1 (nslm 1263).** A complementary member,
 not a lever: the climber gets nslm_to_aa1's and nsmr_to_aa1's re-proved lemmas too, at the restart after the current batch.
+
+**Pools for aK2_eq_aK3_m and ns_to_aa1_c (13 Dec 10:52:17).** The next originals by goals in the climber's list after the
+three (R1dist 56, nslm 153, nsmr 51 at the 12:25 restart; then aK2_eq_aK3_m 23, ns_to_aa1_c 20, the rest at most 7 each):
+xfer105.py pilot T 2 100000 OUT --time 5 -j 3 each (nice 5; spare cores beside the climber's 5 finals, load 11).
+OUT xfer105/<T>_k2_all. Into the climber at a later restart, as nslm's and nsmr's.
