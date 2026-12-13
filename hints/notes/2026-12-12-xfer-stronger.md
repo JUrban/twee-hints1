@@ -110,3 +110,13 @@ too, then 20 s: the lesson of 669), restarts with FIRST = every goal but R1dist'
 validations have ended, aK2_eq_aK3_m's and ns_to_aa1_c's re-proved lemmas (map sets/xfer108.map).
 
 **ns_to_aa1_c's pool (ended 13 Dec 13:30:47):** 2036 of 9548 re-proved (1 extra axiom: 1527 of 6861). OUT xfer105/ns_to_aa1_c_k2_all.
+
+**aK2_eq_aK3_m's pool (ended 13 Dec 14:24:12):** 2033 of 11335 re-proved (1 extra axiom: 1378 of 7292).
+
+**exp105d launched (climb.py 2761413 from 14:52:38).** R1dist with re-proved lemmas ended at **0 of 14** (exp105b 9, exp105c 5:
+four at the 7,200 s cap, 629 stopped by hand at 8,730 s since the restart waited on it while 4 new R1dist finals ran; its NO row
+was written). restart108.sh waited for the five rows (written by 14:52:34:), then: aK2_eq_aK3_m (443 lemma goals: 174 not unit, 1 in
+the pool; 268 rows true_200..true_467) and ns_to_aa1_c (458: 198, 1; 259 rows true_94..true_352) installed; map sets/xfer108.map
+(309 targets; the log: "--xfer: 309 targets, 4784 extra pool lemmas"); RECLIMB sets/xfer108.re (355), FIRST sets/xfer108first.re
+(its 308 goals not R1dist's). aK2_eq_aK3_m 323's and 299's first finals hold all 19 and 21 of theirs. Log line 7272 and
+climb.tsv row 65,666 on; memstage 2761414.
