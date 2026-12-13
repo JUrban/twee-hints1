@@ -76,3 +76,8 @@ NSreplay30.lemmas; goal 1262's problem: 23 lemma_xfer of 63 lemma axioms in B, 4
 --proved --trusted t2213 --knn 30 --sibs 10 --time 60 -j 2 --twee twee-e61v, --args "--max-term-vars 16
 --ground-joining-branch-limit 100 --conditional-encoding fresh", GHCRTS=-M1g (the climber's 5 R1dist finals hold about
 36 GB; abs/memstage.py pauses one at 41 GB), nice 5. OUT xfer105/nsA, nsB. B proves more, or none fewer?
+
+**nslm/nsmr replay result (ended 10:38:12): A 46 of 120, B 47 of 120** (nsmr_to_aa1 A 27 B 28; nslm_to_aa1 A 19 B 19; ); both 45, only A 1: nslm_to_aa1__goal_1263 (A 11.22 s, B NO at 93.43 s) only B 2: nslm_to_aa1__goal_1272 (A NO at 48.11 s, B 24.53 s) nsmr_to_aa1__goal_917 (A NO at 79.14 s, B 57.09 s) 
+B's proofs of them use 6 and 15 re-proved lemmas. On the 45 both proved, A was faster on 29, B on 15.
+**Three replays together: B alone 4 (R1dist 597, 660; nslm 1272; nsmr 917), A alone 1 (nslm 1263).** A complementary member,
+not a lever: the climber gets nslm_to_aa1's and nsmr_to_aa1's re-proved lemmas too, at the restart after the current batch.
