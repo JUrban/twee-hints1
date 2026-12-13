@@ -43,4 +43,4 @@ not a lever by itself. Next: whether the climber's 2,560 s finals for R1dist_to_
 against exp106's first results. The nslm_to_aa1 and nsmr_to_aa1 validations continue (4 cores) for the pool sizes.
 
 **Pools for nslm_to_aa1 and nsmr_to_aa1** (xfer105.py pilot T 2 100000 OUT --time 5 -j 4, the climber's freed cores, paused
-22:52-23:52 for memory): nslm_to_aa1: 2210 of 11587 (1 extra axiom: 1496 of 7894; ended 12 Dec 22:25:00); nsmr_to_aa1: 2293 of 11667 (1 extra axiom: 1592 of 8034; ended 13 Dec 02:03:01);. OUT ~/.config/fc1dev/scratch/xfer105/<T>_k2_all. Not used yet: the replay gain was one goal in 60.
+22:52-23:52 for memory): nslm_to_aa1: 2210 of 11587 (1 extra axiom: 1496 of 7894; ended 12 Dec 22:25:00); nsmr_to_aa1: 2293 of 11667 (1 extra axiom: 1592 of 8034; ended 13 Dec 02:03:01). OUT ~/.config/fc1dev/scratch/xfer105/<T>_k2_all. Not used yet: the replay gain was one goal in 60.
