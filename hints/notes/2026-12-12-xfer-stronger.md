@@ -120,3 +120,7 @@ the pool; 268 rows true_200..true_467) and ns_to_aa1_c (458: 198, 1; 259 rows tr
 (309 targets; the log: "--xfer: 309 targets, 4784 extra pool lemmas"); RECLIMB sets/xfer108.re (355), FIRST sets/xfer108first.re
 (its 308 goals not R1dist's). aK2_eq_aK3_m 323's and 299's first finals hold all 19 and 21 of theirs. Log line 7272 and
 climb.tsv row 65,666 on; memstage 2761414.
+
+**Pools for ns_to_aa1_b, lra2aa, nsmr_to_aK1, aK2_eq_aK3_a (13 Dec 15:22:19).** The next originals in the climber's list (7, 6,
+5, 5 goals): xfer105.py pilot T 2 100000 OUT --time 5 -j 2 each, nice 5, on the cores the memory-bound climber leaves (load
+9.5 at the 15:22 check). For a later restart, if the climber's finals with re-proved lemmas show any gain by then.
