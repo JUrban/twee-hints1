@@ -101,3 +101,10 @@ new fill lemma. Lists: exp/xferlist105.py sets/xfer106.re 65580 NONE sets/xfer10
 final), FIRST sets/xfer107first.re (R1dist's 52). R1dist 669's final ended at 12:26:25 but the climber was stopped 1 s later,
 before it wrote the row: the result is lost and 669 reran (the restart waited for the PIDs, not the rows). Log line 7258 and
 climb.tsv row 65,637 on; memstage 2725382.
+
+**exp105d plan (13 Dec, the 13:22 check): R1dist_to_aa1 last.** R1dist is 0 of 37 at the 2,560 s rung (exp106 28 without
+re-proved lemmas, exp105b 9 with), and its 52 goals first would hold the climber about 20 h. Over all of CLS71's finals:
+nslm_to_aa1 47 of 1,384, nsmr_to_aa1 25 of 587, ns_to_aa1_c 6 of 149, aK2_eq_aK3_m 4 of 212, R1dist_to_aa1 13 of 517.
+exp/prod/side/restart108.sh, at the end of the current batch (it waits for the five finals' rows, a THM final's direct row
+too, then 20 s: the lesson of 669), restarts with FIRST = every goal but R1dist's (so they come last) and, when their
+validations have ended, aK2_eq_aK3_m's and ns_to_aa1_c's re-proved lemmas (map sets/xfer108.map).
