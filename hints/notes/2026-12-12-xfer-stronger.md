@@ -108,3 +108,5 @@ nslm_to_aa1 47 of 1,384, nsmr_to_aa1 25 of 587, ns_to_aa1_c 6 of 149, aK2_eq_aK3
 exp/prod/side/restart108.sh, at the end of the current batch (it waits for the five finals' rows, a THM final's direct row
 too, then 20 s: the lesson of 669), restarts with FIRST = every goal but R1dist's (so they come last) and, when their
 validations have ended, aK2_eq_aK3_m's and ns_to_aa1_c's re-proved lemmas (map sets/xfer108.map).
+
+**ns_to_aa1_c's pool (ended 13 Dec 13:30:47):** 2036 of 9548 re-proved (1 extra axiom: 1527 of 6861). OUT xfer105/ns_to_aa1_c_k2_all.
