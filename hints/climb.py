@@ -306,6 +306,11 @@ def main():
     # lemma rests on its original's axioms and lemmas only.
     ap.add_argument('--true-class-subset', action='store_true',
                     help='--true-class: also originals whose axiom formulas are a proper subset of the target\'s')
+    # (13 Dec, exp105b, notes/2026-12-12-xfer-stronger.md) --xfer FILE: lines TARGET<TAB>true_N,true_M,...: those pool
+    # lemmas of TARGET's original too, after its --true-max and class lemmas (exp/xferpool.py: goals of originals with
+    # more axioms, re-proved from the target's axioms, in DIR/true_pool.tsv with an empty premise record; their source
+    # column names no goal, so neither --true-ab arm picks them on its own)
+    ap.add_argument('--xfer', default='', help='TARGET<TAB>pool labels: extra pool lemmas for these targets')
     ap.add_argument('--refill', action='store_true',
                     help='at the start, re-prove the fill lemmas fillattempts.tsv shows proved but not kept (the cap), '
                          'with their own target\'s context, so they join the pool with a premise record')
@@ -562,6 +567,14 @@ def main():
         import zlib
         return not c.true_ab or zlib.crc32(('true:' + t).encode()) % 2 == 1
 
+    xfer_map = {}
+    for l_ in (open(c.xfer) if c.xfer else ()):
+        w_ = l_.rstrip('\n').split('\t')
+        if len(w_) == 2:
+            xfer_map[w_[0]] = [x for x in w_[1].split(',') if x]
+    if c.xfer:
+        print(f'--xfer: {len(xfer_map)} targets, {sum(len(v) for v in xfer_map.values())} extra pool lemmas', flush=True)
+
     def select_true(t):
         """the fill lemmas (label, formula) a run of T gets: all of them up to --true-max; past that (--true-pool),
         --true-max of them, those proved from climbs of T's nearest goals of the original (ties: newer), or the
@@ -578,6 +591,11 @@ def main():
             items.sort(key=num)
         if c.true_class:
             items = items + class_true(t, {tkey.get((o, lab)) for lab, _ in items})
+        if t in xfer_map:
+            with lock:
+                byl = {lab: f for f, lab in true[o].items()}
+            have = {lab for lab, _ in items}
+            items = items + [(lab, byl[lab]) for lab in xfer_map[t] if lab in byl and lab not in have]
         return items
 
     ckey = {}   # original -> lemmas.axiom_key of its first goal

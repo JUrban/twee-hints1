@@ -55,3 +55,16 @@ B proved 2 goals A did not (597, 660), A none that B did not;** each extra proof
 84 goal runs) but one-sided, and it is the only new lemma source for R1dist_to_aa1, whose 2,560 s finals in exp106 have all
 failed. Next: give the climber's finals of the three originals these lemmas, with a trust record for each (its re-proof from
 the target's axioms).
+
+**exp105b: the climber with the re-proved lemmas (climb.py 2677414 from 08:22:25 13 Dec).** exp/xferpool.py stage/install
+put R1dist_to_aa1's re-proved lemma goals in loops/CLS71: 1,148 goals, 430 not unit equations, 5 already in the pool, so 713
+rows true_200..true_912 in true_pool.tsv with source column 'xfer105' (no goal, so neither --true-ab arm picks them on its own:
+tagged with goals they had taken a median 60 of the near arm's 60 slots), fillprem.tsv rows with no premises (each was proved
+from R1dist's axioms alone; trust.py then trusts it at once), and loops/CLS71/xfer105.tsv naming each validation output.
+climb.py --xfer sets/xfer105R1.map (new, 13 Dec) adds to each listed target its own labels (its 30 nearest re-proved goals
+that made rows, 7-27) after the usual 60 pool lemmas and the class lemmas, as the replays' arm B. Checked: 632's and 647's
+first problems hold all 22 and 16 of theirs. Launch (abs/cls71x.sh = cls71w plus XFER):
+`XFER=sets/xfer105R1.map FIRST=sets/xfer106first.re RECLIMB=sets/xfer106.re EXCLUDE=sets/cls71f.excl J=5 FINAL=2560 FINAL_CPU=7200 MORE=1 CHANGED=0 TCLASS=40 TSUB=1 HEAP=12g bash abs/cls71x.sh`
+(exp/xferlist105.py: sets/xfer106.re = exp106's 341 goals without a final, then R1dist's 28 with one; FIRST = R1dist's 61,
+the 33 without an exp106 final first by climb.py's fewest-finals order). Comparison: exp106 gave R1dist 0 of 28 at the same
+rung; the 28 again are a same-goal pair. Log line 7239 and climb.tsv row 65,580 on.
