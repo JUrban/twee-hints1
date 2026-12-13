@@ -124,3 +124,5 @@ climb.tsv row 65,666 on; memstage 2761414.
 **Pools for ns_to_aa1_b, lra2aa, nsmr_to_aK1, aK2_eq_aK3_a (13 Dec 15:22:19).** The next originals in the climber's list (7, 6,
 5, 5 goals): xfer105.py pilot T 2 100000 OUT --time 5 -j 2 each, nice 5, on the cores the memory-bound climber leaves (load
 9.5 at the 15:22 check). For a later restart, if the climber's finals with re-proved lemmas show any gain by then.
+
+**ns_to_aa1_b's pool (ended 13 Dec 19:41:14):** 2070 of 9882 re-proved (1 extra axiom: 1591 of 7328).
