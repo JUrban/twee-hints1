@@ -8,7 +8,11 @@ elapsed column does). Ends when PARENT ends, after resuming every stopped child.
 Before stopping PARENT by hand, stop this first (a stopped child of a killed climber would wait forever).
 POLL (15 Dec): seconds between checks (default 30; still 60 s after a stop or resume, as a stopped child keeps its RSS
 and a shorter wait would stop the next one at once). At 30 s, memwatch (every 0.5 s)
-killed a 4.7 GB final at 10:49:33 on 15 Dec: the total went from under 41 GB to over 45 GB between two checks."""
+killed a 4.7 GB final at 10:49:33 on 15 Dec: the total went from under 41 GB to over 45 GB between two checks.
+(15 Dec 19:55) At start, PARENT's children already stopped (T) are adopted as this one's, so a restarted memstage resumes
+them; before, it never did. And RESUME_GB close to STOP_GB (39 against 41): a stopped child's RSS stays in the total, so
+resuming it adds only its growth; at 33 GB, six stopped CLS71 finals (26 GB) kept the total above the line with 3 of 11
+finals running (19:40-19:52 on 15 Dec, after a restart had started all 8 finals together)."""
 import os, signal, subprocess, sys, time
 
 par, stop_gb, res_gb = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
@@ -44,6 +48,9 @@ def alive(p):
 
 log(f'start: parent {par}, stop at {stop_gb} GB, resume at {res_gb} GB, every {poll:g} s')
 mine = set()   # the children this paused
+for p_ in procs():
+    if p_['ppid'] == par and p_['stat'].startswith('T'):
+        mine.add(p_['pid']); log(f'adopted stopped {p_["pid"]} {p_["name"]} ({p_["rss"]:.1f} GB, {p_["cpu"]} s CPU)')
 while alive(par):
     ps = procs()
     tot = sum(p['rss'] for p in ps)
