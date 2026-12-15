@@ -21,3 +21,8 @@ configIsComplete (src/Twee.hs:465) checks cfg_max_time but not cfg_max_cpu, so a
 the CPU cap and has no other incompleteness reports CounterSatisfiable (the 5 s check run did). Every production and climber run
 passes --max-time, so they report GaveUp, and no hints/*.py reads CounterSatisfiable: harmless now; fix (add cfg_max_cpu == 0)
 at the next twee build.
+
+## Launch
+exp/gc111_run.sh started both at 15:08 (E = PID 3390088, -xn; D' = PID 3390089, -F1.25, checked in /proc/PID/environ); a sampler
+writes epoch, E's RSS KB and CPU, D''s RSS KB and CPU every 10 s to gc111/rss.tsv. Expected end about 15:50 (2,400 s CPU at
+nice 5 on a loaded machine).
