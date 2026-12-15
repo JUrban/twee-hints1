@@ -19,3 +19,8 @@ t_goals, t_hints), GHCRTS -M12g -F1.25; Q: the same + `--cp-renormalise-threshol
 **Reading.** P: the share of CPU in each task, and the PROGRESS gap around considered 1,620,026 (which step it was).
 Q against P: considered at the cap (search per CPU second); the search differs (renormalising rescores pairs), so the
 proof question needs replays of the rung's proved finals with and without (the next step if Q is much faster).
+
+**Replays need the finals' inputs.** climb.py deletes a final's problem (.l.p) and hints files after the run: of the rung's
+22 proved finals since 7 Dec (climb.tsv rows 60,884-68,012) none can be replayed exactly. exp/finalsnap.py (abs/, PID
+3410368 from 17:02:01 on 15 Dec) copies every running final's loops/ files and args into /project/hintwork/finalsnap/<DIR>/
+<goal>.<pid>/ (about 0.5 MB a final; CLS71 and Z9T_CL), so from now on a proved final can be rerun under a twee variant.
