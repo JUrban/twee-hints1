@@ -110,3 +110,8 @@ ended 18:35:36; killed by PID: nil3_25 471 (4,906 s CPU), nil3_31 485 (3,665), a
 goals, xfer115first.re 60. **climb.py 3424397 from 18:35:37, memstage 3424398; CLS71.log line 7,549, climb.tsv row 68,372
 on.** Checked on the first four finals: the arm-1 targets' twee args carry --cp-renormalise-threshold 1000, the arm-0 ones not.
 Placebo before the switch (exp/abarms.py from row 66,020, the same split with no args): as before 3/113, extra args 1/102.
+
+**First proof (22:44, row 68,663): aK2_eq_aK3_l 606, arm 0 (renormalising as before),** the final at 1,909.88 s (started 22:12:40,
+finalsnap/CLS71/aK2_eq_aK3_l__goal_606.3451453), direct rerun 83.37 s; its 9th CLS71 final (the eight before, 26-7,004 s, all NO).
+Trusted (t2252, 0 untrusted; 51,419). The paired replays from its snapshot started 22:52:57 (~/.config/fc1dev/scratch/rs115):
+606.same (the same args: does a snapshot replay reproduce the proof?) and 606.noren (+ --cp-renormalise-threshold 1000).
