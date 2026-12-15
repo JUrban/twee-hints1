@@ -24,3 +24,24 @@ proof question needs replays of the rung's proved finals with and without (the n
 22 proved finals since 7 Dec (climb.tsv rows 60,884-68,012) none can be replayed exactly. exp/finalsnap.py (abs/, PID
 3410368 from 17:02:01 on 15 Dec) copies every running final's loops/ files and args into /project/hintwork/finalsnap/<DIR>/
 <goal>.<pid>/ (about 0.5 MB a final; CLS71 and Z9T_CL), so from now on a proved final can be rerun under a twee variant.
+
+## Partial reading of exp113's P (17:18, 1,042 s CPU) and exp114 (launch)
+
+From P's PROGRESS lines (a script over gc113/P.out): renormalisation passes at considered 20,005, 80,006, 180,006 and
+480,012 took 5.5, 16.1, 31.5 and 105.8 s, 12.1-13.6 us per queued pair (queues of 0.44M to 7.8M). So the step that ended at
+1,620,026 in B and D' fits one pass over a queue of about 20M pairs. Interreduction (cfg_interreduce_filter already on: only
+actives a new rule's index matches are re-simplified, but every active's subterms are scanned) took 124.3 s over the 210
+abstract seconds from 430,012 to 850,048 (0.59 s per pass at 40,909-60,310 rules); the main step 680 s of 1,042 (799 us per
+considered pair). At that point: queue 15%, interreduction 19%. Both tasks run every 10 and every 1 abstract second
+because the abstract clock does not move while they run: their 5% budgets bind only through a reported cost (Task.hs), which
+renormalisation has as --queue-cost (default 0) and interreduction did not have at all.
+
+**twee-e61w** (branch e61-cost, fdf7aee in /project/hintwork/tw61l, from e61v 7712a7b; /project/bin/twee-e61w): `--inter-cost K`
+charges an interreduction pass K critical pairs per active (default 0: unchanged; with the defaults its first 18,582 given
+clauses on this final equal exp107's A, a 60 s check), and configIsComplete also requires --max-cpu 0 (the latent bug: a
+--max-cpu run without --max-time that hit the cap could report CounterSatisfiable). Calibration from P: 0.59 s / about 50k
+actives = 11.8 us an active, 0.015 considered pairs at 799 us; a queued pair 13 us = 0.016.
+
+**exp114** (exp/cost114.sh, started 15 17:22:04 by gc114/run.log; ~/.config/fc1dev/scratch/gc114): the same final, R:
+`--inter-cost 0.015`, S: R + `--queue-cost 0.016`, against P. Reading: considered at the cap, the task shares, the given
+sequences' first difference.
