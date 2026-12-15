@@ -622,6 +622,10 @@ parseConfig = do
     expert $
     inGroup "Critical pair weighting heuristics" $
     defaultFlag "queue-cost" "With --abstract-time: renormalising the queue costs this many critical pairs per queued pair (0 = free), so its CPU budget binds" cfg_queue_cost argNum
+  cfg_inter_cost <-
+    expert $
+    inGroup "Critical pair weighting heuristics" $
+    defaultFlag "inter-cost" "With --abstract-time: an interreduction pass costs this many critical pairs per active rule (0 = free), so its CPU budget binds" cfg_inter_cost argNum
   cfg_progress <-
     expert $
     inGroup "Critical pair weighting heuristics" $

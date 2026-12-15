@@ -126,6 +126,11 @@ data Config f =
     -- critical pairs per queued pair (0 = free, the old behaviour), so that
     -- its CPU budget (--normalise-queue-percent) binds.
     cfg_queue_cost                :: Double,
+    -- | With --abstract-time: an interreduction pass costs this many
+    -- critical pairs per active (0 = free, the old behaviour), so that its
+    -- 5% CPU budget binds (exp113: free, it took 0.59 s of CPU per abstract
+    -- second at 40-60k actives in a 2,400 s final).
+    cfg_inter_cost                :: Double,
     cfg_eqhint_watch              :: Float,
     cfg_eqhint_generalise         :: Bool,
     cfg_eqhint_instances          :: Bool,
@@ -432,6 +437,7 @@ defaultConfig =
     cfg_overlap_index = True,
     cfg_interreduce_filter = True,
     cfg_queue_cost = 0,
+    cfg_inter_cost = 0,
     cfg_eqhint_watch = 0,
     cfg_eqhint_generalise = False,
     cfg_eqhint_instances = False,
@@ -462,6 +468,7 @@ configIsComplete :: Config f -> Bool
 configIsComplete Config{..} =
   isNothing cfg_accept_term &&
   isNothing cfg_max_time &&
+  cfg_max_cpu == 0 &&
   cfg_max_critical_pairs == maxBound &&
   cfg_max_cp_depth == maxBound &&
   cfg_max_rules == maxBound
@@ -2157,11 +2164,13 @@ complete Output{..} config@Config{..} state =
            let !state' = checkCompleteness config state
            lift $ output_message (NotComplete (st_not_complete state'))
            StateM.put $! state',
-       newTask 1 0.05 $ timed tInter $ do
-         when cfg_simplify $ do
+       newTaskCost 1 0.05 $ timed tInter $ do
+         if cfg_simplify then do
            lift $ output_message Interreduce
            state <- StateM.get
-           StateM.put $! simplifySample $! interreduce config state,
+           StateM.put $! simplifySample $! interreduce config state
+           return ((), abstractCost (fromIntegral (IntMap.size (st_active_set state)) * cfg_inter_cost))
+         else return ((), 0),
        newTask 1 0.02 $ timed tGoals $ do
           state <- StateM.get
           StateM.put $! recomputeGoals config state,
