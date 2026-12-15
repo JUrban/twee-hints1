@@ -826,6 +826,8 @@ class Loop:
         if (a.cascade and budget is not None and budget > float(a.cascade.split(',')[0]) and var != 'p9'
                 and self.ab_arm(name)):
             cmd += a.ab_args.split()   # (--ab-args: this goal's deep runs are in the B arm)
+        # (15 Dec, exp115) a caller's per-goal extra twee args (climb.py --final-args-ab sets lp.name_args[name])
+        cmd += getattr(self, 'name_args', {}).get(name, [])
         spath = os.path.join(self.dir, 'states', name + '.bin')
         if resume:   # True: continue the saved state; 'fresh': start over but save (replaces the old state);
             # 'nosave': start over and keep no state (an older one is removed: it is of an older context)

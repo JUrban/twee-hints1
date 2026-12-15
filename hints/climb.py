@@ -340,6 +340,8 @@ def main():
     # this run than DIR had at the start (a rung of one final each, whatever the goal's earlier count);
     # --reclimb-first FILE: the list's goals named in FILE first (the goals the assumption trigger, exp/assumetrig.py,
     # waits on), then fewest climbs, nearest
+    ap.add_argument('--final-args-ab', default='',
+                    help='(15 Dec, exp115) extra twee args for the final and direct runs of the targets with crc32("args:"+target) odd')
     ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
     ap.add_argument('--reclimb-first', default='', help='--reclimb: goals of FILE first')
     # (5 Dec, the user: "ok, do whats best") --reclimb-changed K: a goal of the --reclimb list that already had a final
@@ -641,6 +643,12 @@ def main():
                 break
         return res
 
+    if not hasattr(lp, 'name_args'):
+        lp.name_args = {}
+    def args_arm(t):
+        """(15 Dec, exp115) --final-args-ab ARGS: the targets with crc32('args:'+t) odd get ARGS in their final and direct runs"""
+        import zlib
+        return bool(c.final_args_ab) and zlib.crc32(('args:' + t).encode()) % 2 == 1
     def run(t, S, budget, tag, with_true=True, goal=None):
         o, _ = lemmas.split(t)
         cand = cands[t]
@@ -667,6 +675,8 @@ def main():
         lp.proof_name[t] = f'{t}.{tag}' + ('.weak' if goal is not None else '')
         if tag == 'final' and c.listen:
             lp.listen_goals[t] = listen_lines(t)
+        if tag in ('final', 'direct') and args_arm(t):
+            lp.name_args[t] = c.final_args_ab.split()   # (--final-args-ab) loop.py appends them to this run's twee args
         try:
             n, ok, dt, stats, res = lp.run_one(t, hints, 1, budget, False,
                                                # (28 Nov) the direct rerun too: 461 of 485 succeeded, the slowest in 4,970 s
@@ -674,6 +684,7 @@ def main():
         finally:
             lp.proof_name.pop(t, None)
             lp.listen_goals.pop(t, None)
+            lp.name_args.pop(t, None)
         for x_, o2_ in lp.listened.pop(t, []):
             listen_record(t, x_, o2_)
         lp.extra_axioms.pop(t, None)
