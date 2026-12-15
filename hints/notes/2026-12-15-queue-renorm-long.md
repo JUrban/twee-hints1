@@ -98,3 +98,7 @@ One run per arm, two arms at a time on a loaded machine (load 17-34), so differe
 interreduction timing changed the search, and its passes fell at worse times (26% renormalising). **Never renormalising (Q)
 is the only clear gain**, the exp115 arm. twee-e61w stays a test binary (its configIsComplete fix goes into the next
 production build).
+
+**Production's own A/B of the same arm** (exp26, since 19 Nov in deep runs of 40-320 s), read again after exp114 over rows
+363,944-453,655 (exp/renormab.py; table in [2026-11-19-queue-renorm-ab.md](2026-11-19-queue-renorm-ab.md)): proofs a run 0.83%
+against 0.85%, CPU a run 27.8 s against 34.4 s, 1.07 against 0.89 proofs per CPU h, the placebo (L0) 4% the other way.

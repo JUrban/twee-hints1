@@ -98,3 +98,17 @@ which get no B args):
 * Deep runs: B +11% proofs per CPU h. But on the first runs, where both arms run the same flags, B's
   goals give +8% too: the two halves of the goals differ by chance about as much. Adjusted, the arms
   are about even; the evidence for B is weak. The A/B goes on as it is; neither dropped nor extended.
+
+## 15 Dec, after exp114: the window since the correction (rows 363,944-453,655; exp/renormab.py, the same split by the level column)
+
+| runs | arm | runs | proofs | CPU h | per CPU h | proofs a run | s a run |
+|---|---|---:|---:|---:|---:|---:|---:|
+| L0 | A | 3336 | 118 | 12.9 | 9.14 | 3.54% | 13.9 |
+| L0 | B | 3377 | 115 | 13.1 | 8.79 | 3.41% | 13.9 |
+| deep | A | 41409 | 351 | 395.3 | 0.89 | 0.85% | 34.4 |
+| deep | B | 41022 | 340 | 316.6 | 1.07 | 0.83% | 27.8 |
+
+* Deep runs: the same proofs a run (0.83% against 0.85%), 19% less CPU a run, so 1.07 against 0.89 proofs per CPU h (+20%),
+  while on the placebo (L0, the same flags) B's goals are 4% behind. With the 25 Nov window (+11% deep, +8% placebo), never
+  renormalising is at least even per run and cheaper. A candidate for all of production's deep runs at its next restart;
+  the climber's long finals (17% of their CPU, notes/2026-12-15-queue-renorm-long.md) are tested first (exp115).
