@@ -102,3 +102,11 @@ production build).
 **Production's own A/B of the same arm** (exp26, since 19 Nov in deep runs of 40-320 s), read again after exp114 over rows
 363,944-453,655 (exp/renormab.py; table in [2026-11-19-queue-renorm-ab.md](2026-11-19-queue-renorm-ab.md)): proofs a run 0.83%
 against 0.85%, CPU a run 27.8 s against 34.4 s, 1.07 against 0.89 proofs per CPU h, the placebo (L0) 4% the other way.
+
+**exp115 launch (restart115.log).** The six waited finals' rows by 18:35:35, all NO (nsmr_to_aa1 901 5,193 s, 902 5,729 s, 903
+5,198 s, aa3_45 359 5,193 s, nsmr_to_aa1 631 5,198 s, aa2_12 355 5,893 s: two past the cap by 529 s and 693 s). climb.py 2914965
+ended 18:35:36; killed by PID: nil3_25 471 (4,906 s CPU), nil3_31 485 (3,665), aK2_eq_aK3_gen 638 (2,355), aK2_eq_aK3_j 419
+(1,675), aK2_eq_aK3_l 571 (1,046), aa_instances_4 372 (641), nil3_30 568 (268), a sketch run; no orphans. sets/xfer115.re 107
+goals, xfer115first.re 60. **climb.py 3424397 from 18:35:37, memstage 3424398; CLS71.log line 7,549, climb.tsv row 68,372
+on.** Checked on the first four finals: the arm-1 targets' twee args carry --cp-renormalise-threshold 1000, the arm-0 ones not.
+Placebo before the switch (exp/abarms.py from row 66,020, the same split with no args): as before 3/113, extra args 1/102.
