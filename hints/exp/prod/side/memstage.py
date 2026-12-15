@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""(13 Dec) memstage.py PARENT STOP_GB RESUME_GB [LOG]: keep a climber's twee children under abs/memwatch.py's 45 GB total by
+"""(13 Dec) memstage.py PARENT STOP_GB RESUME_GB [LOG [POLL]]: keep a climber's twee children under abs/memwatch.py's 45 GB total by
 pausing, not killing. Every 30 s: with all my twee processes at STOP_GB or more and 2+ of PARENT's twee children running,
 SIGSTOP the running child that has used over 1,800 s CPU with the smallest RSS (frozen small; the others go on growing),
 else the largest running one; with the total at RESUME_GB or less, SIGCONT the stopped child with the most CPU (the closest
 to its cap). A stopped twee keeps its RSS but not its growth, and twee's CPU cap does not count the pause (climb.tsv's
 elapsed column does). Ends when PARENT ends, after resuming every stopped child. Log: LOG (default loops/memstage.log).
-Before stopping PARENT by hand, stop this first (a stopped child of a killed climber would wait forever)."""
+Before stopping PARENT by hand, stop this first (a stopped child of a killed climber would wait forever).
+POLL (15 Dec): seconds between checks (default 30; still 60 s after a stop or resume, as a stopped child keeps its RSS
+and a shorter wait would stop the next one at once). At 30 s, memwatch (every 0.5 s)
+killed a 4.7 GB final at 10:49:33 on 15 Dec: the total went from under 41 GB to over 45 GB between two checks."""
 import os, signal, subprocess, sys, time
 
 par, stop_gb, res_gb = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
 logp = sys.argv[4] if len(sys.argv) > 4 else 'loops/memstage.log'
+poll = float(sys.argv[5]) if len(sys.argv) > 5 else 30.0
 assert res_gb < stop_gb
 
 
@@ -38,7 +42,7 @@ def alive(p):
         return False
 
 
-log(f'start: parent {par}, stop at {stop_gb} GB, resume at {res_gb} GB')
+log(f'start: parent {par}, stop at {stop_gb} GB, resume at {res_gb} GB, every {poll:g} s')
 mine = set()   # the children this paused
 while alive(par):
     ps = procs()
@@ -59,7 +63,7 @@ while alive(par):
         log(f'twee {tot:.1f} GB: resumed {v["pid"]} {v["name"]} ({v["rss"]:.1f} GB, {v["cpu"]} s CPU)')
         time.sleep(60)
         continue
-    time.sleep(30)
+    time.sleep(poll)
 for p in sorted(mine):
     if alive(p):
         os.kill(p, signal.SIGCONT)
