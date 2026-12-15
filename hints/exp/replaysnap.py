@@ -2,7 +2,8 @@
 """(15 Dec, exp115) replaysnap.py SNAPDIR OUT [--add "ARGS"] [--drop "ARGS"] [--cpu S]: rerun a climber final from its
 finalsnap.py copy (SNAPDIR = finalsnap/<DIR>/<goal>.<pid>: args.txt and the copied input files), from inside SNAPDIR so the
 copied names resolve, with GHCRTS -M12g -F1.25 (the twee-pg61l wrapper's setting). --drop removes each listed option with
-its value (or a flag alone), --add appends ARGS; --cpu S replaces --max-cpu. Writes OUT (twee's output), OUT.time
+its value (or a flag alone), --add appends ARGS (write --add="--x 1", --drop="--x": argparse takes a bare value starting
+with -- for an option); --cpu S replaces --max-cpu. Writes OUT (twee's output), OUT.time
 (/usr/bin/time -v) and OUT.cmd. The exp115 pair: a proof in the extra-args arm is replayed with --drop
 "--cp-renormalise-threshold"; one in the other arm with --add "--cp-renormalise-threshold 1000"."""
 import argparse, os, shlex, subprocess
