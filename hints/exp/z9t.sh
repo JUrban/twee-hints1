@@ -7,7 +7,7 @@
 # cap FINAL_CPU (1600)). loops/Z9T.curve: every 10 minutes epoch, solved goals, the climber's real proofs.
 cd /project/hintwork
 for d in Z9T Z9T.xfer Z9T_GML Z9T_GF Z9T_CL; do [ -e loops/$d ] && { echo "loops/$d exists"; exit 1; }; done
-if ps -u $(id -u) -o args= | awk '$0 ~ /loops\/Z9[ .,_]/ || $0 ~ /--dst Z9 /' | grep -q .; then echo "a Z9 process runs"; exit 1; fi
+if ps -u $(id -u) -o args= | awk '$0 ~ /loops\/Z9[ .,_]/ || $0 ~ /--dst Z9[ ]/' | grep -q .; then echo "a Z9 process runs"; exit 1; fi
 cp -a --reflink=auto loops/Z9 loops/Z9T; cp -a --reflink=auto loops/Z9.xfer loops/Z9T.xfer
 cp -a --reflink=auto loops/Z9_GML loops/Z9T_GML; cp -a --reflink=auto loops/Z9_GF loops/Z9T_GF
 for d in Z9T.xfer Z9T_GML; do rm loops/$d/hints; ln -s /project/hintwork/loops/Z9T/hints loops/$d/hints; done
