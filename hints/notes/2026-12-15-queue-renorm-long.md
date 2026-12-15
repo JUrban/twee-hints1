@@ -61,3 +61,23 @@ P stopped at 1,620,026 for the third time (B, D', P): its last PROGRESS line lea
 over 24.3M pairs at 13 us a pair (316 s) plus the step. **Renormalising costs a long final 17% of its CPU and a quarter
 less search; never renormalising keeps the same peak memory** (the queue's pairs are compact; 38.7M of them) and the same
 main-step cost per pair. Whether the changed order proves as much is the open question (exp26 in short runs: even).
+
+## exp114 at 1,500 s CPU and the exp115 decision (17:47)
+
+R (--inter-cost 0.015) at 1,364.8 s: 970,017 considered against P's 940,067 at 1,359.8 s (+3%), interreduction still 17% of
+its CPU: with the budget binding the passes are about 6 times rarer but each costs more, so interreduction's work is the
+backward simplification itself (each new rule's touched actives), not repetition. --inter-cost is not worth using.
+S (+ --queue-cost 0.016): 1,150,048 at 1,196.5 s (t_queue 39 s), then between 1,150,048 and 1,210,048 one pass over 18.4M pairs
+(t_queue to 290 s): Task.hs checks the budget before a pass and charges its cost after, so the accrued 5% budget lets one huge
+pass through mid-run, after which none fits. So a budget does not avoid the long passes; never renormalising does.
+
+**exp115: an A/B of never renormalising in the climber's finals.** CLS71 restarts as abs/cls71z.sh (cls71y + `--final-args-ab
+"--cp-renormalise-threshold 1000"`, climb.py b02c1d2): the targets with crc32("args:"+target) odd get it in their final and
+direct runs (the same arm as exp26's B in production's deep runs, which has run since 19 Nov). Script
+~/.config/fc1dev/scratch/restart115.sh (exp/restart115.sh): waits for the rows of the six oldest running finals by goal name
+(nsmr_to_aa1 901, 902, 903, aa2_12 355, aa3_45 359, nsmr_to_aa1 631; climb.tsv from row 68,330), stops memstage and
+climb.py 2914965, kills the young finals (nil3_25 471, nil3_31 485 and any started meanwhile) by PID, then
+xferlist105.py sets/xfer110.re 66020 NONE sets/xfer115.re (a dry run gave 113 goals, 61 in the new arm; the six finishing
+drop out), FIRST without R1dist as before, everything else as restart110. Readings: proofs per final by arm; considered
+pairs per CPU second by arm (from the finals' given counts); and for each proof in either arm, a paired replay of its
+finalsnap inputs under the other arm's args.
