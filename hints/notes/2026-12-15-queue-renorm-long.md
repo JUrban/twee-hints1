@@ -115,3 +115,12 @@ Placebo before the switch (exp/abarms.py from row 66,020, the same split with no
 finalsnap/CLS71/aK2_eq_aK3_l__goal_606.3451453), direct rerun 83.37 s; its 9th CLS71 final (the eight before, 26-7,004 s, all NO).
 Trusted (t2252, 0 untrusted; 51,419). The paired replays from its snapshot started 22:52:57 (~/.config/fc1dev/scratch/rs115):
 606.same (the same args: does a snapshot replay reproduce the proof?) and 606.noren (+ --cp-renormalise-threshold 1000).
+
+**Paired replay 1, aK2_eq_aK3_l 606 (both 22:52:57 on, rs115/606.same and 606.noren; .time, the outputs' WORK lines):**
+```
+same args (renormalising):    THM at considered 2,075,937, rules 122,806; user+sys 1,980.5 s; peak RSS 2,659,328 KB
++ --cp-renormalise-threshold 1000: THM at considered 1,967,876, rules 105,877; user+sys 1,464.5 s; peak RSS 2,359,168 KB
+given sequences: 245,610 against 211,752 lines, the first difference at line 6,650
+```
+The same-args replay reproduces the final's proof (the original: 1,909.88 s elapsed, on another load), so finalsnap replays are
+faithful. Never renormalising proves it too, in 0.74x the CPU and 0.89x the peak memory, by a different search.
