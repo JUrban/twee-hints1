@@ -81,3 +81,20 @@ xferlist105.py sets/xfer110.re 66020 NONE sets/xfer115.re (a dry run gave 113 go
 drop out), FIRST without R1dist as before, everything else as restart110. Readings: proofs per final by arm; considered
 pairs per CPU second by arm (from the finals' given counts); and for each proof in either arm, a paired replay of its
 finalsnap inputs under the other arm's args.
+
+## exp114 result (17:22:04-18:02:04; gc114/R,S; the table by a script over the four arms' PROGRESS lines)
+```
+R (--inter-cost 0.015):                  considered 1,580,913 at the cap, user+sys 2,407.8 s, peak RSS 2,143,104 KB;
+                                         last line: queue 26.3% (629.8 s), interreduction 17.1%
+S (--inter-cost 0.015 --queue-cost 0.016): considered 1,842,474, user+sys 2,408.0 s, peak RSS 2,454,784 KB;
+                                         last line: queue 12.1% (289.8 s, nearly all one pass), interreduction 19.2%
+considered at equal CPU (P, Q from exp113):
+  CPU   500: P   440,012  Q   560,031  R   410,006  S   430,019 | /P: Q 1.27, R 0.93, S 0.98
+  CPU 1,000: P   810,048  Q 1,000,054  R   730,006  S   960,023 | /P: Q 1.23, R 0.90, S 1.19
+  CPU 1,500: P 1,030,068  Q 1,500,203  R 1,080,018  S 1,210,048 | /P: Q 1.46, R 1.05, S 1.17
+  CPU 2,100: P 1,560,155  Q 1,980,254  R 1,330,020  S 1,630,052 | /P: Q 1.27, R 0.85, S 1.04
+```
+One run per arm, two arms at a time on a loaded machine (load 17-34), so differences of a few percent are noise. R's changed
+interreduction timing changed the search, and its passes fell at worse times (26% renormalising). **Never renormalising (Q)
+is the only clear gain**, the exp115 arm. twee-e61w stays a test binary (its configIsComplete fix goes into the next
+production build).
