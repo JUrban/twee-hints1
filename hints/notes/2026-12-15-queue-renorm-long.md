@@ -45,3 +45,19 @@ actives = 11.8 us an active, 0.015 considered pairs at 799 us; a queued pair 13 
 **exp114** (exp/cost114.sh, started 15 17:22:04 by gc114/run.log; ~/.config/fc1dev/scratch/gc114): the same final, R:
 `--inter-cost 0.015`, S: R + `--queue-cost 0.016`, against P. Reading: considered at the cap, the task shares, the given
 sequences' first difference.
+
+## exp113 result (17:00:36-17:42:37; gc113/P,Q .out .time .rts; ratios by a script over the PROGRESS lines)
+```
+P (production):           considered 1,620,026 (GaveUp), user+sys 2,528.6 s, peak RSS 2,633,344 KB, MUT 2,228 s, GC 300 s
+                          last PROGRESS 1,610,157 at 2,143.9 s: queue 17.0%, interreduction 20.6%, goals+hints 0.7%,
+                          main step 821 us a pair; 61,798 actives, queue 24.3M pairs
+Q (never renormalised):   considered 2,245,428 (GaveUp at the cap), user+sys 2,407.8 s, peak RSS 2,701,440 KB, MUT 2,065 s,
+                          GC 343 s; last PROGRESS 2,240,272 at 2,394.5 s: interreduction 26.0%, goals+hints 0.9%, main step
+                          780 us a pair; 66,257 actives, queue 38.7M pairs
+considered at equal CPU, Q/P: 500 s 1.27, 1,000 s 1.23, 1,500 s 1.46, 2,100 s 1.27
+interreduction per abstract second, second half: P 0.65 s (40,769-61,798 actives), Q 0.54 s (38,949-66,257)
+```
+P stopped at 1,620,026 for the third time (B, D', P): its last PROGRESS line leaves 385 s to the end, one renormalisation pass
+over 24.3M pairs at 13 us a pair (316 s) plus the step. **Renormalising costs a long final 17% of its CPU and a quarter
+less search; never renormalising keeps the same peak memory** (the queue's pairs are compact; 38.7M of them) and the same
+main-step cost per pair. Whether the changed order proves as much is the open question (exp26 in short runs: even).
