@@ -26,3 +26,20 @@ at the next twee build.
 exp/gc111_run.sh started both at 15:08 (E = PID 3390088, -xn; D' = PID 3390089, -F1.25, checked in /proc/PID/environ); a sampler
 writes epoch, E's RSS KB and CPU, D''s RSS KB and CPU every 10 s to gc111/rss.tsv. Expected end about 15:50 (2,400 s CPU at
 nice 5 on a loaded machine).
+
+## Result (both ended 15:52:15; gc111/run.log, *.time, *.rts, rss.tsv)
+```
+D' (-F1.25): peak RSS 2,653,056 KB (time -v), max residency 1.51 GB (peak/residency 1.80), CPU 2,660 s (MUT 2,336, GC 324, 550
+             major), considered 1,620,026 (stopped by the abstract-time budget, exactly exp107b's B count), 1.642 s per 1,000
+E   (-xn):   peak RSS 2,529,408 KB, max residency 2.18 GB (1.19), CPU 2,406 s (MUT 2,018, GC 388, 310 major), considered
+             1,401,296 (stopped by the 2,400 s CPU cap), 1.717 s per 1,000: E/D' 1.046
+max RSS up to equal CPU (rss.tsv): 600 s E/D' 1.17, 1,200 s 1.11, 1,800 s 1.48, 2,300 s 1.24, 2,390 s 1.16
+largest rise between two 10 s samples: 0.13 GiB in either
+```
+**-xn: no copy spike (peak 1.19x its residency against 1.80x), but 11-48% more memory at equal CPU (no compaction: fragmentation
+outweighs the spike) and 5% slower per unit of search. Not taken.**
+Also: a single final's RSS never rose more than 0.13 GiB in 10 s, so the 15 Dec swings of the machine's twee total (34.7 -> 42.8 ->
+33.5 GB within about a minute) were not one process's collection: they are runs ending (a final frees 3-4 GB at once) and fresh
+runs growing (Z9T's Ka_eq_aK3 runs: 5 GB in under 3 CPU minutes). The 5 s memstage poll is the right lever; the corrected reading
+goes into 2026-12-13-final-cap.md too. Machine note: D' did 1.642 s per 1,000 today against exp107c's D 1.319 on 13 Dec (same
+command and setting): the machine is about a quarter slower per unit now.
