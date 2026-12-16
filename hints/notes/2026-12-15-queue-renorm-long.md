@@ -178,3 +178,12 @@ the final (renormalising):         THM at 5,190.56 s elapsed (unpaused), 10 s be
 Never renormalising proves it in about 0.12x the time. The final's own considered count comes from proofq's rerun of it with
 proofs on (PID 3582925, the same args). Proof time is chaotic in the search order, so one pair is not a rate, but both pairs so far
 favour the never-renormalise arm (606: 0.74x).
+
+**16 Dec 16:22: memory.** The round's eight finals started within minutes of each other (13:25 and, after the 14:39-15:04 pause
+cascade, again together), so they peak together; with production's cascade awake after the 384 chain (three deep runs) and
+proofq's rerun of the 384 final (3.7 GB), memwatch killed a production run at 15:54:12 (aK2_eq_aK3_m 360, 4.3 GB; total over 45 GB),
+and at 16:22 memstage had six CLS71 finals stopped (about 26 GB held: a stopped twee keeps its memory) with the total at 43-44.5 GB.
+I ended the youngest stopped final, nslm_to_aa1 1303 (3,053 s CPU, 3.5 GB; SIGTERM then SIGCONT at 16:23:08): climb.py wrote
+its row (NO, 3,397.28 s, row 69,226) and started the next goal; total 40.2 GB. A memwatch kill would have taken the largest, the
+running R1dist_to_aa1 623 at 4,417 s. Pausing stops growth but frees nothing: when the finals are in step, ending the youngest is the
+cheap way out, and its replacement starts small, which staggers the round.
