@@ -1735,3 +1735,4 @@ reports are written as the experiments run.
 | [notes/2026-11-17-pg-pcat-enigma.md](notes/2026-11-17-pg-pcat-enigma.md) | Pcat parental models on hashed ENIGMA features, as in the paper |
 | [notes/2026-11-17-pg-sum-filter.md](notes/2026-11-17-pg-sum-filter.md) | Parental guidance with the sum filter, on 200 hard goals |
 | [notes/2026-11-17-tail-states-e44.md](notes/2026-11-17-tail-states-e44.md) | The tail: which goals get longer runs; original rates; saved states; noise at scale; e43/e44 |
+- 16 Dec: exp116 ([notes/2026-12-16-term-size.md](notes/2026-12-16-term-size.md)): 916's never-renormalise final overran by a size divergence (rules 1.5x longer each, to 82,801 characters) that --max-term-vars cannot see; real proof steps' sides are KBO size 103 at most (3.18M steps); --max-term-size 300 replays on 916, 606 (proved) and three finals to 150k pairs (exp/cap116.sh, rs116); gdb sampler exp/stallgdb.sh + exp/stallsyms.py.
