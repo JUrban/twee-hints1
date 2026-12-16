@@ -1,0 +1,16 @@
+#!/bin/bash
+# twee-pg61l: (12 Dec from 09:59:39) twee-e61v (e61-vars: e61m plus --max-term-vars N; without it byte-identical to e61m) with
+# --max-term-vars 16: drops critical pairs with a side of more than 16 distinct variables, which stopped a divergence
+# that stalled nsmr_to_aa1 908's final at 61k critical pairs (proof steps of the benchmark have at most 10 variables;
+# three normal finals byte-identical with and without it at 150k critical pairs). 25 Nov 21:41 - 12 Dec: twee-e61m
+# (e61-listen, listened goals leave the search unchanged); 20:20-21:41 twee-e61l
+# (13 Dec, exp107c, notes/2026-12-13-final-cap.md) GHC's -F1.25 after the caller's GHCRTS: the old generation is collected
+# when it has grown 1.25x, not 2x, so a copying collection peaks near 1.9x the live data, not 2.8x (a climber final at 2,400 s:
+# 2.64 GiB against 4.01); the search is unchanged (given sequences identical) and no slower.
+export GHCRTS="${GHCRTS:+$GHCRTS }-F1.25"
+# (16 Dec, exp116, notes/2026-12-16-term-size.md) --max-term-size 300: drops critical pairs with a side of KBO size over
+# 300 (symbols and variables), which stopped a size divergence (rules each about 1.5x the last, to 82,801 characters) that
+# stalled nsmr_to_aa1 916's final from about 970 s to its end, 1,932 s past its CPU cap (one step: --max-cpu is checked
+# between steps); real proof steps' sides are 103 at most (3.18M steps of 51,419 proofs); three finals byte-identical to
+# 150,000 critical pairs and 606's proved final byte-identical to its proof at 2,075,937 with and without it.
+exec /project/bin/twee-e61v "$@" --max-term-vars 16 --max-term-size 300 $TWEE_PG_ARGS
