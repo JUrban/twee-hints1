@@ -168,3 +168,13 @@ orphan; sets/cls71rounds.re 356 goals, sets/cls71roundsfirst.re empty (every xfe
 memstage 3569479; climb.tsv row 69,130, CLS71.log line 7,656 on.** Its finals carry --cp-renormalise-threshold 1000 (checked in
 ps at 13:26:44), its sketch and fill runs do not. Five finals started at once (the final-only arm), so their memory peaks together:
 memstage (41/39) pauses, as on 15 Dec 19:40, but adopts and resumes now.
+
+**Paired replay 2, TLRproperties_2 384 (exp112's final, the old arm: renormalising; ~/.config/fc1dev/scratch/rs116/384noren, 16 Dec 15:24:10-15:34:45,
+from finalsnap/Z9T_CL/TLRproperties_2__goal_384.3572542 with `--add="--cp-renormalise-threshold 1000"`; figures by a script over the WORK line and .time):**
+```
+the final (renormalising):         THM at 5,190.56 s elapsed (unpaused), 10 s before its 5,200 s cap
++ --cp-renormalise-threshold 1000: THM at considered 597,614, rules 61,997; user+sys 636.8 s; peak RSS 1,402,240 KB
+```
+Never renormalising proves it in about 0.12x the time. The final's own considered count comes from proofq's rerun of it with
+proofs on (PID 3582925, the same args). Proof time is chaotic in the search order, so one pair is not a rate, but both pairs so far
+favour the never-renormalise arm (606: 0.74x).
