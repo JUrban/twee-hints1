@@ -342,6 +342,8 @@ def main():
     # waits on), then fewest climbs, nearest
     ap.add_argument('--listen-solved', default='', metavar='DIR',
                     help='(16 Dec, exp112) --listen: also skip the goals of DIR/solved.tsv (e.g. loops/UL for a climber in another context)')
+    ap.add_argument('--final-args', default='',
+                    help='(16 Dec, after exp115) extra twee args for every final and direct run (before --final-args-ab\'s)')
     ap.add_argument('--final-args-ab', default='',
                     help='(15 Dec, exp115) extra twee args for the final and direct runs of the targets with crc32("args:"+target) odd')
     ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
@@ -682,8 +684,9 @@ def main():
         lp.proof_name[t] = f'{t}.{tag}' + ('.weak' if goal is not None else '')
         if tag == 'final' and c.listen:
             lp.listen_goals[t] = listen_lines(t)
-        if tag in ('final', 'direct') and args_arm(t):
-            lp.name_args[t] = c.final_args_ab.split()   # (--final-args-ab) loop.py appends them to this run's twee args
+        if tag in ('final', 'direct') and (c.final_args or args_arm(t)):
+            # (--final-args, --final-args-ab) loop.py appends them to this run's twee args
+            lp.name_args[t] = c.final_args.split() + (c.final_args_ab.split() if args_arm(t) else [])
         try:
             n, ok, dt, stats, res = lp.run_one(t, hints, 1, budget, False,
                                                # (28 Nov) the direct rerun too: 461 of 485 succeeded, the slowest in 4,970 s
