@@ -131,3 +131,11 @@ as before 6 of 16, never renormalise 6 of 18; most were paused by memstage (elap
 23:46:04), 1,737 s over with no pause and no renormalisation.** Replay from finalsnap/CLS71/nsmr_to_aa1__goal_916.3463464 with
 `--add="--progress 5"` (rs115/916.prog, 16 Dec 01:53:28 on): which step takes the time past the cap (interreduction, GC, or wall
 time the CPU clock does not see)?
+
+**16 Dec 02:52: 916's replay is stuck, not slow** (rs115/916.prog, PROGRESS deltas by awk): 10,000 pairs considered in 12-28 s
+each up to 760,034 (967 s CPU, interreduction 313.5 s, queue 0.14 s), then 760,034-770,034 in 1,003 s (interreduction +0.7 s), then
+no PROGRESS line in the next 1,570 s CPU at 2.9 GB (no heap ceiling; not 908's divergence, which --max-term-vars 16 stops). One
+step of the main loop takes thousands of seconds, and --max-cpu is checked only between steps. perf gets no samples in this
+sandbox and gdb may trace only its own children (ptrace_scope 1), so **exp/stallgdb.sh** reruns a snapshot as gdb's child
+(without --quiet: the rules are printed) and samples it by SIGUSR1: PC and 200 words of the Haskell stack (%rbp), resolved
+offline by **exp/stallsyms.py** (nm -n, nearest symbol below). Launched 02:57 on 916 (rs115/916.gdb, every 30 s from 900 s).
