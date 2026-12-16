@@ -346,6 +346,11 @@ def main():
                     help='(15 Dec, exp115) extra twee args for the final and direct runs of the targets with crc32("args:"+target) odd')
     ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
     ap.add_argument('--reclimb-first', default='', help='--reclimb: goals of FILE first')
+    # (16 Dec) --reclimb-rounds: the list is read once, so a climber whose list ran out idled or was restarted (killing
+    # young finals) for the next one; with this, when no list goal is left to start and a slot is free, the --reclimb
+    # and --reclimb-first files are read again and a new round starts (--reclimb-more counts from the round's start):
+    # the next list is written to the same file (atomically) before the round ends, or the same list goes round again
+    ap.add_argument('--reclimb-rounds', action='store_true', help='--reclimb: when nothing is left to start, reread the list files and start a new round')
     # (5 Dec, the user: "ok, do whats best") --reclimb-changed K: a goal of the --reclimb list that already had a final
     # gets another only when the set of its K nearest proven siblings (by proof line, as its lemma axioms are chosen)
     # differs from the set at its last final; for a final before this run, the set of the siblings whose proof
@@ -1460,6 +1465,16 @@ def live(c, a, lp, gl, pools, ix, climb, out, lock):
             busy = set(running.values())
             todo = stalled(S, busy)
             cap = c.j if not c.cpus else max(1, min(c.j, c.cpus - others()))
+            if c.reclimb_rounds and c.reclimb and not todo and len(running) < cap:
+                # (--reclimb-rounds) a new round: the list files afresh, --reclimb-more from now
+                RECL[:] = [l.split()[0] for l in open(c.reclimb) if l.strip()]
+                FIRST.clear()
+                if c.reclimb_first:
+                    FIRST.update(l.split()[0] for l in open(c.reclimb_first) if l.strip())
+                nclimb0.clear(); nclimb0.update(nclimb)
+                todo = stalled(S, busy)
+                if todo:
+                    print(f'round: {len(RECL)} goals in {c.reclimb} ({len(FIRST)} first), {len(todo)} to start', flush=True)
             while len(running) < cap and todo:
                 t = todo.pop(0)
                 if nclimb[t]:
