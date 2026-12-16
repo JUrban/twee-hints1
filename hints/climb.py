@@ -340,6 +340,8 @@ def main():
     # this run than DIR had at the start (a rung of one final each, whatever the goal's earlier count);
     # --reclimb-first FILE: the list's goals named in FILE first (the goals the assumption trigger, exp/assumetrig.py,
     # waits on), then fewest climbs, nearest
+    ap.add_argument('--listen-solved', default='', metavar='DIR',
+                    help='(16 Dec, exp112) --listen: also skip the goals of DIR/solved.tsv (e.g. loops/UL for a climber in another context)')
     ap.add_argument('--final-args-ab', default='',
                     help='(15 Dec, exp115) extra twee args for the final and direct runs of the targets with crc32("args:"+target) odd')
     ap.add_argument('--reclimb-more', type=int, default=0, help='--reclimb: at most K more finals per goal in this run (0: no limit)')
@@ -885,11 +887,23 @@ def main():
                 live_sv['t'] = time.time()
             return live_sv['S']
 
+    lsk = {}
+    def listen_skip():
+        """(16 Dec, exp112) --listen-solved DIR: DIR/solved.tsv's goals are not listened to either (a climber in another
+        loop's context should not spend its reruns on goals production already has: Z9T_CL reran four for 3 h), read
+        afresh at most every 10 minutes"""
+        if not c.listen_solved:
+            return set()
+        if time.time() - lsk.get('t', 0) > 600:
+            lsk['S'] = {l.split('\t', 1)[0] for l in open(os.path.join(c.listen_solved, 'solved.tsv'))}
+            lsk['t'] = time.time()
+        return lsk['S']
+
     def listen_lines(t):
         """(--listen K) up to K of T's original's unsolved goals, nearest by goal number within --listen-dist, whose
         conjecture is one plain equation, as negated, Skolemised clauses named listen_<goal>"""
         o_, n_ = lemmas.split(t)
-        LS = live_solved()
+        LS = live_solved() | listen_skip()
         with lock:
             uns = [f'{o_}__goal_{m}' for m in allgoals.get(o_, ()) if f'{o_}__goal_{m}' != t
                    and f'{o_}__goal_{m}' not in lp.solved and f'{o_}__goal_{m}' not in LS]
