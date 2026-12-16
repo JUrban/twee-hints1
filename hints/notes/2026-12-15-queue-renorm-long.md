@@ -124,3 +124,10 @@ given sequences: 245,610 against 211,752 lines, the first difference at line 6,6
 ```
 The same-args replay reproduces the final's proof (the original: 1,909.88 s elapsed, on another load), so finalsnap replays are
 faithful. Never renormalising proves it too, in 0.74x the CPU and 0.89x the peak memory, by a different search.
+
+**Cap overruns by arm (16 Dec 01:52, a script over climb.tsv rows 68,372-68,869 and loops/memstage.log).** Finals over 5,300 s:
+as before 6 of 16, never renormalise 6 of 18; most were paused by memstage (elapsed counts the pause). Unpaused: as before 4
+(5,307-5,640 s, one renormalisation pass's size), never renormalise 1: **nsmr_to_aa1 916 at 6,937 s (row 68,824, started 15 Dec
+23:46:04), 1,737 s over with no pause and no renormalisation.** Replay from finalsnap/CLS71/nsmr_to_aa1__goal_916.3463464 with
+`--add="--progress 5"` (rs115/916.prog, 16 Dec 01:53:28 on): which step takes the time past the cap (interreduction, GC, or wall
+time the CPU clock does not see)?
