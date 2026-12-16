@@ -163,3 +163,8 @@ MORE=1, XFER=sets/xfer109.map, TPOOL=4000, TCLASS=40, TSUB=1), then memstage 41/
 while two of CLS71's eight slots were already idle. Stopped (12:52:41) and replaced by exp/restart116b.sh (the same plus the
 exclude list; PID 3564878 from 12:52:49, log loops/restart116b.out): nothing left to start at once, waiting for the rows of the
 5 finals past 2,600 s CPU. exp/roundlist116.py's first list now leaves the excluded goals out too.
+**Launched 13:25:50** (loops/restart116b.out): the five finals' rows (all NO), climb.py 3424397 ended with no row lost and no
+orphan; sets/cls71rounds.re 356 goals, sets/cls71roundsfirst.re empty (every xfer115 goal had its final); **climb.py 3569473,
+memstage 3569479; climb.tsv row 69,130, CLS71.log line 7,656 on.** Its finals carry --cp-renormalise-threshold 1000 (checked in
+ps at 13:26:44), its sketch and fill runs do not. Five finals started at once (the final-only arm), so their memory peaks together:
+memstage (41/39) pauses, as on 15 Dec 19:40, but adopts and resumes now.
