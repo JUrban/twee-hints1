@@ -203,3 +203,4 @@ a rerun gets fewer pairs per CPU second. Pairs, not seconds, compare the arms: r
 runs (one 5.1 GB after 522 s CPU) beside CLS71's eight finals, exp112's two and this replay (2.0 GB). The replay is the least
 important, so it was ended at 1,682 s CPU (files kept as rs116/384same-stopped*); twee total 38.6 GB after. Rerun it when
 production's cascade is quiet again.
+**18:22:17: rerun** (production idle since 17:57, twee 30.1 GB, nothing stopped): rs116/384same again, the same command (cmp of the .cmd files), PID 3610866.
