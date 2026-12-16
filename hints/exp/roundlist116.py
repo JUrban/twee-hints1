@@ -14,7 +14,7 @@ ex = set(open('sets/cls71f.excl').read().split())
 allg = open('sets/all').read().split()
 U = [g for g in allg if g not in S and g not in ex]
 had = {w[0] for w in (l.split('\t', 3) for l in open('loops/CLS71/climb.tsv').readlines()[68371:]) if len(w) > 1 and w[1] == 'final'}
-F = [g for g in open('sets/xfer115.re').read().split() if g not in S and g not in had]
+F = [g for g in open('sets/xfer115.re').read().split() if g not in S and g not in ex and g not in had]
 for p, gs in ((out, U), (first, F)):
     with open(p + '.new', 'w') as f:
         f.writelines(g + '\n' for g in gs)

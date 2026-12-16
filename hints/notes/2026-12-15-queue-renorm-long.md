@@ -157,3 +157,9 @@ sets/cls71roundsfirst.re (xfer115's goals without a final since row 68,372: 34 i
 then for the rows of the finals past 2,600 s CPU by goal name, stops memstage 3434222 and climb.py 3424397, kills the young
 finals, writes the lists and launches cls71aa (FALL="--cp-renormalise-threshold 1000", ROUNDS=1, J=8, FINAL=2560, FINAL_CPU=5200,
 MORE=1, XFER=sets/xfer109.map, TPOOL=4000, TCLASS=40, TSUB=1), then memstage 41/39.
+
+**12:52: restart116 would never have fired.** Its "left to start" count included sets/cls71f.excl's 9 goals of xfer115
+(aK2_eq_aK3_m 301, nslm_to_aa1 1079/1084/1086, R1dist_to_aa1 520/523/532/567/577), which CLS71 never runs, so it stayed at 9
+while two of CLS71's eight slots were already idle. Stopped (12:52:41) and replaced by exp/restart116b.sh (the same plus the
+exclude list; PID 3564878 from 12:52:49, log loops/restart116b.out): nothing left to start at once, waiting for the rows of the
+5 finals past 2,600 s CPU. exp/roundlist116.py's first list now leaves the excluded goals out too.
