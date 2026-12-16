@@ -138,4 +138,4 @@ no PROGRESS line in the next 1,570 s CPU at 2.9 GB (no heap ceiling; not 908's d
 step of the main loop takes thousands of seconds, and --max-cpu is checked only between steps. perf gets no samples in this
 sandbox and gdb may trace only its own children (ptrace_scope 1), so **exp/stallgdb.sh** reruns a snapshot as gdb's child
 (without --quiet: the rules are printed) and samples it by SIGUSR1: PC and 200 words of the Haskell stack (%rbp), resolved
-offline by **exp/stallsyms.py** (nm -n, nearest symbol below). Launched 02:57 on 916 (rs115/916.gdb, every 30 s from 900 s).
+offline by **exp/stallsyms.py** (nm -n, nearest symbol below). Launched on 916 (rs115/916.gdb.gdb.log: gdb 3488063, twee 3488076 at 16 02:58:14; every 30 s from 900 s).
