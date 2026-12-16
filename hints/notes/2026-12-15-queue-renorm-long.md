@@ -204,3 +204,10 @@ runs (one 5.1 GB after 522 s CPU) beside CLS71's eight finals, exp112's two and 
 important, so it was ended at 1,682 s CPU (files kept as rs116/384same-stopped*); twee total 38.6 GB after. Rerun it when
 production's cascade is quiet again.
 **18:22:17: rerun** (production idle since 17:57, twee 30.1 GB, nothing stopped): rs116/384same again, the same command (cmp of the .cmd files), PID 3610866.
+
+**Memory per CPU hour by arm (16 Dec 19:52; a script over loops/memstage.log's stop events of finals past 1,500 s CPU, RSS / CPU;
+the arm by climb.py's args_arm, crc32("args:"+goal) odd = never renormalise in cls71z, all never in cls71aa):** cls71z renormalising
+2 events, median 3.78 GB per CPU hour; cls71z never 5, median 4.05; cls71aa never 32, median 4.17 (1,813-4,833 s CPU). No sign that
+never renormalising grows faster (exp113: the same peak at equal CPU), so today's pressure was the in-step round start and
+production's cascade, not the arm: about 4 GB per CPU hour gives about 5.8 GB at the 5,200 s cap, about 2.9 GB on average for
+staggered finals, about 26 GB for the nine.
