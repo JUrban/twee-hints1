@@ -187,3 +187,15 @@ I ended the youngest stopped final, nslm_to_aa1 1303 (3,053 s CPU, 3.5 GB; SIGTE
 its row (NO, 3,397.28 s, row 69,226) and started the next goal; total 40.2 GB. A memwatch kill would have taken the largest, the
 running R1dist_to_aa1 623 at 4,417 s. Pausing stops growth but frees nothing: when the finals are in step, ending the youngest is the
 cheap way out, and its replacement starts small, which staggers the round.
+
+**Correction (16:52).** memwatch killed R1dist_to_aa1 623 anyway at 16:31:23 (5.8 GB, 4,833 s CPU, stopped by memstage at 16:29:16;
+the others' growth took the total past 45 GB). Ending the youngest was the wrong rule: what a kill loses is the final's remaining
+search, not its past CPU (proofs came at 1,910, 3,453, 4,711, 4,977 and 5,190 s, so any second is about as likely), and 623 had
+about 370 s left where 1303 had about 2,150 s. memwatch's choice, the largest, is usually the final nearest its cap: the cheaper
+victim. memwatch's kills since 15 Dec (by a script over memwatch.log): 3 on 15 Dec (1 CLS71, 2 Z9T), 2 on 16 Dec (1 CLS71, 1 UL),
+too few to change the policy; if they grow, fewer finals (J 7) beats any choice of victim.
+
+**Paired replay 2, the old arm's own rerun.** proofq's rerun of the 384 final with the same args (proofs printed) ended NOPROOF at
+5,474.18 s elapsed (loops/Z9T_CL/proofq.log, 16:47:29): the final's proof came 10 s before its 5,200 s CPU cap, and at today's load
+a rerun gets fewer pairs per CPU second. Pairs, not seconds, compare the arms: rs116/384same replays the final's args with --cpu
+9000 (PID 3598400 from 16:53:18) to read the renormalising arm's considered count at its proof, against 597,614 without renormalising.
