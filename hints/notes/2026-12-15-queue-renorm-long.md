@@ -199,3 +199,7 @@ too few to change the policy; if they grow, fewer finals (J 7) beats any choice 
 5,474.18 s elapsed (loops/Z9T_CL/proofq.log, 16:47:29): the final's proof came 10 s before its 5,200 s CPU cap, and at today's load
 a rerun gets fewer pairs per CPU second. Pairs, not seconds, compare the arms: rs116/384same replays the final's args with --cpu
 9000 (PID 3598400 from 16:53:18) to read the renormalising arm's considered count at its proof, against 597,614 without renormalising.
+**17:21: stopped.** My 50 GB alert fired (all mine 50.6 GB, twee 44.9 GB, at memwatch's line): production's cascade had four deep
+runs (one 5.1 GB after 522 s CPU) beside CLS71's eight finals, exp112's two and this replay (2.0 GB). The replay is the least
+important, so it was ended at 1,682 s CPU (files kept as rs116/384same-stopped*); twee total 38.6 GB after. Rerun it when
+production's cascade is quiet again.
