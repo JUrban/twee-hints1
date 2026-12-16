@@ -211,3 +211,14 @@ the arm by climb.py's args_arm, crc32("args:"+goal) odd = never renormalise in c
 never renormalising grows faster (exp113: the same peak at equal CPU), so today's pressure was the in-step round start and
 production's cascade, not the arm: about 4 GB per CPU hour gives about 5.8 GB at the 5,200 s cap, about 2.9 GB on average for
 staggered finals, about 26 GB for the nine.
+
+**Paired replay 2 complete (rs116/384same, 18:22:17-19:53:26; figures by a script over the WORK lines and .time):**
+```
+same args (renormalising, --cpu 9000): THM at considered 2,183,623, rules 190,542; user+sys 5,489.5 s; peak RSS 5,782,784 KB
++ --cp-renormalise-threshold 1000:     THM at considered 597,614, rules 61,997; user+sys 636.8 s; peak RSS 1,402,240 KB
+never/renorm: pairs 0.274, rules 0.325, CPU 0.116, peak 0.242
+```
+The same-args replay reproduces the proof (the final's was at 5,190 s elapsed; this one at 5,489.5 s CPU on today's load, past
+the 5,200 s cap, which is why proofq's capped rerun missed it). Never renormalising reaches it by a different search: 0.27x the
+pairs, so not the same order run faster (606: 0.95x the pairs, 0.74x the CPU). Two pairs, both for the never arm; both climbers
+now run it in every final.
