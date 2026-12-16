@@ -139,3 +139,21 @@ step of the main loop takes thousands of seconds, and --max-cpu is checked only 
 sandbox and gdb may trace only its own children (ptrace_scope 1), so **exp/stallgdb.sh** reruns a snapshot as gdb's child
 (without --quiet: the rules are printed) and samples it by SIGUSR1: PC and 200 words of the Haskell stack (%rbp), resolved
 offline by **exp/stallsyms.py** (nm -n, nearest symbol below). Launched on 916 (rs115/916.gdb.gdb.log: gdb 3488063, twee 3488076 at 16 02:58:14; every 30 s from 900 s).
+
+## The next run (16 Dec plan, 08:54; abs/cls71aa.sh, exp/restart116.sh)
+
+**Decision: never renormalise in every CLS71 final.** exp115's counts are too small to read (as before 1/16, never renormalise
+0/18 at 01:52), but the rest of the evidence points one way: 1.23-1.46x the critical pairs at equal CPU with the same peak
+memory (exp113), 606's proof replayed in 0.74x the CPU (paired replay 1), production's deep-run A/B since 19 Nov 1.07 against
+0.89 proofs per CPU hour, and no renormalisation passes past the CPU cap. Each proof of the next run gets a paired replay with
+renormalising (finalsnap + exp/replaysnap.py --drop=--cp-renormalise-threshold), so a proof the old arm would miss shows.
+
+**Rounds.** climb.py --reclimb-rounds (d951ae6): when no list goal is left to start, the list files are reread and a new round
+starts (--reclimb-more 1 from then); --final-args ARGS (1b718c2) for every final. abs/cls71aa.sh = cls71z + both.
+exp/roundlist116.py writes sets/cls71rounds.re (every unsolved goal outside sets/cls71f.excl: 356 in a test) and
+sets/cls71roundsfirst.re (xfer115's goals without a final since row 68,372: 34 in the test).
+
+**exp/restart116.sh** (PID 3534872, log loops/restart116.out) waits until xfer115 has no goal left to start (26 at the start),
+then for the rows of the finals past 2,600 s CPU by goal name, stops memstage 3434222 and climb.py 3424397, kills the young
+finals, writes the lists and launches cls71aa (FALL="--cp-renormalise-threshold 1000", ROUNDS=1, J=8, FINAL=2560, FINAL_CPU=5200,
+MORE=1, XFER=sets/xfer109.map, TPOOL=4000, TCLASS=40, TSUB=1), then memstage 41/39.
