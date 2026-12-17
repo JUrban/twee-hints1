@@ -233,3 +233,7 @@ with fewer finals first. The yield falls because the frontier is harder. Order k
 (384: +8).
 
 **(17 Dec 14:14:05) Proof: R1dist_to_aa1 651, listened in CLS71's final of R1dist_to_aa1 460** (the round's first proof, after 128 finals from row 69,130). The final (never renormalising, from 17 Dec 11:22:28, finalsnap/CLS71/R1dist_to_aa1__goal_460.3744949) carried 59 listened goals of R1dist_to_aa1 (--listen 300, --listen-dist 100000); it ended NO for 460 at 5,206.79 s, and 651's rerun as a real goal printed its proof in 3,559 s (climb.tsv row 70,406). Trusted (loops/TRUSTNOW/t1355: 51,429, 0 untrusted); production's cascade woke (4 runs at 13:52). Paired replay: exp/replaysnap.py on the snapshot with --drop=--cp-renormalise-threshold (rs116/460ren, from 13:55:37): does the renormalising arm listen 651 too?
+Renormalising arm (rs116/460ren, 13:55:37-15:22:21): CPULIMIT, GaveUp, considered=2243664 rules=170970, user 5158.70 s, peak RSS 4849152 KB, and no SOLVEDGOAL line
+(twee-e61v reports a proved listened goal by one without --multi-goal: Twee.hs checkGoals, isListened): 651 not proved. Its
+control, the same args (rs116/460same, from 15:23:16), shows whether the original's listened proof reproduces and at how many
+considered pairs.
