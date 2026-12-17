@@ -222,3 +222,9 @@ The same-args replay reproduces the proof (the final's was at 5,190 s elapsed; t
 the 5,200 s cap, which is why proofq's capped rerun missed it). Never renormalising reaches it by a different search: 0.27x the
 pairs, so not the same order run faster (606: 0.95x the pairs, 0.74x the CPU). Two pairs, both for the never arm; both climbers
 now run it in every final.
+
+**(17 Dec 08:22:51) CLS71's yield, read again (a script over climb.tsv's final rows).** The current round (from row 69,130):
+97 finals, 0 proofs, 143 final hours; by 5,000-row bins since row 45,001:
+45,001-50,000: 35 in 545 finals, 7.0 per 100 final h; 50,001-55,000: 29 in 570 finals, 7.4 per 100 final h; 55,001-60,000: 3 in 469 finals, 0.8 per 100 final h; 60,001-65,000: 16 in 508 finals, 1.9 per 100 final h; 65,001-70,000: 7 in 518 finals, 0.8 per 100 final h. Since row 55,001 by family: nslm_to_aa1 9 in 606 (878 h), nsmr_to_aa1 2 in 224 (325 h), R1dist_to_aa1 2 in 215 (335 h); the families with under 30 finals together 13 proofs in 316 h.
+nslm_to_aa1's rate is about the average one, so the round's order (FIRST, then finals so far, then distance to a solved sibling)
+is not what lowers the yield: the frontier is harder. Kept as it is; each proof still wakes production's cascade (384: +8).
