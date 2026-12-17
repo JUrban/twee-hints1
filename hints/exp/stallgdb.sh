@@ -17,14 +17,26 @@ handle SIGUSR1 stop print nopass
 handle SIGVTALRM nostop noprint pass
 handle SIGALRM nostop noprint pass
 handle SIGPIPE nostop noprint pass
-define sample
-  echo ==SAMPLE\n
-  printf "PC %p\n", $pc
-  set $i = 0
-  while $i < 200
-    printf "S %d %p\n", $i, *((void **) $rbp + $i)
-    set $i = $i + 1
-  end
+python
+class Sample(gdb.Command):
+    """Print ==SAMPLE, the PC and the first 200 words from $rbp; an unreadable word ends the sample only (17 Dec: a
+    sample in GarbageCollect had rbp=0x1, the CLI loop's error ended gdb -batch and so the run)."""
+    def __init__(self):
+        super().__init__('sample', gdb.COMMAND_USER)
+    def invoke(self, arg, tty):
+        f = gdb.selected_frame()
+        print('==SAMPLE')
+        print('PC 0x%x' % (int(f.read_register('pc')) & 0xffffffffffffffff))
+        rbp = int(f.read_register('rbp')) & 0xffffffffffffffff
+        inf = gdb.selected_inferior()
+        for i in range(200):
+            try:
+                w = int.from_bytes(bytes(inf.read_memory(rbp + 8 * i, 8)), 'little')
+            except Exception:
+                print('S %d unreadable' % i)
+                break
+            print('S %d 0x%x' % (i, w))
+Sample()
 end
 define samples
   while 1
