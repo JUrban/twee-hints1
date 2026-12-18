@@ -269,3 +269,10 @@ ended NO by 11:39. A memstage change worth trying: pause the youngest finals fir
 **(18 Dec 18:11:51) Proof: mbol_to_nil3 660 by CLS71's final** (no holdout goal; finalsnap/CLS71/mbol_to_nil3__goal_660.3964269, a .l.p final listening to 659, 655, aa3_45 359 and aa2_12 355, none proved; the plain <goal>.p snapshot .3970667 is its direct rerun) at 3,043.59 s (row 71,700): 525 hints as in its last six finals, but 30 fill lemmas where all 8 earlier finals (up to 7,938.17 s) had 0. The direct rerun without them NO at 5,184.21 s (row 71,796), so the fill lemmas carried the proof (a chain proof, row 71,797). mbol_to_nil3 has 644 of its 645 goals (left: mbol_to_nil3__goal_659). Trusted: loops/TRUSTNOW/t1754, 51,435, 0 untrusted; holdout 5846. Paired replay after production's cascade (memory).
 
 **(18 Dec 18:12:37) Correction:** the 660 REPORT row and paragraph above first said the final ran on a plain <goal>.p; it ran on <goal>.l.p with four listened goals (the direct rerun is the plain .p). Corrected in place.
+**(18 Dec 18:26:03) mbol_to_nil3 655, untrusted so far:** production proved it as a listened goal in a 33 s run of 659 (r5/results.tsv
+"LISTEN in mbol_to_nil3__goal_659", t=1910900), a retry 660's proof set off; solved.tsv line 52,270, 51,436 solved. The trust run
+loops/TRUSTNOW/t1822 leaves it untrusted (mbol_to_nil3 is an exposed original): its printed proof's six goal lemmas are trusted
+but its 22 lemma_fill_N formulas match only fill lemmas of CLA67 and CLHL2 without a premise record (older than fillprem.tsv;
+found with a debug copy of trust.py in the scratchpad). exp/fillcheck.py t1822 -j 2 --time 60 re-proves them from the original's
+axioms and its trusted goals (loops/TRUSTNOW/fillcheck-1822.log, rows appended to fillcheck.tsv); then a trust run. Not in the
+REPORT totals until trusted.
