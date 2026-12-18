@@ -276,3 +276,4 @@ but its 22 lemma_fill_N formulas match only fill lemmas of CLA67 and CLHL2 witho
 found with a debug copy of trust.py in the scratchpad). exp/fillcheck.py t1822 -j 2 --time 60 re-proves them from the original's
 axioms and its trusted goals (loops/TRUSTNOW/fillcheck-1822.log, rows appended to fillcheck.tsv); then a trust run. Not in the
 REPORT totals until trusted.
+**(18 Dec 18:27:03) 655 trusted:** fillcheck.py proved 22 of the 22 fill lemmas from the original's axioms and its trusted goals (1-3 s each); the trust run loops/TRUSTNOW/t1826: 51,436 solved, 0 untrusted, holdout 5846.
