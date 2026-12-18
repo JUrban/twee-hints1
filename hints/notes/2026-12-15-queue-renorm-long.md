@@ -265,3 +265,5 @@ Memory: at 11:18:44 memwatch killed production's L4 retry of aK2_eq_aK3_m 316 (6
 after my replay had ended: production's 409 cascade (three aK2_eq_aK3_m retries at 6.2-6.3 GB by ~800 s CPU) beside CLS71's finals,
 of which memstage had paused 7 of 8; paused finals keep their RSS, so pausing makes no room. The cascade's other retries (296, 322, 331)
 ended NO by 11:39. A memstage change worth trying: pause the youngest finals first and let the near-cap ones end (they free their RSS).
+
+**(18 Dec 18:11:51) Proof: mbol_to_nil3 660 by CLS71's final** (no holdout goal; finalsnap/CLS71/mbol_to_nil3__goal_660.3964269, a plain <goal>.p final kept since the 05:34 finalsnap fix) at 3,043.59 s (row 71,700): 525 hints as in its last six finals, but 30 fill lemmas where all 8 earlier finals (up to 7,938.17 s) had 0. The direct rerun without them NO at 5,184.21 s (row 71,796), so the fill lemmas carried the proof (a chain proof, row 71,797). mbol_to_nil3 has 644 of its 645 goals (left: mbol_to_nil3__goal_659). Trusted: loops/TRUSTNOW/t1754, 51,435, 0 untrusted; holdout 5846. Paired replay after production's cascade (memory).
