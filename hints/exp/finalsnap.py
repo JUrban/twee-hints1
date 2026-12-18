@@ -4,7 +4,7 @@ under a twee variant (climb.py deletes a final's problem and hints files after t
 since 7 Dec none can be replayed exactly). Run from /project/hintwork.
 
 Every POLL s (default 30): each twee process of mine whose args name a loops/<DIR>/tmp/<goal>.l.p (a final; sketches are
-.s<k>.p etc.) and not seen before (by PID): copy every loops/... file its args name into OUTDIR/<DIR>/<goal>.<pid>/ and
+.s<k>.p etc.), or a plain <goal>.p with --max-cpu 5200 (a final with no listened goals, 18 Dec) and not seen before (by PID): copy every loops/... file its args name into OUTDIR/<DIR>/<goal>.<pid>/ and
 write args.txt (the args with those paths replaced by the copies' names) and meta.txt (pid, start epoch, ppid). Stops
 when OUTDIR/STOP exists."""
 import os, shutil, sys, time
@@ -29,10 +29,14 @@ while not os.path.exists(os.path.join(out, 'STOP')):
         if not a or 'twee' not in os.path.basename(a[0]):
             continue
         fin = [x for x in a if x.startswith('loops/') and '/tmp/' in x and x.endswith('.l.p')]
+        # (18 Dec) a final with no listened goals runs on <goal>.p (lraa2a 100's proved final, unsnapped): also take a
+        # plain <goal>.p (one dot: not a sketch's .s<k>.p) with the finals' --max-cpu 5200 (not production's runs)
+        if not fin and '--max-cpu' in a and a.index('--max-cpu') + 1 < len(a) and a[a.index('--max-cpu') + 1] in ('5200', '5200.0'):
+            fin = [x for x in a if x.startswith('loops/') and '/tmp/' in x and x.endswith('.p') and os.path.basename(x).count('.') == 1]
         if not fin:
             continue
         seen.add(int(p))
-        d, g = fin[0].split('/')[1], os.path.basename(fin[0])[:-len('.l.p')]
+        d, g = fin[0].split('/')[1], os.path.basename(fin[0]).rsplit('.l.p', 1)[0] if fin[0].endswith('.l.p') else os.path.basename(fin[0])[:-len('.p')]
         t0 = boot + int(st[19]) / hz
         dst = os.path.join(out, d, f'{g}.{p}')
         try:
