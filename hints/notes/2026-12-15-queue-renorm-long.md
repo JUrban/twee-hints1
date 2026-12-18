@@ -261,3 +261,7 @@ lemma. So 431's proof rests on 416's, proved by the climber 10 hours earlier: a 
 
 **(18 Dec 11:19:39) 409's pair:** the renormalising arm of 322's snapshot (rs116/322ren) gave up at the cap: 2,243,161 considered, 5,179.27 s, peak 4,360,832 KB, SOLVEDGOAL lines 0 (none for listen_aK2_eq_aK3_m__goal_409); the never-renormalising final reached it at 1,999,214. Never renormalising only. Tally of the eight paired replays within the 5,200 s cap: never renormalising only 3 (384, 651, 409), renormalising only 1 (lraa2a 100 without its fill lemmas, not a final), both 4. For finals: 3 against 0.
 Memory: at 11:18:44 memwatch killed production's L4 retry of aK2_eq_aK3_m 316 (6.2 GB, recorded NO at 1,142.22 s in r5/results.tsv): twee over 45 GB with production's 4 retries (409's cascade), CLS71's 8 finals and this replay (4.2 GB, CLS71's memstage counts only its own finals). A replay beside a production cascade takes production's room: start replays only with the twee total under about 35 GB, or after the cascade.
+**(18 Dec 11:52:17) A second kill:** memwatch also killed production's L4 retry of aK2_eq_aK3_m 297 at 11:32:51 (6.3 GB, recorded NO at 791.19 s),
+after my replay had ended: production's 409 cascade (three aK2_eq_aK3_m retries at 6.2-6.3 GB by ~800 s CPU) beside CLS71's finals,
+of which memstage had paused 7 of 8; paused finals keep their RSS, so pausing makes no room. The cascade's other retries (296, 322, 331)
+ended NO by 11:39. A memstage change worth trying: pause the youngest finals first and let the near-cap ones end (they free their RSS).
