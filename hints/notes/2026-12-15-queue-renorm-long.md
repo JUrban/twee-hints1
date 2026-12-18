@@ -277,3 +277,5 @@ found with a debug copy of trust.py in the scratchpad). exp/fillcheck.py t1822 -
 axioms and its trusted goals (loops/TRUSTNOW/fillcheck-1822.log, rows appended to fillcheck.tsv); then a trust run. Not in the
 REPORT totals until trusted.
 **(18 Dec 18:27:03) 655 trusted:** fillcheck.py proved 22 of the 22 fill lemmas from the original's axioms and its trusted goals (1-3 s each); the trust run loops/TRUSTNOW/t1826: 51,436 solved, 0 untrusted, holdout 5846.
+
+**(18 Dec 19:39:38) 660's pair:** the renormalising arm of its final (rs116/660ren) gave up at the cap: 3,717,277 considered, 5,169.23 s, peak 3,455,872 KB, 0 SOLVEDGOAL lines; the never-renormalising final proved it at 3,043.59 s (no same-args control run: abstract time makes the final's search reproducible, and every earlier control reproduced). Never renormalising only. Tally of the climber finals' pairs within the cap: never renormalising only 4 (384, 651, 409, 660), renormalising only 0, both 4 (606, 766, 416, 431); plus lraa2a 100's no-fill rerun, renormalising only. Keep never-renormalising finals.
