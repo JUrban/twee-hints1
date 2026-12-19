@@ -1,0 +1,294 @@
+== 207589 ppid 1 stat Ss cwd /project/hintwork
+bash abs/ul90.sh
+  env J=4
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 2074658 ppid 1 stat S cwd /project/hintwork
+bash abs/gmlive4.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3454187 ppid 1 stat S cwd /project/hintwork
+bash abs/xfrlive2k.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4070865 ppid 1 stat Ss cwd /project/hintwork
+bash abs/cls71aa.sh
+  env FINAL_CPU=5200
+  env EXCLUDE=sets/cls71f.excl
+  env HEAP=12g
+  env RECLIMB=sets/cls71rounds.re
+  env J=8
+  env XFER=sets/xfer109.map
+  env FINAL=2560
+  env TCLASS=40
+  env FIRST=sets/cls71roundsfirst.re
+  env FALL=--cp-renormalise-threshold 1000
+  env TSUB=1
+  env TPOOL=4000
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 206709 ppid 1 stat Ts cwd /project/hintwork
+bash abs/plainlive8.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 207594 ppid 207589 stat Tl cwd /project/hintwork
+python3 -u /project/twee/hints/loop.py sets/all loops/UL --start 5 --cascade 5,40,80,160,320 --cascade-start 0 --cascade-continue --retry-gap 3 --model --model-fixed /project/hintwork/models/rm4t.bin,/project/hintwork/models/rm4t.vocab --model-theory --lemmas 6 --lemma-knn 30 --lemma-subsets --lemma-after --twee /project/bin/twee-pg61l --keep-out -j 4 --reserve 0 --pool original --wall-factor 15 --given-scan /project/hintwork/loops/GFAIL --line-gaps 80,80 --retry-hints 1.25 --sync 60 --fresh-first --far-retry --mix 0.25 --sched-model /project/hintwork/sched/m4.json --sched-max-lgap 320 --sched-retrain 200 --sched-pmin 0.011 --sched-pmin-auto 400 --retry-knn --knn-refresh 600 --chain-level 1 --chain-records /project/hintwork/chain_records2.tsv --chain-since-row 47530 --variants unf@0,k60@0,k100@0,k200@0,k400@0,k1000@0,k2000@0,kp@0,kd@0,s12@0,s40@0,s200@0,k200s12@0,hl@0,pw@0,m7t@0,m4b@0,m9a@0,m10f@0,m9h@0,m9e@0,r2@0,nopg@0,nom@0,pool@1:0,pool@2:0,sk@0,sk@1:0,skk400s30@1:0,k400s30@3:0,k60,k400,p9,unf,two,nom --variants-after 3 --variant-budget 80 --priors L1=1.73,L2=1.1 --explore 1 --reexplore 150:0.25 --climb-hints /project/hintwork/loops/CLH,/project/hintwork/loops/CLHL,/project/hintwork/loops/CLU,/project/hintwork/loops/CLHL2,/project/hintwork/loops/FUD2p,/project/hintwork/loops/FUDs,/project/hintwork/loops/CLHL3,/project/hintwork/loops/CLHL4,/project/hintwork/loops/CLA67,/project/hintwork/loops/CLB67,/project/hintwork/loops/CLK69,/project/hintwork/loops/K70F,/project/hintwork/loops/K70R,/project/hintwork/loops/CLS71,/project/hintwork/loops/CLQ83 --prior-weight 0.5 --relabel L1=L2,L2=L3,L3=L4 --relabel-until 103427 --relabel-nostat L2 --ratio-order --head-class --pass-every 1 --ab-args=--cp-renormalise-threshold 1000 --listen 300 --listen-class 150 --args=--abstract-time 2000 --no-resume-requeue --no-eqhint-consider
+  env J=4
+  env TWEE_LEMMA_EQN=1
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 550386 ppid 1 stat T cwd /project/hintwork
+bash abs/assumetrig.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 711756 ppid 1 stat T cwd /project/hintwork
+bash abs/prune2.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 1177545 ppid 1 stat Tl cwd /project/hintwork
+python3 /project/twee/hints/exp/proofq.py --follow -j 3
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 2074661 ppid 2074658 stat T cwd /project/hintwork
+python3 -u /project/twee/hints/givenmatch.py live loops/GML --dirs UL,XFL --every 300 -j 2 --retry-tried 3 --lemma-ax --retry-times 60,160 -- --model --model-fixed /project/hintwork/models/rm4t.bin,/project/hintwork/models/rm4t.vocab --model-theory --lemmas 6 --lemma-knn 30 --lemma-subsets --lemma-after --pool original --twee /project/bin/twee-pg61 --wall-factor 15 --keep-out --args=--abstract-time 2000 --no-eqhint-consider
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3454195 ppid 3454187 stat T cwd /project/hintwork
+python3 /project/twee/hints/transfer.py live loops/UL loops/XFL -j 2 --time 20 --src-lemmas 6 --every 300 -- --model --model-fixed /project/hintwork/models/rm4t.bin,/project/hintwork/models/rm4t.vocab --model-theory --lemmas 6 --lemma-knn 30 --lemma-subsets --lemma-after --pool original --twee /project/bin/twee-e39 --wall-factor 15 --keep-out --args=--abstract-time 2000 --no-eqhint-consider
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3465475 ppid 1 stat T cwd /project/hintwork
+bash abs/auditlive.sh 21600 10800
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3608092 ppid 1 stat Tsl cwd /project/hintwork
+python3 /project/twee/hints/climb.py sets/all loops/Z9T_CL --live loops/Z9T --reclimb sets/z9d112.re --reclimb-first sets/z9d118first.re --reclimb-max 99 --reclimb-more 1 --reclimb-changed 0 --list-only --listen-solved loops/UL --exclude sets/cls71f.excl --true-class 40 --true-class-subset --final-cpu 5200 --final-args --cp-renormalise-threshold 1000 --final-only-ab --final-hints-ab --true-pool 2000 --true-ab --refill --refill-failed 30 --listen 300 --listen-dist 100000 --listen-class 150 --m 8 --knn 8 --theories 4 --theory-explore 2 --theory-lemmas 10 --updown --up-single --weaken 4 --chain --fill 3 --min-sketch-steps 30 --runs 20 --sketch-time 5 --final-time 2560 -j 1 --cpus 20 -- --model --model-fixed /project/hintwork/models/rm4t.bin,/project/hintwork/models/rm4t.vocab --model-theory --lemmas 30 --lemma-knn 400 --lemma-subsets --lemma-after --pool original --twee /project/bin/twee-pg61l --wall-factor 15 --args=--abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh
+  env TWEE_LEMMA_EQN=1
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3608098 ppid 1 stat Ts cwd /project/hintwork
+python3 -I abs/memstage.py 3608092 38 36 loops/memstage-z9d.log 5
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 3764622 ppid 1 stat T cwd /project/hintwork
+bash abs/crploop.sh
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4070872 ppid 4070865 stat Tl cwd /project/hintwork
+python3 /project/twee/hints/climb.py sets/all loops/CLS71 --live loops/UL --xfer sets/xfer109.map --final-args --cp-renormalise-threshold 1000 --reclimb-rounds --exclude sets/cls71f.excl --reclimb sets/cls71rounds.re --reclimb-max 99 --reclimb-more 1 --reclimb-changed 0 --reclimb-first sets/cls71roundsfirst.re --list-only --true-class 40 --true-class-subset --final-cpu 5200 --final-only-ab --final-hints-ab --true-pool 4000 --true-ab --refill --refill-failed 30 --listen 300 --listen-dist 100000 --listen-class 150 --share /project/hintwork/loops/CLQ83 --m 8 --knn 8 --theories 4 --theory-explore 2 --theory-lemmas 10 --updown --up-single --weaken 4 --chain --fill 3 --min-sketch-steps 30 --runs 20 --sketch-time 5 --final-time 2560 -j 8 --cpus 20 -- --model --model-fixed /project/hintwork/models/rm4t.bin,/project/hintwork/models/rm4t.vocab --model-theory --lemmas 30 --lemma-knn 400 --lemma-subsets --lemma-after --pool original --twee /project/bin/twee-pg61l --wall-factor 15 --args=--abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g
+  env TCLASS=40
+  env ROUNDS=1
+  env MORE=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4070879 ppid 1 stat Ts cwd /project/hintwork
+python3 -I abs/memstage.py 4070872 41 39 loops/memstage.log 5
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4071075 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/R1dist_to_aa1__goal_647.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/R1dist_to_aa1__goal_647 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/R1dist_to_aa1__goal_647.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071077 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/aK2_eq_aK3_m__goal_323.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/aK2_eq_aK3_m__goal_323 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/aK2_eq_aK3_m__goal_323.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071078 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/aK2_eq_aK3_m__goal_299.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/aK2_eq_aK3_m__goal_299 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/aK2_eq_aK3_m__goal_299.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071219 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/R1dist_to_aa1__goal_637.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/R1dist_to_aa1__goal_637 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/R1dist_to_aa1__goal_637.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071243 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/R1dist_to_aa1__goal_628.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/R1dist_to_aa1__goal_628 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/R1dist_to_aa1__goal_628.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071250 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/R1dist_to_aa1__goal_608.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/R1dist_to_aa1__goal_608 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/R1dist_to_aa1__goal_608.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071265 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/R1dist_to_aa1__goal_623.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/R1dist_to_aa1__goal_623 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/R1dist_to_aa1__goal_623.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4071581 ppid 4070872 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/CLS71/tmp/nslm_to_aa1__goal_1296.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/CLS71/goals/r1/nslm_to_aa1__goal_1296 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/CLS71/tmp/nslm_to_aa1__goal_1296.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TPOOL=4000
+  env FINAL=2560
+  env EXCLUDE=sets/cls71f.excl
+  env FIRST=sets/cls71roundsfirst.re
+  env J=8
+  env FALL=--cp-renormalise-threshold 1000
+  env TWEE_LEMMA_EQN=1
+  env HEAP=12g
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env TCLASS=40
+  env MORE=1
+  env ROUNDS=1
+  env CHANGED=0
+  env FINAL_CPU=5200
+  env XFER=sets/xfer109.map
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+  env TSUB=1
+  env RECLIMB=sets/cls71rounds.re
+== 4073015 ppid 3764622 stat T cwd /project/hintwork
+sleep 3600
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4075464 ppid 3465475 stat Tl cwd /project/hintwork
+python3 /project/twee/hints/exp/modelcheck.py loops/AUDIT/190728 -j 3
+  env OMP_NUM_THREADS=1
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4075472 ppid 4075464 stat T cwd /project/hintwork
+python3 /project/twee/hints/exp/modelcheck.py loops/AUDIT/190728 -j 3
+  env OMP_NUM_THREADS=1
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4075473 ppid 4075464 stat T cwd /project/hintwork
+python3 /project/twee/hints/exp/modelcheck.py loops/AUDIT/190728 -j 3
+  env OMP_NUM_THREADS=1
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4075474 ppid 4075464 stat T cwd /project/hintwork
+python3 /project/twee/hints/exp/modelcheck.py loops/AUDIT/190728 -j 3
+  env OMP_NUM_THREADS=1
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4075645 ppid 3608092 stat Tl cwd /project/hintwork
+/project/bin/twee-e61v loops/Z9T_CL/tmp/aK2_eq_aK3_m__goal_298.l.p --max-time 2560.0 --no-colour --quiet --no-proof --print-hints --print-given --abstract-time 2000 --no-eqhint-consider --conditional-encoding fresh --max-cpu 5200.0 --print-given-unsolved --rule-model /project/hintwork/models/rm4t.bin --rule-vocab /project/hintwork/models/rm4t.vocab --rule-goal loops/Z9T_CL/goals/r1/aK2_eq_aK3_m__goal_298 --rule-threshold 0.1 --rule-penalty 2 --cp-renormalise-threshold 1000 --hints-file loops/Z9T_CL/tmp/aK2_eq_aK3_m__goal_298.hints --max-term-vars 16 --max-term-size 300 --pg-threshold 0.25 --ground-joining-branch-limit 100
+  env TWEE_LEMMA_EQN=1
+  env TWEE_PG_ARGS=--pg-threshold 0.25 --ground-joining-branch-limit 100
+  env GHCRTS=-M12g -F1.25
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4076909 ppid 206709 stat T cwd /project/hintwork
+sleep 30
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4076911 ppid 550386 stat T cwd /project/hintwork
+sleep 20
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
+== 4076926 ppid 711756 stat T cwd /project/hintwork
+sleep 30
+  env PATH=/project/bin:/home/mptp/.opam/default/bin:/home/mptp/.ghcup/bin:/usr/local/cuda/bin:/home/mptp/.nvm/versions/node/v22.23.2/bin:/home/mptp/.opencode/bin:/home/mptp/bin:/home/mptp/.npm-global/bin:/home/mptp/.local/bin:/home/mptp/.opam/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/mptp/.ghcup/bin
